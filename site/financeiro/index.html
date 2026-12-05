@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Financeiro · Mercado Glória</title>
+<link rel="icon" href="../img/logo-gloria-vermelha.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marca:#990000; --botao:#C8102E; --fundo:#eceef3; --texto:#121216; --suave:#5b5b63;
+  --cartao:#fff; --borda:rgba(18,18,22,.10); --verde:#0b6e36; --vermelho:#b3001b; --amarelo:#9a6700;
+  --sombra:0 10px 30px rgba(0,0,0,.07); --raio:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--texto);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* Topo */
+.topo{background:#111;color:#fff;padding:14px 18px calc(14px);position:sticky;top:0;z-index:5}
+.topo-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topo img{height:30px}
+.topo h1{font-size:16px;margin:0;font-weight:600;flex:1}
+.topo .mes{display:flex;align-items:center;gap:6px}
+.topo .mes button{background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
+.topo .mes input{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:6px 10px;height:34px;color-scheme:dark}
+.sair{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+
+/* Abas */
+.abas{max-width:1000px;margin:16px auto 0;padding:0 18px;display:flex;gap:6px}
+.abas button{flex:1;border:0;background:#fff;border-radius:12px;padding:10px;font-weight:600;cursor:pointer;color:var(--suave);box-shadow:var(--sombra)}
+.abas button[aria-selected=true]{background:var(--marca);color:#fff}
+
+main{max-width:1000px;margin:0 auto;padding:16px 18px 60px}
+.cartao{background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px;margin-bottom:16px}
+.cartao h2{font-size:15px;margin:0 0 12px;font-weight:700}
+.grade3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:16px}
+.kpi small{color:var(--suave);font-weight:500}
+.kpi b{display:block;font-size:24px;margin-top:4px}
+.pos{color:var(--verde)} .neg{color:var(--vermelho)}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grade3{grid-template-columns:1fr}.grade2{grid-template-columns:1fr}.topo h1{flex-basis:100%;order:-1}}
+
+/* Formulário */
+form.lanc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+form.lanc label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--suave)}
+form.lanc .c2{grid-column:span 2} form.lanc .c3{grid-column:span 3} form.lanc .c6{grid-column:span 6}
+@media (max-width:760px){form.lanc{grid-template-columns:1fr 1fr}form.lanc .c2,form.lanc .c3,form.lanc .c6{grid-column:span 2}}
+input,select{border:1px solid var(--borda);border-radius:10px;padding:9px 10px;background:#fafafb;width:100%;min-height:40px}
+input:focus,select:focus{outline:2px solid var(--botao);outline-offset:0;background:#fff}
+.alterna{display:flex;background:#f1f1f4;border-radius:10px;padding:3px}
+.alterna button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px;font-weight:600;cursor:pointer;color:var(--suave)}
+.alterna button[aria-pressed=true].e{background:var(--verde);color:#fff}
+.alterna button[aria-pressed=true].s{background:var(--vermelho);color:#fff}
+.bt{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--botao);color:#fff;min-height:40px}
+.bt.sec{background:#f1f1f4;color:var(--texto)}
+.bt.pq{padding:6px 10px;min-height:0;font-size:13px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Listas */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--suave);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--borda)}
+td{padding:9px 6px;border-bottom:1px solid var(--borda);vertical-align:middle}
+td.v,th.v{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f1f1f4;color:var(--suave)}
+.tag.venc{background:#fde7ea;color:var(--vermelho)} .tag.hoje{background:#fff4d6;color:var(--amarelo)} .tag.ok{background:#e3f3e9;color:var(--verde)}
+.ico{border:0;background:transparent;cursor:pointer;padding:4px 6px;border-radius:8px;color:var(--suave)}
+.ico:hover{background:#f1f1f4}
+.vazio{color:var(--suave);text-align:center;padding:18px 0}
+.barra{height:8px;background:#f1f1f4;border-radius:99px;overflow:hidden;margin-top:4px}
+.barra i{display:block;height:100%;background:var(--marca);border-radius:99px}
+.barra.e i{background:var(--verde)}
+.cat{margin-bottom:10px}
+.cat div:first-child{display:flex;justify-content:space-between;font-size:14px}
+.tabela-rola{overflow-x:auto}
+
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#111}
+.login .cartao{width:100%;max-width:380px;padding:28px}
+.login img{height:42px;display:block;margin:0 auto 14px}
+.login h1{font-size:18px;text-align:center;margin:0 0 4px}
+.login p{text-align:center;color:var(--suave);margin:0 0 18px;font-size:14px}
+.login label{display:block;font-size:12px;font-weight:600;color:var(--suave);margin:10px 0 4px}
+.login .bt{width:100%;margin-top:16px}
+.erro{color:var(--vermelho);font-size:13px;margin-top:10px;text-align:center;min-height:1em}
+.aviso{max-width:1000px;margin:12px auto 0;padding:12px 16px;border-radius:12px;background:#fff4d6;color:#5c4200;font-size:14px}
+
+/* Mensagem rápida */
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ============ TELA DE LOGIN ============ -->
+<section class="login" id="telaLogin" hidden>
+  <form class="cartao" id="fLogin">
+    <img src="../img/logo-gloria-vermelha.svg" alt="Mercado Glória">
+    <h1>Financeiro</h1>
+    <p>Acesso restrito</p>
+    <label for="lEmail">E-mail</label>
+    <input id="lEmail" type="email" autocomplete="username" required>
+    <label for="lSenha">Senha</label>
+    <input id="lSenha" type="password" autocomplete="current-password" required>
+    <button class="bt" type="submit" id="btEntrar">Entrar</button>
+    <div class="erro" id="lErro" role="alert"></div>
+  </form>
+</section>
+
+<!-- ============ SISTEMA ============ -->
+<div id="telaApp" hidden>
+  <header class="topo">
+    <div class="topo-in">
+      <img src="../img/logo-gloria-branca.svg" alt="">
+      <h1>Financeiro do Glória</h1>
+      <div class="mes">
+        <button type="button" id="mesAnt" aria-label="Mês anterior">‹</button>
+        <input type="month" id="mes" aria-label="Mês">
+        <button type="button" id="mesProx" aria-label="Próximo mês">›</button>
+      </div>
+      <button class="sair" id="btSair" type="button">Sair</button>
+    </div>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button role="tab" data-aba="resumo" aria-selected="true">Resumo</button>
+    <button role="tab" data-aba="lanc" aria-selected="false">Lançamentos</button>
+    <button role="tab" data-aba="contas" aria-selected="false">Contas</button>
+  </nav>
+
+  <main>
+    <!-- RESUMO -->
+    <section data-painel="resumo">
+      <div class="grade3">
+        <div class="kpi"><small>Entradas do mês</small><b class="num pos" id="kEnt">R$ 0,00</b></div>
+        <div class="kpi"><small>Saídas do mês</small><b class="num neg" id="kSai">R$ 0,00</b></div>
+        <div class="kpi"><small>Saldo do mês</small><b class="num" id="kSal">R$ 0,00</b></div>
+      </div>
+      <div class="cartao">
+        <h2>Contas para ficar de olho</h2>
+        <div class="tabela-rola"><table><tbody id="rAlerta"></tbody></table></div>
+      </div>
+      <div class="grade2">
+        <div class="cartao"><h2>Saídas por categoria</h2><div id="rCatS"></div></div>
+        <div class="cartao"><h2>Entradas por forma de pagamento</h2><div id="rForma"></div></div>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section data-painel="lanc" hidden>
+      <div class="cartao">
+        <h2 id="fLancTit">Novo lançamento</h2>
+        <form class="lanc" id="fLanc" autocomplete="off">
+          <div class="c2">
+            <div class="alterna" role="group" aria-label="Tipo">
+              <button type="button" class="e" data-tipo="entrada" aria-pressed="true">Entrada</button>
+              <button type="button" class="s" data-tipo="saida" aria-pressed="false">Saída</button>
+            </div>
+          </div>
+          <label class="c2">Data<input type="date" id="fData" required></label>
+          <label class="c2">Valor (R$)<input id="fValor" inputmode="decimal" placeholder="0,00" required></label>
+          <label class="c3">Descrição<input id="fDesc" maxlength="120" placeholder="Ex.: Vendas do dia, Fornecedor X" required></label>
+          <label>Categoria<select id="fCat"></select></label>
+          <label class="c2">Forma de pagamento<select id="fForma"></select></label>
+          <div class="c6 acoes">
+            <button class="bt" type="submit" id="fSalvar">Salvar</button>
+            <button class="bt sec" type="button" id="fCancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+      <div class="cartao">
+        <div class="acoes" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="margin:0">Lançamentos do mês</h2>
+          <div class="acoes">
+            <select id="filtroTipo" style="width:auto">
+              <option value="">Todos</option><option value="entrada">Só entradas</option><option value="saida">Só saídas</option>
+            </select>
+            <button class="bt sec pq" type="button" id="btCsv">Baixar planilha (CSV)</button>
+          </div>
+        </div>
+        <div class="tabela-rola">
+          <table>
+            <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="v">Valor</th><th></th></tr></thead>
+            <tbody id="tLanc"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTAS -->
+    <section data-painel="contas" hidden>
+      <div class="cartao">
+        <h2>Nova conta</h2>
+        <form class="lanc" id="fConta" autocomplete="off">
+          <div class="c2">
+            <div class="alterna" role="group" aria-label="Tipo de conta">
+              <button type="button" class="s" data-ctipo="pagar" aria-pressed="true">A pagar</button>
+              <button type="button" class="e" data-ctipo="receber" aria-pressed="false">A receber</button>
+            </div>
+          </div>
+          <label class="c2">Vencimento<input type="date" id="cVenc" required></label>
+          <label class="c2">Valor (R$)<input id="cValor" inputmode="decimal" placeholder="0,00" required></label>
+          <label class="c3">Descrição<input id="cDesc" maxlength="120" placeholder="Ex.: Aluguel, Boleto fornecedor" required></label>
+          <label>Categoria<select id="cCat"></select></label>
+          <label class="c2">Repetir todo mês<select id="cRep">
+            <option value="1">Não repetir</option><option value="3">Por 3 meses</option><option value="6">Por 6 meses</option><option value="12">Por 12 meses</option>
+          </select></label>
+          <div class="c6"><button class="bt" type="submit">Salvar conta</button></div>
+        </form>
+      </div>
+      <div class="cartao">
+        <h2>Em aberto</h2>
+        <div class="tabela-rola"><table>
+          <thead><tr><th>Vencimento</th><th>Descrição</th><th>Tipo</th><th class="v">Valor</th><th></th></tr></thead>
+          <tbody id="tAbertas"></tbody>
+        </table></div>
+      </div>
+      <div class="cartao">
+        <h2>Pagas / recebidas no mês</h2>
+        <div class="tabela-rola"><table>
+          <thead><tr><th>Pago em</th><th>Descrição</th><th>Tipo</th><th class="v">Valor</th><th></th></tr></thead>
+          <tbody id="tPagas"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+"use strict";
+
+/* ---------- Listas que você pode editar ---------- */
+var CATEGORIAS = {
+  entrada: ["Vendas no balcão", "Vendas WhatsApp / entrega", "Recebimento de fiado", "Outras entradas"],
+  saida: ["Fornecedores / mercadoria", "Folha de pagamento", "Aluguel", "Energia", "Água", "Internet e telefone",
+          "Impostos", "Taxas de cartão", "Embalagens", "Manutenção", "Marketing", "Retirada (pró-labore)", "Outras saídas"]
+};
+var FORMAS = ["Dinheiro", "Pix", "Cartão de débito", "Cartão de crédito", "Boleto", "Transferência", "Vale-alimentação"];
+
+/* ---------- Utilidades ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+var fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+function brl(v) { return fmtBRL.format(Number(v) || 0); }
+function hoje() { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date()); }
+function dataBR(iso) { if (!iso) return ""; var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+function somaDias(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function somaMeses(iso, n) {
+  var p = iso.split("-").map(Number), ano = p[0], mes = p[1] - 1 + n, dia = p[2];
+  ano += Math.floor(mes / 12); mes = ((mes % 12) + 12) % 12;
+  var ult = new Date(Date.UTC(ano, mes + 1, 0)).getUTCDate();
+  return ano + "-" + String(mes + 1).padStart(2, "0") + "-" + String(Math.min(dia, ult)).padStart(2, "0");
+}
+function fimDoMes(ym) { var p = ym.split("-").map(Number); return ym + "-" + String(new Date(Date.UTC(p[0], p[1], 0)).getUTCDate()).padStart(2, "0"); }
+// Aceita "1.234,56", "1234,56", "1234.56", "R$ 50"
+function lerValor(txt) {
+  var s = String(txt).replace(/[R$\s]/g, "");
+  if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+  else if (!/^\d+\.\d{1,2}$/.test(s)) s = s.replace(/\./g, "");
+  var n = Number(s);
+  return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : NaN;
+}
+function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 2600); }
+function opcoes(sel, lista) { sel.innerHTML = lista.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join(""); }
+
+/* ---------- Conexão ---------- */
+var C = window.FIN_CONFIG || {};
+if (!C.supabaseUrl || C.supabaseUrl.indexOf("COLE_AQUI") === 0) {
+  document.body.innerHTML = '<div class="aviso" style="margin:40px auto">Falta configurar o arquivo <b>financeiro/config.js</b> com os dados do seu Supabase. Veja o passo a passo em FINANCEIRO.md.</div>';
+  return;
+}
+// A sessão fica só nesta aba: fechou o navegador, precisa entrar de novo.
+var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseChave, {
+  auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true }
+});
+
+/* ---------- Estado ---------- */
+var S = { mes: hoje().slice(0, 7), lanc: [], abertas: [], pagas: [], tipo: "entrada", ctipo: "pagar", editando: null };
+
+/* ---------- Login ---------- */
+async function iniciar() {
+  var r = await sb.auth.getSession();
+  if (r.data.session) mostraApp(); else mostraLogin();
+}
+function mostraLogin() { $("telaApp").hidden = true; $("telaLogin").hidden = false; $("lEmail").focus(); }
+function mostraApp() { $("telaLogin").hidden = true; $("telaApp").hidden = false; $("mes").value = S.mes; carregar(); }
+
+$("fLogin").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  $("lErro").textContent = ""; $("btEntrar").disabled = true;
+  var r = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lSenha").value });
+  $("btEntrar").disabled = false;
+  if (r.error) { $("lErro").textContent = "E-mail ou senha incorretos."; return; }
+  $("lSenha").value = ""; mostraApp();
+});
+$("btSair").addEventListener("click", async function () { await sb.auth.signOut(); location.reload(); });
+
+// Sai sozinho depois de 30 minutos sem uso
+var ociosa;
+function rearma() { clearTimeout(ociosa); ociosa = setTimeout(async function () { if (!$("telaApp").hidden) { await sb.auth.signOut(); location.reload(); } }, 30 * 60 * 1000); }
+["click", "keydown", "touchstart"].forEach(function (e) { document.addEventListener(e, rearma, { passive: true }); });
+rearma();
+
+/* ---------- Abas e mês ---------- */
+document.querySelectorAll("[data-aba]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll("[data-aba]").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
+    document.querySelectorAll("[data-painel]").forEach(function (p) { p.hidden = p.dataset.painel !== b.dataset.aba; });
+  });
+});
+function trocaMes(ym) { S.mes = ym; $("mes").value = ym; carregar(); }
+$("mes").addEventListener("change", function () { if (this.value) trocaMes(this.value); });
+$("mesAnt").addEventListener("click", function () { trocaMes(somaMeses(S.mes + "-01", -1).slice(0, 7)); });
+$("mesProx").addEventListener("click", function () { trocaMes(somaMeses(S.mes + "-01", 1).slice(0, 7)); });
+
+/* ---------- Carregar dados ---------- */
+async function carregar() {
+  var ini = S.mes + "-01", fim = fimDoMes(S.mes);
+  var res = await Promise.all([
+    sb.from("lancamentos").select("*").gte("data", ini).lte("data", fim).order("data", { ascending: false }).order("id", { ascending: false }),
+    sb.from("contas").select("*").is("pago_em", null).order("vencimento"),
+    sb.from("contas").select("*").gte("pago_em", ini).lte("pago_em", fim).order("pago_em", { ascending: false })
+  ]);
+  var erro = res.find(function (r) { return r.error; });
+  if (erro) {
+    if (erro.error.code === "PGRST301" || /JWT/i.test(erro.error.message)) { mostraLogin(); return; }
+    toast("Erro ao carregar: " + erro.error.message); return;
+  }
+  S.lanc = res[0].data; S.abertas = res[1].data; S.pagas = res[2].data;
+  desenhaResumo(); desenhaLanc(); desenhaContas();
+}
+
+/* ---------- Resumo ---------- */
+function desenhaResumo() {
+  var ent = 0, sai = 0, porCat = {}, porForma = {};
+  S.lanc.forEach(function (l) {
+    var v = Number(l.valor);
+    if (l.tipo === "entrada") { ent += v; porForma[l.forma] = (porForma[l.forma] || 0) + v; }
+    else { sai += v; porCat[l.categoria] = (porCat[l.categoria] || 0) + v; }
+  });
+  $("kEnt").textContent = brl(ent); $("kSai").textContent = brl(sai);
+  var sal = ent - sai; $("kSal").textContent = brl(sal); $("kSal").className = "num " + (sal >= 0 ? "pos" : "neg");
+  $("rCatS").innerHTML = barras(porCat, "");
+  $("rForma").innerHTML = barras(porForma, "e");
+
+  var h = hoje(), lim = somaDias(h, 7);
+  var alerta = S.abertas.filter(function (c) { return c.vencimento <= lim; });
+  $("rAlerta").innerHTML = alerta.length ? alerta.map(function (c) {
+    return "<tr><td>" + seloVenc(c.vencimento) + "</td><td>" + esc(c.descricao) + "</td><td>" + (c.tipo === "pagar" ? "A pagar" : "A receber") +
+      '</td><td class="v num">' + brl(c.valor) + "</td></tr>";
+  }).join("") : '<tr><td class="vazio">Nenhuma conta vencida ou vencendo nos próximos 7 dias.</td></tr>';
+}
+function barras(obj, cls) {
+  var itens = Object.keys(obj).map(function (k) { return [k, obj[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  if (!itens.length) return '<div class="vazio">Nada lançado neste mês.</div>';
+  var max = itens[0][1];
+  return itens.map(function (i) {
+    return '<div class="cat"><div><span>' + esc(i[0]) + '</span><span class="num">' + brl(i[1]) + '</span></div><div class="barra ' + cls + '"><i style="width:' + Math.max(2, i[1] / max * 100) + '%"></i></div></div>';
+  }).join("");
+}
+function seloVenc(v) {
+  var h = hoje();
+  if (v < h) return '<span class="tag venc">Venceu ' + dataBR(v) + "</span>";
+  if (v === h) return '<span class="tag hoje">Vence hoje</span>';
+  return '<span class="tag">' + dataBR(v) + "</span>";
+}
+
+/* ---------- Lançamentos ---------- */
+function setTipo(t) {
+  S.tipo = t;
+  document.querySelectorAll("[data-tipo]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.tipo === t); });
+  var atual = $("fCat").value; opcoes($("fCat"), CATEGORIAS[t]);
+  if (CATEGORIAS[t].indexOf(atual) >= 0) $("fCat").value = atual;
+}
+document.querySelectorAll("[data-tipo]").forEach(function (b) { b.addEventListener("click", function () { setTipo(b.dataset.tipo); }); });
+opcoes($("fForma"), FORMAS); setTipo("entrada"); $("fData").value = hoje();
+
+function limpaForm() {
+  S.editando = null; $("fLanc").reset(); $("fData").value = hoje(); setTipo(S.tipo);
+  $("fLancTit").textContent = "Novo lançamento"; $("fSalvar").textContent = "Salvar"; $("fCancelar").hidden = true;
+}
+$("fCancelar").addEventListener("click", limpaForm);
+
+$("fLanc").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var valor = lerValor($("fValor").value);
+  if (isNaN(valor)) { toast("Valor inválido. Use, por exemplo, 150,90"); $("fValor").focus(); return; }
+  var linha = { tipo: S.tipo, data: $("fData").value, descricao: $("fDesc").value.trim(), categoria: $("fCat").value, forma: $("fForma").value, valor: valor };
+  $("fSalvar").disabled = true;
+  var r = S.editando ? await sb.from("lancamentos").update(linha).eq("id", S.editando) : await sb.from("lancamentos").insert(linha);
+  $("fSalvar").disabled = false;
+  if (r.error) { toast("Não salvou: " + r.error.message); return; }
+  toast(S.editando ? "Lançamento atualizado." : "Lançamento salvo.");
+  var mesLinha = linha.data.slice(0, 7); limpaForm();
+  if (mesLinha !== S.mes) trocaMes(mesLinha); else carregar();
+});
+
+$("filtroTipo").addEventListener("change", desenhaLanc);
+function desenhaLanc() {
+  var f = $("filtroTipo").value, lista = S.lanc.filter(function (l) { return !f || l.tipo === f; });
+  $("tLanc").innerHTML = lista.length ? lista.map(function (l) {
+    return "<tr><td>" + dataBR(l.data) + "</td><td>" + esc(l.descricao) + '</td><td><span class="tag">' + esc(l.categoria) + "</span></td><td>" + esc(l.forma) +
+      '</td><td class="v num ' + (l.tipo === "entrada" ? "pos" : "neg") + '">' + (l.tipo === "entrada" ? "+ " : "− ") + brl(l.valor) +
+      '</td><td class="v"><button class="ico" data-ed="' + l.id + '" title="Editar" aria-label="Editar">✎</button><button class="ico" data-del="' + l.id + '" title="Apagar" aria-label="Apagar">🗑</button></td></tr>';
+  }).join("") : '<tr><td colspan="6" class="vazio">Nenhum lançamento neste mês.</td></tr>';
+}
+$("tLanc").addEventListener("click", async function (ev) {
+  var b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.ed) {
+    var l = S.lanc.find(function (x) { return String(x.id) === b.dataset.ed; }); if (!l) return;
+    S.editando = l.id; setTipo(l.tipo);
+    $("fData").value = l.data; $("fValor").value = Number(l.valor).toFixed(2).replace(".", ","); $("fDesc").value = l.descricao;
+    if (CATEGORIAS[l.tipo].indexOf(l.categoria) < 0) $("fCat").insertAdjacentHTML("beforeend", "<option>" + esc(l.categoria) + "</option>");
+    $("fCat").value = l.categoria;
+    if (FORMAS.indexOf(l.forma) < 0) $("fForma").insertAdjacentHTML("beforeend", "<option>" + esc(l.forma) + "</option>");
+    $("fForma").value = l.forma;
+    $("fLancTit").textContent = "Editando lançamento"; $("fSalvar").textContent = "Salvar alteração"; $("fCancelar").hidden = false;
+    $("fLanc").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  if (b.dataset.del) {
+    if (!confirm("Apagar este lançamento? Não dá para desfazer.")) return;
+    var r = await sb.from("lancamentos").delete().eq("id", b.dataset.del);
+    if (r.error) toast("Não apagou: " + r.error.message); else { toast("Lançamento apagado."); carregar(); }
+  }
+});
+
+$("btCsv").addEventListener("click", function () {
+  var linhas = [["Data", "Tipo", "Descrição", "Categoria", "Forma de pagamento", "Valor"]].concat(S.lanc.slice().reverse().map(function (l) {
+    return [dataBR(l.data), l.tipo === "entrada" ? "Entrada" : "Saída", l.descricao, l.categoria, l.forma, (l.tipo === "saida" ? "-" : "") + Number(l.valor).toFixed(2).replace(".", ",")];
+  }));
+  var csv = "﻿" + linhas.map(function (c) { return c.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "financeiro-gloria-" + S.mes + ".csv"; a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* ---------- Contas ---------- */
+function setCTipo(t) {
+  S.ctipo = t;
+  document.querySelectorAll("[data-ctipo]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.ctipo === t); });
+  opcoes($("cCat"), CATEGORIAS[t === "pagar" ? "saida" : "entrada"]);
+}
+document.querySelectorAll("[data-ctipo]").forEach(function (b) { b.addEventListener("click", function () { setCTipo(b.dataset.ctipo); }); });
+setCTipo("pagar"); $("cVenc").value = hoje();
+
+$("fConta").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var valor = lerValor($("cValor").value);
+  if (isNaN(valor)) { toast("Valor inválido. Use, por exemplo, 150,90"); $("cValor").focus(); return; }
+  var n = Number($("cRep").value), base = $("cVenc").value, desc = $("cDesc").value.trim(), linhas = [];
+  for (var i = 0; i < n; i++) linhas.push({ tipo: S.ctipo, descricao: n > 1 ? desc + " (" + (i + 1) + "/" + n + ")" : desc, categoria: $("cCat").value, vencimento: somaMeses(base, i), valor: valor });
+  var r = await sb.from("contas").insert(linhas);
+  if (r.error) { toast("Não salvou: " + r.error.message); return; }
+  toast(n > 1 ? n + " contas salvas." : "Conta salva.");
+  $("fConta").reset(); setCTipo(S.ctipo); $("cVenc").value = hoje(); carregar();
+});
+
+function desenhaContas() {
+  $("tAbertas").innerHTML = S.abertas.length ? S.abertas.map(function (c) {
+    return "<tr><td>" + seloVenc(c.vencimento) + "</td><td>" + esc(c.descricao) + '<br><span class="tag">' + esc(c.categoria) + "</span></td><td>" + (c.tipo === "pagar" ? "A pagar" : "A receber") +
+      '</td><td class="v num">' + brl(c.valor) + '</td><td class="v"><button class="bt pq" data-pagar="' + c.id + '">' + (c.tipo === "pagar" ? "Paguei" : "Recebi") +
+      '</button> <button class="ico" data-cdel="' + c.id + '" title="Apagar" aria-label="Apagar">🗑</button></td></tr>';
+  }).join("") : '<tr><td colspan="5" class="vazio">Nenhuma conta em aberto.</td></tr>';
+  $("tPagas").innerHTML = S.pagas.length ? S.pagas.map(function (c) {
+    return '<tr><td><span class="tag ok">' + dataBR(c.pago_em) + "</span></td><td>" + esc(c.descricao) + "</td><td>" + (c.tipo === "pagar" ? "Paga" : "Recebida") + " · " + esc(c.forma || "") +
+      '</td><td class="v num">' + brl(c.valor) + '</td><td class="v"><button class="ico" data-desfaz="' + c.id + '" title="Desfazer pagamento">↺</button></td></tr>';
+  }).join("") : '<tr><td colspan="5" class="vazio">Nenhuma conta paga neste mês.</td></tr>';
+}
+
+document.querySelector('[data-painel="contas"]').addEventListener("click", async function (ev) {
+  var b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.pagar) {
+    var c = S.abertas.find(function (x) { return String(x.id) === b.dataset.pagar; }); if (!c) return;
+    var forma = prompt("Forma de pagamento?\n" + FORMAS.map(function (f, i) { return (i + 1) + " - " + f; }).join("\n"), "2");
+    if (forma === null) return;
+    forma = FORMAS[Number(forma) - 1] || forma.trim() || "Pix";
+    var dia = hoje();
+    // A conta paga vira um lançamento no caixa, e a conta guarda qual lançamento foi.
+    var r = await sb.from("lancamentos").insert({ tipo: c.tipo === "pagar" ? "saida" : "entrada", data: dia, descricao: c.descricao, categoria: c.categoria, forma: forma, valor: c.valor }).select("id").single();
+    if (r.error) { toast("Não registrou: " + r.error.message); return; }
+    var u = await sb.from("contas").update({ pago_em: dia, forma: forma, lancamento_id: r.data.id }).eq("id", c.id);
+    if (u.error) { await sb.from("lancamentos").delete().eq("id", r.data.id); toast("Não registrou: " + u.error.message); return; }
+    toast(c.tipo === "pagar" ? "Pagamento registrado no caixa." : "Recebimento registrado no caixa.");
+    if (dia.slice(0, 7) !== S.mes) trocaMes(dia.slice(0, 7)); else carregar();
+  }
+  if (b.dataset.cdel) {
+    if (!confirm("Apagar esta conta?")) return;
+    var d = await sb.from("contas").delete().eq("id", b.dataset.cdel);
+    if (d.error) toast("Não apagou: " + d.error.message); else { toast("Conta apagada."); carregar(); }
+  }
+  if (b.dataset.desfaz) {
+    var p = S.pagas.find(function (x) { return String(x.id) === b.dataset.desfaz; }); if (!p) return;
+    if (!confirm("Desfazer o pagamento? O lançamento criado no caixa também será apagado.")) return;
+    var lid = p.lancamento_id;
+    var x = await sb.from("contas").update({ pago_em: null, forma: null, lancamento_id: null }).eq("id", p.id);
+    if (x.error) { toast("Não desfez: " + x.error.message); return; }
+    if (lid) await sb.from("lancamentos").delete().eq("id", lid);
+    toast("Pagamento desfeito."); carregar();
+  }
+});
+
+sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_OUT") mostraLogin(); });
+iniciar();
+})();
+</script>
+</body>
+</html>

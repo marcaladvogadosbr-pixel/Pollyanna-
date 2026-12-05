@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercado Glória · seu mercado aqui do Alto da Glória</title>
+<meta name="description" content="Mercado Glória, a 3 ruas do Flamboyant. Hortifrúti, açougue, padaria e muito mais no Alto da Glória. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json" id="dados-local">{"@context":"https://schema.org","@type":"GroceryStore","name":"Mercado Glória","url":"https://mercadogloria.com.br","logo":"https://mercadogloria.com.br/img/logo-gloria-vermelha.svg","image":"https://mercadogloria.com.br/img/compartilhar.png","telephone":"+55 (62) 3594-1664","address":{"@type":"PostalAddress","streetAddress":"Rua Vitória, 59 - Alto da Glória","addressLocality":"Goiânia","addressRegion":"GO","postalCode":"74815-745","addressCountry":"BR"},"hasMap":"https://www.google.com/maps/search/?api=1&query=Mercado+Gloria%2C+Rua+Vitoria+59%2C+Alto+da+Gloria%2C+Goiania%2C+GO","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"14:00"}],"sameAs":["https://instagram.com/mercadogloriago"]}</script>
+<link rel="canonical" href="https://mercadogloria.com.br/">
+<link rel="icon" href="img/logo-gloria-vermelha.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo-gloria-vermelha.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mercado Glória">
+<meta property="og:title" content="Mercado Glória">
+<meta property="og:description" content="Mercado Glória, a 3 ruas do Flamboyant. Seu mercado aqui do Alto da Glória. Peça pelo WhatsApp.">
+<meta property="og:url" content="https://mercadogloria.com.br/">
+<meta property="og:image" content="https://mercadogloria.com.br/img/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/logo-gloria-vermelha.svg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+<script>
+/* ============================================================
+   DADOS DO GLORIA — o único lugar para trocar informação.
+   Campo vazio ("" ou []) = a seção correspondente não aparece.
+   ============================================================ */
+var GLORIA = {
+  nome: "Mercado Glória",
+  site: "https://mercadogloria.com.br",
+  cidade: "Goiânia",     // vai na saudação: "Bom dia, Goiânia!" (nunca o bairro)
+  // Horário da loja (HH:MM). "domingo" vale para domingos e feriados.
+  horario: {
+    semana:  { abre: "07:00", fecha: "21:00" },   // segunda a sábado
+    domingo: { abre: "07:00", fecha: "14:00" }    // domingos e feriados
+  },
+  // Fazemos entrega. Horários seguem o horário da loja.
+  entrega: {
+    util: { abre: "07:00", fecha: "21:00" },
+    sabado: { abre: "07:00", fecha: "21:00" },
+    domingo: { abre: "07:00", fecha: "14:00" }
+  },
+  // Feriados: {data:"AAAA-MM-DD", nome:"..."}; acrescente fechado:true se não abrir.
+  feriados: [
+    { data: "2026-12-25", nome: "Natal" },
+    { data: "2027-01-01", nome: "Ano-Novo" }
+  ],
+  // Datas especiais: horário próprio, vale sobre o normal e sobre o de feriado. Aceita fechado:true.
+  especiais: [],
+  // Ofertas fixas da semana (dia: 1 = segunda ... 6 = sábado).
+  // artigo vai na mensagem do WhatsApp: "Quero as ofertas da Quinta da Carne".
+  // desenho: limpeza, hortifruti, suina, carne, economia, ofertas.
+  temas: [
+    { dia: 2, nome: "Hoje é dia de hortifrúti", artigo: "de", cor: "var(--marca-ui)", desenho: "hortifruti", nota: "10% de desconto em todos os produtos" },
+    { dia: 4, nome: "Hoje é dia de carnes", artigo: "de", cor: "var(--marca-ui)", desenho: "carne" },
+    { dia: 5, nome: "Hoje é dia de cerveja", artigo: "de", cor: "var(--marca-ui)", desenho: "economia", nota: "10% de desconto em toda cerveja" }
+  ],
+  // Marcos do dia (aparecem em "O dia do Mercado Glória"). dias: 0 = domingo ... 6 = sábado.
+  // hora vazia = não aparece. Só aparece se a loja estiver aberta nessa hora.
+  marcos: [
+    { hora: "07:00", nome: "Pão quentinho", dias: [0, 1, 2, 3, 4, 5, 6] }
+  ],
+  telefone: "(62) 3594-1664",
+  whatsapp: "+55 62 99316-6818",
+  instagram: "@mercadogloriago",
+  endereco: { rua: "Rua Vitória, 59", bairro: "Alto da Glória", cidade: "Goiânia", uf: "GO", cep: "74815-745" },
+  mapa: "https://www.google.com/maps/search/?api=1&query=Mercado+Gloria%2C+Rua+Vitoria+59%2C+Alto+da+Gloria%2C+Goiania%2C+GO",   // link do Google Maps da loja; vazio = monta pelo endereço
+  // Imagens 3D (WebP com fundo transparente; miniatura da esteira em img/3d/p/). Vazio = não aparece e a página continua inteira. Lista em IMAGENS.md.
+  imagens: { pao: "img/3d/pao.webp", carne: "img/3d/carne.webp", tomate: "img/3d/tomate.webp", folha: "img/3d/folha.webp", maca: "img/3d/maca.webp", limpeza: "img/3d/limpeza.webp", suino: "img/3d/suino.webp", economia: "img/3d/economia.webp", ofertas: "img/3d/ofertas.webp", sacola: "img/3d/sacola.webp", mercearia: "img/3d/mercearia.webp" },
+  // Oferta do dia: arte de story 9:16 (1080x1920). Só aparece a que tiver a data de HOJE.
+  // Ponto único de leitura: para buscar de outro lugar, troque por uma busca que preencha esta lista.
+  fachada: "img/fotos/fachada.webp", // foto real da fachada (640x480); vazio = nenhum pedido
+  ofertas: [],
+  fotos: [              // {src:"img/fotos/arquivo.webp", legenda:"..."}; 640x480 ou 680x510, 4:3
+    { src: "img/fotos/entrada.webp", legenda: "A entrada" },
+    { src: "img/fotos/interior.webp", legenda: "Corredores e congelados" },
+    { src: "img/fotos/padaria-paes.webp", legenda: "Da nossa padaria" }
+  ]
+};
+</script>
+<script>
+/* Tema antes de pintar, para não piscar */
+(function () {
+  var t = null;
+  { try { t = localStorage.getItem("gloria-tema"); } catch (e) {} }
+  if (t) document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+/* Bases da v1 (Inter, amarelo e azul, vidro, canto 24, luz no fundo, dois temas). Composição nova: vitrine. */
+:root{
+  --marca:#990000; --marca-botao:#C8102E; --marca-texto:#990000; --acento-hero:#ff7b8d;
+  --azul:var(--marca); --amarelo:#111111; --dia:var(--marca); --marca-ui:var(--marca); --marca-ink:#fff; --marca-chip:rgba(255,255,255,.15);
+  --fundo:#eceef3; --texto:#121216; --suave:#4f4f57; --titulo:#111111; --borda:rgba(18,18,22,.10);
+  --firme:rgba(255,255,255,.94); --cartao:rgba(255,255,255,.80); --borda-cartao:rgba(255,255,255,.9);
+  --sombra:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px rgba(0,0,0,.10);
+  --vidro:rgba(255,255,255,.66); --vidro-borda:rgba(255,255,255,.85); --desfoque:saturate(1.8) blur(26px);
+  --aberto:#0b6e36; --fechado:#686872;
+  --heroi1:#111111; --heroi2:#111111; --heroi3:#0a0a0a;
+  --bt1-bg:var(--marca-botao); --bt1-tx:#fff; --bt2-bg:var(--marca-botao); --bt2-tx:#fff;
+  --rua:#ffffff; --quadra:#dfe3ee; --mapa:#cfd6e6; --parque:#bfe3c6;
+  --luz1:radial-gradient(closest-side,rgba(17,17,17,.30),transparent);--luz2:radial-gradient(closest-side,rgba(17,17,17,.16),transparent);--luz3:radial-gradient(closest-side,rgba(17,17,17,.14),transparent);--luz-o:.55;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fundo:#0b0b0d; --texto:#f4f4f5; --suave:#b0b0ba; --titulo:#fafafa; --marca-ui:var(--marca); --marca-ink:#fff; --marca-chip:rgba(255,255,255,.15); --marca-texto:#ff7b8d; --borda:rgba(255,255,255,.10);
+  --firme:rgba(20,20,24,.94); --cartao:rgba(24,24,28,.82); --borda-cartao:rgba(255,255,255,.10);
+  --sombra:0 1px 0 rgba(255,255,255,.07) inset,0 18px 40px rgba(0,0,0,.45);
+  --vidro:rgba(18,18,20,.66); --vidro-borda:rgba(255,255,255,.14);
+  --aberto:#4ade80; --fechado:#b0b0ba;
+  --heroi1:#171719; --heroi2:#111113; --heroi3:#080809;
+  --bt1-bg:var(--marca-botao); --bt1-tx:#fff; --bt2-bg:var(--marca-botao); --bt2-tx:#fff;
+  --rua:#2a2f3d; --quadra:#15171e; --mapa:#0f1117; --parque:#173322;
+  --luz1:radial-gradient(closest-side,rgba(17,17,17,.26),transparent);--luz2:radial-gradient(closest-side,rgba(17,17,17,.14),transparent);--luz3:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --fundo:#0b0b0d; --texto:#f4f4f5; --suave:#b0b0ba; --titulo:#fafafa; --marca-ui:var(--marca); --marca-ink:#fff; --marca-chip:rgba(255,255,255,.15); --marca-texto:#ff7b8d; --borda:rgba(255,255,255,.10);
+  --firme:rgba(20,20,24,.94); --cartao:rgba(24,24,28,.82); --borda-cartao:rgba(255,255,255,.10);
+  --sombra:0 1px 0 rgba(255,255,255,.07) inset,0 18px 40px rgba(0,0,0,.45);
+  --vidro:rgba(18,18,20,.66); --vidro-borda:rgba(255,255,255,.14);
+  --aberto:#4ade80; --fechado:#b0b0ba;
+  --heroi1:#171719; --heroi2:#111113; --heroi3:#080809;
+  --bt1-bg:var(--marca-botao); --bt1-tx:#fff; --bt2-bg:var(--marca-botao); --bt2-tx:#fff;
+  --rua:#2a2f3d; --quadra:#15171e; --mapa:#0f1117; --parque:#173322;
+  --luz1:radial-gradient(closest-side,rgba(17,17,17,.26),transparent);--luz2:radial-gradient(closest-side,rgba(17,17,17,.14),transparent);--luz3:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);
+  color-scheme:dark}
+:root[data-luz="noite"]{--luz-o:.4;--luz3:radial-gradient(closest-side,rgba(255,255,255,.14),transparent)}
+:root[data-estado="fechado"]{--luz-o:.25;--luz1:radial-gradient(closest-side,rgba(120,130,170,.25),transparent)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit} img{max-width:100%;display:block} button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:10px}
+.cx{width:100%;max-width:1152px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Luz do fundo (da v1) */
+.luzes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.luz{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:var(--luz-o)}
+.luz.l1{left:-18vmax;top:40vh;background:var(--luz1);animation:deriva 52s ease-in-out infinite alternate}
+.luz.l2{right:-24vmax;top:10vmax;background:var(--luz2);animation:deriva 60s ease-in-out infinite alternate-reverse}
+.luz.l3{left:20vmax;bottom:-30vmax;background:var(--luz3);animation:deriva 44s ease-in-out infinite alternate}
+@keyframes deriva{to{transform:translate(12vmax,8vmax) scale(1.1)}}
+main,footer{position:relative;z-index:1}
+
+/* Barra de cima: vidro */
+.barra{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top);background:var(--firme);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);border-bottom:1px solid var(--vidro-borda)}
+.barra .cx{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{height:32px;width:auto}.logo-link{display:flex;align-items:center}.logo-escura{display:none}:root[data-theme="dark"] .logo-clara{display:none}:root[data-theme="dark"] .logo-escura{display:block}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-clara{display:none}:root:not([data-theme="light"]) .logo-escura{display:block}}.logo-link{display:flex;align-items:center}.logo-escura{display:none}:root[data-theme="dark"] .logo-clara{display:none}:root[data-theme="dark"] .logo-escura{display:block}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-clara{display:none}:root:not([data-theme="light"]) .logo-escura{display:block}}
+.barra a{display:flex;align-items:center;min-height:48px;min-width:48px}
+
+
+.bt-icone{width:44px;height:44px;border-radius:14px;border:1px solid var(--borda);background:transparent;display:grid;place-items:center;cursor:pointer}
+.bt-icone svg{width:22px;height:22px}
+
+/* Botões: 600, sem contorno grosso */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.bt:active{transform:scale(.97)}
+.bt svg{width:20px;height:20px;flex:none}
+.bt-1{background:var(--bt1-bg);color:var(--bt1-tx)}.heroi .bt-1{background:#fff;color:#111}
+.bt-2{background:var(--bt2-bg);color:var(--bt2-tx)}
+.bt-3{background:transparent;color:var(--texto);border:1px solid var(--borda)}
+.bt-heroi2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.bt-heroi2:hover{background:rgba(255,255,255,.18)}
+
+/* Imagem 3D: só aparece se GLORIA.imagens tiver o arquivo. Movimento age na imagem inteira. */
+.im3d{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,20,80,.22))}
+.flutua{animation:flutua 6s ease-in-out infinite alternate}
+@keyframes flutua{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-12px) rotate(3deg)}}
+.balanca{animation:balanca 3.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes balanca{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.pula{animation:pula 1.8s cubic-bezier(.3,0,.3,1) infinite;transform-origin:50% 100%}
+@keyframes pula{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}60%{transform:translateY(0) scaleY(.95)}}
+
+/* ===== 1. Abertura: o tema do dia e a oferta do dia são o centro ===== */
+.heroi{position:relative;color:#fff;overflow:hidden;isolation:isolate;
+  background:linear-gradient(170deg,var(--heroi1) 0%,var(--heroi2) 55%,var(--heroi3) 100%);
+  padding:calc(60px + env(safe-area-inset-top)) 0 36px}
+.heroi::before{content:"";position:absolute;right:-20%;top:-30%;width:90vmax;height:90vmax;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--dia) 60%,transparent),transparent 70%);opacity:.30}
+.heroi::after{content:"";position:absolute;left:-30%;bottom:-50%;width:80vmax;height:80vmax;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(17,17,17,.30),transparent 70%);opacity:.5}
+:root[data-estado="fechado"] .heroi::before{opacity:.18} :root[data-estado="fechado"] .heroi::after{opacity:.2}
+/* Toldo que abre e fecha com a loja */
+.toldo{height:22px;transform-origin:top;transition:transform 1.4s cubic-bezier(.2,.9,.2,1.15);transform:scaleY(.3);
+  background:repeating-linear-gradient(90deg,#111111 0 24px,#ffffff 24px 48px);
+  -webkit-mask:radial-gradient(12px 8px at 12px 100%,transparent 98%,#000) 0 0/24px 100%;mask:radial-gradient(12px 8px at 12px 100%,transparent 98%,#000) 0 0/24px 100%;
+  box-shadow:0 6px 14px rgba(0,0,0,.18)}
+:root[data-estado="aberto"] .toldo.desce{transform:scaleY(1)}
+.h-grade{position:relative;display:grid;grid-template-areas:"topo" "vit" "baixo";gap:20px;padding-top:22px}
+.h-topo{grid-area:topo} .h-baixo{grid-area:baixo} .h-vit{grid-area:vit;position:relative}
+.saud{margin:0 0 10px;font-weight:400;font-size:15px;color:#e6e6e8}
+.tema-hoje{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.02em;font-size:clamp(34px,9.6vw,40px);text-wrap:balance}
+.tema-hoje small{display:block;font-size:.5em;font-weight:500;letter-spacing:0;color:#e6e6e8;margin-bottom:4px}
+.tema-hoje b{font-weight:700;color:#fff}
+.tema-nota{margin:10px 0 0;font-size:18px;font-weight:600;color:#fff}.tema-nota strong{color:var(--acento-hero)}
+.of-chamada{margin:12px 0 0;font-size:16px;color:#e6e6e8}
+.estado{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 4px}
+.estado .rotulo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:20px}
+.estado .rotulo::before{content:"";width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.22)}
+.estado[data-estado="fechado"] .rotulo::before{background:#b0b0ba;box-shadow:0 0 0 5px rgba(176,176,186,.2)}
+.estado .resto{font-weight:400;font-size:20px;color:#e6e6e8}
+.vira{display:inline-block}
+.vira i{display:inline-block;font-style:normal;animation:vira .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vira{from{transform:translateY(.6em) rotateX(80deg);opacity:0}}
+.linha-ent{margin:0 0 14px;font-size:16px;font-weight:400;color:#e6e6e8}
+.linha-ent a{color:#fff;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.acoes .bt{flex:1 1 180px}
+.mexer{margin-top:12px;min-height:44px;padding:0 16px;font-size:14px}
+/* A vitrine: arte de hoje em pé, as outras atrás em leque */
+.vit{position:relative;display:block;margin:0 auto 6px;width:min(44vw,176px);aspect-ratio:9/16;border:0;padding:0;background:none;cursor:pointer}
+.vit .folha{position:absolute;inset:0;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,8,40,.45);background:#171719;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.vit .folha img{width:100%;height:100%;object-fit:cover}
+.vit .f2{transform:translateX(16%) rotate(6deg) scale(.92);filter:brightness(.7)}
+.vit .f3{transform:translateX(-16%) rotate(-6deg) scale(.92);filter:brightness(.7)}
+.vit:hover .f1{transform:translateY(-6px)}
+.vit-rot{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);z-index:3;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;
+  background:rgba(8,16,60,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:500;color:#fff}
+.vit-rot::before{content:"";width:8px;height:8px;border-radius:50%;background:#111111;box-shadow:0 0 0 4px rgba(17,17,17,.15)}
+/* Sem arte hoje: o tema vive de cor, vidro e luz (e da imagem 3D, quando chegar) */
+.vit-tema{position:relative;overflow:hidden;border-radius:24px;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vit-tema::before{content:"";position:absolute;right:-30%;top:-40%;width:110%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--dia),transparent 72%);opacity:.55;z-index:-1}
+.vit-tema .vt-img{position:absolute;right:10px;top:10px;width:46%;max-width:150px;aspect-ratio:1}
+.vit-tema small{font-size:14px;color:#e6e6e8}
+.vit-tema b{display:block;font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1.15;margin:2px 0 8px;max-width:60%}
+.vit-tema ul{list-style:none;margin:0;padding:0;font-size:15px;color:#e6e6e8}
+.vit-tema:has(.vt-img:not([hidden])) ul{max-width:60%}.vit-tema small:empty,.vit-tema b:empty{display:none}.vit-tema:not(:has(.vt-img:not([hidden]))){min-height:0}
+.vit-tema li{padding:3px 0}
+.vit-tema li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#111111;margin:0 8px 2px 0}
+
+/* ===== 2. Divisória: a esteira do caixa. Sem texto. Sem imagem = borda de toldo. ===== */
+.esteira{position:relative;z-index:2;height:64px;overflow:hidden;contain:paint;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),
+    linear-gradient(180deg,#23262f,#12141a 55%,#0b0c10);
+  box-shadow:inset 0 3px 0 #9aa3b5,inset 0 4px 0 #3b4150,inset 0 -3px 0 #9aa3b5,inset 0 -4px 0 #3b4150}
+.esteira::after{content:"";position:absolute;inset:4px -14px 4px 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);animation:esteira-pano 1.4s linear infinite;pointer-events:none}
+@keyframes esteira-pano{to{transform:translateX(-14px)}}
+.et-fila{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;flex-wrap:nowrap;width:max-content;animation:esteira var(--et-dur,48s) linear infinite}
+@keyframes esteira{to{transform:translateX(-50%)}}
+.et-prod{flex:none;width:48px;height:48px;margin:0 22px;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.et-prod img{width:100%;height:100%;object-fit:contain;display:block}
+.et-barra{flex:none;width:70px;height:14px;margin:0 22px;border-radius:4px;transform:perspective(60px) rotateX(28deg);
+  background:linear-gradient(180deg,#eeeeee,#111111 45%,#777777);box-shadow:0 5px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.et-barra.az{background:linear-gradient(180deg,#cccccc,#111111 45%,#0a0a0a)}
+.esteira.vazia{height:22px;box-shadow:none;background:
+  radial-gradient(circle at 12px 0,#111111 11.5px,transparent 12px) 0 0/48px 14px repeat-x,
+  radial-gradient(circle at 36px 0,#111111 11.5px,transparent 12px) 0 0/48px 14px repeat-x,var(--fundo)}
+.esteira.vazia::after{display:none}
+
+/* Seções */
+.sec{padding:56px 0}
+.sec-tit{font-weight:600;font-size:clamp(26px,7.4vw,30px);line-height:1.15;letter-spacing:-.02em;color:var(--titulo);margin:0 0 8px;text-wrap:balance}
+.sec-sub{font-size:17px;color:var(--suave);margin:0 0 24px;max-width:600px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+
+/* ===== 3. Story da oferta do dia (abre pela abertura) ===== */
+.story{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden;touch-action:none}
+.story::backdrop{background:#000}
+.st-quadro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.st-quadro img{max-width:100%;max-height:100%;aspect-ratio:9/16;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.st-barras{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:5px;z-index:2}
+.st-barras span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.st-barras i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.st-cab{position:absolute;left:12px;right:6px;top:calc(22px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.st-cab b{font-size:15px;font-weight:500}
+.st-cab button{width:48px;height:48px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.st-pe{position:absolute;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.st-pe .bt{width:100%;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.st-pe small{color:#ddd;font-size:13px;text-shadow:0 1px 4px #000}
+
+/* ===== A semana do Mercado Glória ===== */
+.semana{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 16px 18px;margin:0 -16px;scrollbar-width:none}
+.semana::-webkit-scrollbar{display:none}
+.dia{flex:none;width:min(62vw,220px);min-height:190px;border-radius:22px;padding:18px;scroll-snap-align:start;position:relative;overflow:hidden;
+  background:var(--cartao);border:1px solid var(--borda-cartao);box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .4s}
+.dia .quando{align-self:flex-start;font-weight:500;font-size:14px;color:var(--suave)}
+.dia h3{margin:auto 0 0;font-weight:600;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.dia h3 span{display:block;font-size:15px;font-weight:500;color:var(--suave);letter-spacing:0;margin-bottom:2px}
+.dia .nota{font-size:14px;color:var(--suave);margin:4px 0 0}
+.dia .d-img{position:absolute;right:8px;top:10px;width:84px;height:84px}
+.dia::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.22;pointer-events:none}
+.dia.hoje{background:var(--marca-ui);color:var(--marca-ink);border-color:transparent;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.30)}
+.dia.hoje::after{opacity:.6}
+.dia.hoje .quando{background:var(--marca-chip);color:var(--marca-ink);padding:4px 12px;border-radius:999px;font-weight:600}
+.dia.hoje h3 span,.dia.hoje .nota{color:var(--marca-ink);opacity:.78}
+
+/* ===== 6. Setores ===== */
+.setores{display:grid;gap:14px}
+.setor{position:relative;overflow:hidden;border-radius:24px;min-height:200px;padding:22px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;
+  background:var(--cartao);border:1px solid var(--borda-cartao);box-shadow:var(--sombra);isolation:isolate}
+.setor::before{content:"";position:absolute;right:-25%;top:-35%;width:80%;aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent 72%);opacity:.26}
+.setor .s-img{position:relative;width:118px;height:118px;align-self:center}
+.setor .s-img .ac{position:absolute;width:52%;height:52%;right:-8%;bottom:-6%}
+.setor .s-img .ac2{left:-10%;right:auto;top:-8%;bottom:auto;width:46%;height:46%}
+.setor h3{margin:0;font-weight:600;font-size:24px;letter-spacing:-.01em;line-height:1.15}
+.setor p{margin:6px 0 16px;font-size:16px;color:var(--suave);max-width:360px}
+.setor .bt{justify-self:start}
+.setor .flutua,.setor .balanca,.setor .pula{animation-play-state:paused}
+.setor.vivo .flutua,.setor.vivo .balanca,.setor.vivo .pula{animation-play-state:running}
+.vapor{position:absolute;left:50%;top:-6px;width:60%;height:40%;transform:translateX(-50%);pointer-events:none}
+.vapor i{position:absolute;bottom:0;width:6px;height:28px;border-radius:6px;background:linear-gradient(transparent,rgba(160,160,170,.55));filter:blur(2px);animation:vapor 2.6s ease-in infinite paused}
+.vapor i:nth-child(1){left:20%} .vapor i:nth-child(2){left:48%;animation-delay:.8s} .vapor i:nth-child(3){left:76%;animation-delay:1.6s}
+.setor.vivo .vapor i{animation-play-state:running}
+@keyframes vapor{0%{transform:translateY(10px) scaleY(.7);opacity:0}30%{opacity:.9}100%{transform:translateY(-34px) scaleY(1.1);opacity:0}}
+
+/* ===== Dia do Glória ao lado da lista ===== */
+.par{display:grid}
+.par>.sec{min-width:0}
+/* 5. O dia do Mercado Glória */
+.dia-gloria{position:relative;padding-left:32px;margin:0;list-style:none;max-width:560px}
+.dia-gloria::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--borda)}
+.dr-fio{position:absolute;left:10px;top:8px;bottom:8px;width:3px;border-radius:2px;background:linear-gradient(var(--amarelo),var(--azul));transform-origin:top;transform:scaleY(0)}
+.dia-gloria li{position:relative;display:flex;align-items:baseline;gap:14px;padding:12px 16px;margin-bottom:10px;border-radius:16px;background:var(--cartao);border:1px solid var(--borda-cartao)}
+.dia-gloria li::before{content:"";position:absolute;left:-28px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--fundo);border:3px solid var(--suave)}
+.dia-gloria li.passou{opacity:.62}
+.dia-gloria li.passou::before{border-color:var(--azul);background:var(--azul)}
+.dia-gloria time{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;color:var(--titulo);min-width:58px}
+.dia-gloria b{font-weight:500;font-size:16px}
+.dr-agora{position:absolute;left:0;z-index:2;display:flex;align-items:center;gap:8px;pointer-events:none;transition:top .6s}
+.dr-agora i{width:22px;height:22px;border-radius:50%;background:var(--marca-ui);box-shadow:0 0 0 5px rgba(17,17,17,.3);animation:pulsa 2s ease-out infinite}
+.dr-agora span{background:var(--marca-ui);color:var(--marca-ink);font-weight:500;font-size:13px;padding:3px 10px;border-radius:999px}
+@keyframes pulsa{70%{box-shadow:0 0 0 12px rgba(17,17,17,0)}}
+
+/* ===== 4. Lista de compras ===== */
+.lista-cartao{border-radius:24px;padding:20px;background:var(--firme);border:1px solid var(--borda-cartao);box-shadow:var(--sombra)}
+.sacola{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.sacola .sac-img{width:64px;height:64px;flex:none;transition:transform .3s}
+.sacola.pulo .sac-img,.sacola.pulo .sac-num{transform:scale(1.18)}
+.sac-num{min-width:44px;height:44px;padding:0 10px;border-radius:999px;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:600;font-size:17px;transition:transform .3s;flex:none}
+.sac-barra{flex:1;height:8px;border-radius:4px;background:var(--borda);overflow:hidden}
+.sac-barra i{display:block;height:100%;background:#111111;transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
+.sac-txt{font-size:14px;color:var(--suave);white-space:nowrap}
+.add{display:flex;gap:10px}
+.add input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1px solid var(--borda);background:transparent;padding:0 16px;font:400 16px Inter,system-ui,sans-serif;color:var(--texto)}
+.add input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(17,17,17,.15)}
+.add .bt{min-width:52px;padding:0 18px}
+.itens{list-style:none;margin:14px 0;padding:0}
+.itens li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--borda);animation:entra .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes entra{from{transform:translateX(-14px);opacity:0}}
+.itens .risca{flex:1;display:flex;align-items:center;gap:12px;min-height:50px;background:none;border:0;text-align:left;cursor:pointer;font-size:16px;padding:0}
+.itens .risca i{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--suave);flex:none;display:grid;place-items:center}
+.itens li.ok .risca span{text-decoration:line-through;color:var(--suave)}
+.itens li.ok .risca i{background:var(--azul);border-color:var(--azul)}
+.itens li.ok .risca i::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.itens .tira{width:44px;height:44px;border:0;background:none;color:var(--suave);font-size:22px;cursor:pointer;border-radius:12px}
+.vazia{color:var(--suave);margin:14px 0}
+.modo{display:flex;gap:6px;margin:6px 0 12px;padding:4px;border-radius:999px;background:var(--borda)}
+.modo button{flex:1;min-height:46px;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer;color:var(--texto)}
+.modo button[aria-pressed="true"]{background:var(--azul);color:#fff;font-weight:600}
+.ent-estado{display:flex;align-items:center;gap:10px;font-weight:500;margin:0 0 14px}
+.ent-estado::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--aberto);flex:none}
+.ent-estado[data-estado="fechado"]::before{background:var(--fechado)}
+.ent-estado[data-estado="aberto"]{color:var(--aberto)} .ent-estado[data-estado="fechado"]{color:var(--fechado)}
+.lista-cartao .bt-2{width:100%}
+.aviso-lista{color:var(--suave);font-size:14px;margin:10px 0 0;text-align:center}
+
+/* ===== 8. Como chegar ===== */
+.chegar{display:grid;gap:18px}
+.mapa{border-radius:24px;overflow:hidden;background:var(--mapa);border:1px solid var(--borda-cartao);box-shadow:var(--sombra);aspect-ratio:4/3}
+.mapa svg{width:100%;height:100%;display:block}
+.pino-onda{transform-box:fill-box;transform-origin:center;animation:onda 2.2s ease-out infinite}
+@keyframes onda{from{transform:scale(.4);opacity:.8}to{transform:scale(2.4);opacity:0}}
+.pino{animation:quica 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes quica{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.end-grande{font-weight:600;font-size:clamp(24px,6.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
+.end-resto{font-size:16px;color:var(--suave);margin:0 0 18px}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+.botoes .bt{flex:1 1 160px}
+.horas{margin-top:20px;border-radius:20px;padding:18px 20px;background:var(--firme);border:1px solid var(--borda-cartao)}
+.horas h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.horas table{width:100%;border-collapse:collapse;font-size:16px}
+.horas th{text-align:left;font-weight:400;padding:9px 0;color:var(--suave)}
+.horas td{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.horas tr+tr{border-top:1px solid var(--borda)}
+.horas tr.agora th{color:var(--texto);font-weight:500}
+.horas tr.agora th::after{content:"hoje";margin-left:8px;font-size:12px;font-weight:600;background:var(--amarelo);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:1px}
+.prox{margin:12px 0 0;font-weight:500;color:var(--titulo)}
+
+/* Fotos */
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.galeria figure{flex:none;width:min(78vw,340px);margin:0;scroll-snap-align:start}
+.galeria img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.fachada{margin:0 0 18px}
+.fachada img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.galeria figcaption{color:var(--suave);font-size:14px;margin-top:6px}
+
+/* Rodapé fino: logo, ícones redondos, dois links discretos e a linha de direitos */
+.rodape{background:#111111;color:#fff;margin-top:24px;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+.rp{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo icones" "txt txt" "dir dir";align-items:center;gap:0 16px}
+.rp-icones{margin-bottom:4px!important}
+.rodape .logo-b{grid-area:logo;height:30px;width:auto;margin:0}
+.rp-icones{grid-area:icones;display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.rp-icones a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);color:#fff;transition:background .2s,border-color .2s}
+.rp-icones a:hover,.rp-icones a:focus-visible{background:rgba(255,255,255,.14);border-color:#fff}
+.rp-icones svg{width:22px;height:22px}
+.rp-txt{grid-area:txt;display:flex;flex-wrap:wrap;gap:0 4px;font-size:13px}
+.rp-txt a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin-left:-8px;color:#e6e6e8;text-decoration:underline;text-decoration-color:rgba(230,230,232,.45);text-underline-offset:3px}
+.rp-txt a+a{margin-left:0}
+.rp-txt a:hover{color:#fff}
+.rp-dir{grid-area:dir;color:#d0d0d4;font-size:12px;white-space:nowrap;line-height:1.4}
+
+/* Acentos da marca Glória */
+.barra{background:var(--marca);border-bottom-color:rgba(255,255,255,.22)}.barra .bt-icone{color:#fff;border-color:rgba(255,255,255,.35)}
+.barra .logo-clara{display:none!important}.barra .logo-escura{display:block!important}
+.bt-1,.bt-2{background:var(--marca-botao);color:#fff}
+.heroi .bt-1{background:var(--marca-botao);color:#fff}
+.bt-1:hover,.bt-2:hover{background:#a90d26}
+.bt-3{border-color:var(--marca);color:var(--marca-texto)}
+.tema-hoje b{color:var(--acento-hero)}
+.vit-tema small{color:#ffb5bf}
+.vit-tema li::before{background:var(--acento-hero)}
+.vit-tema li strong{color:#ffb5bf}
+.sec-tit::after{content:"";display:block;width:48px;height:3px;margin-top:10px;border-radius:3px;background:var(--marca-botao)}
+.dia.hoje{background:var(--cartao);color:var(--texto);border:2px solid var(--marca);box-shadow:0 12px 30px rgba(153,0,0,.16)}
+.dia.hoje .quando{background:var(--marca-botao);color:#fff}
+.dia.hoje h3 span,.dia.hoje .nota{color:var(--marca-texto);opacity:1}
+.setor{border-top:3px solid var(--marca)}
+.dr-agora i{background:var(--marca-botao);box-shadow:0 0 0 5px rgba(200,16,46,.22)}
+.dr-agora span{background:var(--marca);color:#fff}
+.rodape{background:#790000}
+@media (min-width:760px){
+  .rodape{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}
+  .rp{grid-template-columns:auto auto 1fr auto;grid-template-areas:"logo dir txt icones";gap:0 24px;min-height:52px}
+  .rp-icones{margin-bottom:0!important}
+  .rodape .logo-b{height:34px}
+  .rp-txt{justify-content:flex-end}
+}
+
+/* ===== 7. Botão de WhatsApp que acompanha ===== */
+.zap-voa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 7px;border-radius:999px;
+  background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);border:1px solid var(--vidro-borda);box-shadow:0 12px 30px rgba(0,20,80,.22);
+  color:var(--texto);font-weight:600;text-decoration:none;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+.zap-voa i{width:40px;height:40px;border-radius:50%;background:#111111;display:grid;place-items:center;flex:none}
+.zap-voa i svg{width:21px;height:21px}
+.zap-voa.some{transform:translateY(140%);opacity:0;pointer-events:none}
+.zap-voa span{display:inline-block;animation:troca .35s ease}
+@keyframes troca{from{opacity:0;transform:translateY(6px)}}
+
+/* Tablet e computador: composição própria, não o celular esticado */
+@media (min-width:760px){
+  .h-grade{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"topo vit" "baixo vit";column-gap:48px;row-gap:22px;align-content:center;padding:28px 0 8px}
+  .h-topo{align-self:end} .h-baixo{align-self:start}
+  .heroi{padding-bottom:44px}
+  .tema-hoje{font-size:clamp(40px,4.6vw,56px)}
+  .saud{font-size:16px;margin-bottom:14px}
+  .estado .rotulo,.estado .resto{font-size:20px}
+  .acoes .bt{flex:0 0 auto}
+  .vit{width:auto;height:clamp(380px,60vh,540px);margin:0 40px 0 0}
+  .vit-tema{width:340px;min-height:260px;justify-content:flex-end;padding:26px}
+  .vit-tema:has(.vt-img:not([hidden])){aspect-ratio:4/5}
+  .vit-tema .vt-img{width:62%;max-width:none;right:50%;transform:translateX(50%);top:8%}
+  .vit-tema b{font-size:30px;max-width:none}
+  .vit-tema:has(.vt-img:not([hidden])) ul{max-width:none}
+  .vit-tema:has(.vt-img:not([hidden])) .vt-img{width:50%;top:5%}
+  .vit-tema:not(:has(.vt-img:not([hidden]))){min-height:0}
+  .sec{padding:64px 0}
+  .sec-tit{font-size:clamp(30px,3vw,36px)}
+  .sec-sub{font-size:18px}
+  .semana{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:8px 0 4px}
+  .dia{width:auto}
+  .setores{grid-template-columns:1fr 1fr;gap:16px}
+  .setor{min-height:220px;padding:26px 28px}
+  .setor .s-img{width:140px;height:140px}
+  .chegar{grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .botoes .bt{white-space:nowrap}
+}
+@media (min-width:1100px){
+  .semana{grid-template-columns:repeat(6,1fr)}
+  .dia{min-height:200px}
+  .dia h3{font-size:19px}
+  .dia .d-img{width:72px;height:72px}
+  .par{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:1152px;margin:0 auto;padding:0 16px}
+  .par>.sec>.cx{padding:0}
+  .setor .s-img{width:160px;height:160px}
+}
+
+/* Movimento só para quem quer movimento */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .toldo{transform:scaleY(1)} :root[data-estado="fechado"] .toldo{transform:scaleY(.3)}
+  .et-fila{transform:none}
+  .vapor{display:none}
+  .dr-fio{transform:scaleY(1)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="barra">
+  <div class="cx">
+    <a href="#topo" class="logo-link" aria-label="Mercado Glória, início"><img class="logo logo-clara" src="img/logo-gloria-vermelha.svg" alt="Mercado Glória" width="300" height="90" fetchpriority="high"><img class="logo logo-escura" src="img/logo-gloria-branca.svg" alt="" aria-hidden="true" width="300" height="90"></a>
+    <button class="bt-icone" id="btTema" type="button" aria-label="Mudar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+
+<div class="luzes" aria-hidden="true"><div class="luz l1"></div><div class="luz l2"></div><div class="luz l3"></div></div>
+
+<main id="topo">
+  <!-- 1. Abertura: tema do dia + oferta do dia -->
+  <section class="heroi" id="heroi" data-zap="base" aria-labelledby="temaHoje">
+    <div class="toldo" id="toldo" aria-hidden="true"></div>
+    <div class="cx h-grade">
+      <div class="h-topo">
+        <p class="saud" id="saud">Boa tarde, Goiânia!</p>
+        <h1 class="tema-hoje" id="temaHoje"><small id="temaQuando">Hoje é</small><b id="temaNome">Mercado Glória</b></h1>
+        <p class="tema-nota" id="temaNota" hidden></p>
+        <p class="of-chamada" id="ofChamada" hidden></p>
+      </div>
+      <div class="h-vit">
+        <button class="vit" id="vit" type="button" hidden aria-label="Ver a oferta do dia em tela cheia"><span class="vit-rot">Oferta do dia · toque para ver</span></button>
+        <div class="vit-tema" id="vitTema">
+          <div class="vt-img" hidden><img class="im3d flutua" id="vtImg" alt="" loading="lazy" decoding="async"></div>
+          <small id="vtQuando">Tema de hoje</small><b id="vtNome"></b>
+          <ul id="vtLista"></ul>
+        </div>
+      </div>
+      <div class="h-baixo">
+        <p class="estado" id="estado" role="status"><span class="rotulo">Aberto agora</span><span class="resto vira"></span></p>
+        <p class="linha-ent" id="linhaEnt" hidden><a href="#lista"></a></p>
+        <div class="acoes">
+          <a class="bt bt-1" id="btZap" href="#" hidden><svg><use href="#zap"/></svg><span>Pedir pelo WhatsApp</span></a>
+          <a class="bt bt-heroi2" id="btVerOferta" href="#heroi" hidden>Ver a oferta do dia</a>
+          <a class="bt bt-heroi2" id="btChegar" href="#chegar" hidden>Como chegar</a>
+        </div>
+        <button class="bt bt-heroi2 mexer" id="btMexer" type="button" hidden>Mexer a vitrine com o celular</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Divisória: esteira do caixa (só enfeite, sem texto) -->
+  <div class="esteira" id="esteira" aria-hidden="true"><div class="et-fila" id="etFila"></div></div>
+
+  <!-- 3. Oferta do dia -->
+
+  <!-- A semana do Mercado Glória -->
+  <section class="sec" id="semana" data-zap="base" aria-labelledby="semTit">
+    <div class="cx">
+      <h2 class="sec-tit rv" id="semTit">A semana do Mercado Glória</h2>
+      <p class="sec-sub rv" id="semSub">Terça tem 10% no hortifrúti · quinta, carnes · sexta, 10% em toda cerveja.</p>
+      <div class="semana" id="semanaRow"></div>
+    </div>
+  </section>
+
+  <!-- 6. Setores -->
+  <section class="sec" id="setores" aria-labelledby="setTit">
+    <div class="cx">
+      <h2 class="sec-tit rv" id="setTit">Do hortifrúti à festa, tudo perto de você</h2>
+      <p class="sec-sub rv">Hortifrúti, açougue com corte na hora, padaria com pão quentinho e lanche da tarde, bebidas e cervejas, mercearia, estação fit, artigos para festa e pets.</p>
+      <div class="setores">
+        <article class="setor rv" data-zap="acougue" style="--c:#111111">
+          <div><h3>Açougue</h3><p>Açougue com corte na hora, do jeito que você pede.</p>
+          <a class="bt bt-2" data-pedir="açougue" href="#"><svg><use href="#zap"/></svg>Pedir do açougue</a></div>
+          <div class="s-img" hidden aria-hidden="true"><img class="im3d flutua" data-img="carne" alt=""></div>
+        </article>
+        <article class="setor rv" data-zap="padaria" style="--c:#111111">
+          <div><h3>Padaria</h3><p id="fPadaria">Pão quentinho e opções para o lanche da tarde.</p>
+          <a class="bt bt-2" data-pedir="padaria" href="#"><svg><use href="#zap"/></svg>Pedir da padaria</a></div>
+          <div class="s-img" hidden aria-hidden="true"><span class="vapor"><i></i><i></i><i></i></span><img class="im3d flutua" data-img="pao" alt=""></div>
+        </article>
+        <article class="setor rv" data-zap="hortifruti" style="--c:#111111">
+          <div><h3>Hortifruti</h3><p id="fHorti">Frutas, verduras e legumes fresquinhos. Terça tem 10% no hortifrúti.</p>
+          <a class="bt bt-2" data-pedir="hortifruti" href="#"><svg><use href="#zap"/></svg>Pedir do hortifruti</a></div>
+          <div class="s-img" hidden aria-hidden="true"><img class="im3d pula" data-img="tomate" alt=""><img class="im3d ac balanca" data-img="folha" alt=""><img class="im3d ac ac2 pula" data-img="maca" alt=""></div>
+        </article>
+        <article class="setor rv" data-zap="mercearia" style="--c:#111111">
+          <div><h3>Mercearia</h3><p>Mercearia completa, bebidas, cervejas, estação fit, festa e pets.</p>
+          <a class="bt bt-2" data-pedir="mercearia" href="#"><svg><use href="#zap"/></svg>Pedir da mercearia</a></div>
+          <div class="s-img" hidden aria-hidden="true"><img class="im3d flutua" data-img="mercearia" alt=""></div>
+        </article>
+        <article class="setor rv" data-zap="base" style="--c:#111111">
+          <div><h3>Bebidas e cervejas</h3><p>Sexta tem 10% de desconto em toda cerveja.</p>
+          <a class="bt bt-2" data-pedir="bebidas" href="#"><svg><use href="#zap"/></svg>Pedir bebidas</a></div>
+          <div class="s-img" hidden aria-hidden="true"><img class="im3d flutua" data-img="economia" alt=""></div>
+        </article>
+        <article class="setor rv" data-zap="base" style="--c:#111111">
+          <div><h3>Estação fit, festa e pets</h3><p>Temos opções para cuidar de você, preparar sua comemoração e receber bem seu pet.</p>
+          <a class="bt bt-2" data-pedir="outros" href="#"><svg><use href="#zap"/></svg>Consultar pelo WhatsApp</a></div>
+          <div class="s-img" hidden aria-hidden="true"><img class="im3d flutua" data-img="ofertas" alt=""></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="par">
+  <!-- 5. O dia do Mercado Glória -->
+  <section class="sec" id="diaGlória" data-zap="base" aria-labelledby="drTit">
+    <div class="cx">
+      <h2 class="sec-tit rv" id="drTit">O dia do Mercado Glória</h2>
+      <p class="sec-sub rv" id="drSub"></p>
+      <ol class="dia-gloria" id="drLista"><span class="dr-fio" id="drFio" aria-hidden="true"></span></ol>
+    </div>
+  </section>
+
+  <!-- 4. Lista de compras -->
+  <section class="sec" id="lista" data-zap="lista" aria-labelledby="liTit" hidden>
+    <div class="cx">
+      <h2 class="sec-tit rv" id="liTit">Monte sua lista e peça pelo WhatsApp.</h2>
+      <p class="sec-sub rv">Escreva o que precisa e mande pronta no WhatsApp do Glória. A lista fica guardada neste aparelho.</p>
+      <div class="lista-cartao rv">
+        <div class="sacola" id="sacola" aria-hidden="true">
+          <img class="im3d sac-img" data-img="sacola" alt="" hidden>
+          <span class="sac-num" id="sacConta">0</span>
+          <span class="sac-barra"><i id="sacEnche"></i></span>
+          <span class="sac-txt" id="sacTxt">na sacola</span>
+        </div>
+          <form class="add" id="addForm" autocomplete="off">
+            <label class="sr" for="addTxt">Item da lista</label>
+            <input id="addTxt" maxlength="80" placeholder="Ex.: 1 kg de alcatra">
+            <button class="bt bt-1" type="submit" aria-label="Pôr na lista">Pôr</button>
+          </form>
+          <ul class="itens" id="itens"></ul>
+          <p class="vazia" id="vazia">Sua lista está vazia. Toque num item para riscar.</p>
+          <div class="modo" role="group" aria-label="Como você quer receber">
+            <button type="button" id="mEnt" aria-pressed="true">Entrega</button>
+            <button type="button" id="mBus" aria-pressed="false">Retirar na loja</button>
+          </div>
+          <p class="ent-estado" id="entEstado" data-estado="aberto"></p><p class="ent-estado">Fazemos entrega. Peça pelo WhatsApp.</p>
+          <a class="bt bt-2" id="btLista" href="#"><svg><use href="#zap"/></svg><span>Mandar lista no WhatsApp</span></a>
+          <p class="aviso-lista" id="avisoLista">Itens riscados não vão na mensagem.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- 8. Como chegar -->
+  <section class="sec" id="chegar" data-zap="base" aria-labelledby="chTit">
+    <div class="cx">
+      <h2 class="sec-tit rv" id="chTit">Como chegar</h2>
+      <div class="chegar">
+        <div class="mapa rv" id="mapaBox" hidden>
+          <svg viewBox="0 0 400 300" role="img" aria-label="Mapa desenhado com o ponto do Glória">
+            <rect width="400" height="300" fill="var(--mapa)"/>
+            <g fill="var(--quadra)"><rect x="18" y="18" width="104" height="70" rx="8"/><rect x="146" y="18" width="110" height="70" rx="8"/><rect x="280" y="18" width="104" height="70" rx="8"/><rect x="18" y="112" width="104" height="76" rx="8"/><rect x="280" y="112" width="104" height="76" rx="8"/><rect x="18" y="212" width="104" height="72" rx="8"/><rect x="146" y="212" width="110" height="72" rx="8"/><rect x="280" y="212" width="104" height="72" rx="8"/></g>
+            <rect x="146" y="112" width="110" height="76" rx="8" fill="var(--parque)"/>
+            <g stroke="var(--rua)" stroke-width="14" stroke-linecap="round"><path d="M0 100 H400 M0 200 H400 M134 0 V300 M268 0 V300"/></g>
+            <path d="M-10 260 L410 40" stroke="var(--rua)" stroke-width="22" stroke-linecap="round"/>
+            <path d="M-10 260 L410 40" stroke="#111111" stroke-width="2" stroke-dasharray="10 10" opacity=".7"/>
+            <text x="300" y="196" font-family="Inter,sans-serif" font-weight="500" font-size="13" fill="var(--suave)">Rua Vitória</text>
+            <circle class="pino-onda" cx="201" cy="150" r="20" fill="#111111"/>
+            <g class="pino"><path d="M201 152 C186 132 180 124 180 112 a21 21 0 0 1 42 0 c0 12 -6 20 -21 40Z" fill="#111111" stroke="#fff" stroke-width="3"/><circle cx="201" cy="112" r="8" fill="#111111"/></g>
+          </svg>
+        </div>
+        <div class="rv">
+          <!-- Ponto único para a foto real da fachada: aparece quando o arquivo existir. -->
+          <figure class="fachada" id="fachadaBox" hidden><img id="fachadaImg" alt="Fachada do Mercado Glória" width="640" height="480" loading="lazy" decoding="async" onload="this.parentNode.hidden=false" onerror="this.parentNode.hidden=true"></figure>
+          <div id="endBox" hidden>
+            <p class="end-grande" id="endRua"></p>
+            <p class="end-resto" id="endResto"></p>
+            <div class="botoes">
+              <a class="bt bt-2" id="btMapa" href="#" target="_blank" rel="noopener">Abrir no mapa</a>
+              <button class="bt bt-3" id="btCopiar" type="button">Copiar endereço</button>
+              <a class="bt bt-3" id="btTel" href="#" hidden></a>
+            </div>
+          </div>
+          <div class="horas">
+            <h3>Horários</h3>
+            <table>
+              <tr id="hrSemana"><th>Segunda a sábado</th><td></td></tr>
+              <tr id="hrDomingo"><th>Domingos e feriados</th><td></td></tr>
+            </table>
+            <div id="horasEnt" hidden>
+              <h3 style="margin-top:16px">Entrega</h3>
+              <table>
+                <tr id="enUtil"><th>Segunda a sexta</th><td></td></tr>
+                <tr id="enSab"><th>Sábado</th><td></td></tr>
+                <tr id="enDom"><th>Domingos e feriados</th><td></td></tr>
+              </table>
+            </div>
+            <p class="prox" id="proxFeriado" hidden></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fotos: só com fotos -->
+  <section class="sec" id="fotos" hidden aria-labelledby="ftTit">
+    <div class="cx"><h2 class="sec-tit rv" id="ftTit">Por dentro do Glória</h2><div class="galeria" id="galeria"></div></div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape">
+  <div class="cx rp">
+    <img class="logo-b" src="img/logo-gloria-branca.svg" alt="Mercado Glória" width="300" height="90" style="width:auto">
+    <small class="rp-dir">© Mercado Glória · Goiânia</small>
+    <nav class="rp-txt" id="trabalhe" aria-label="Contato do Mercado Glória"></nav>
+    <ul class="rp-icones" id="contatos"></ul>
+  </div>
+</footer>
+
+<a class="zap-voa some" id="zapVoa" href="#" hidden><i><svg style="color:#fff"><use href="#zap"/></svg></i><span>Pedir agora</span></a>
+
+<dialog class="story" id="story" aria-label="Oferta do dia">
+  <div class="st-barras" id="stBarras"></div>
+  <div class="st-cab"><b>Oferta do dia · Glória</b><button type="button" id="stFechar" aria-label="Fechar">×</button></div>
+  <div class="st-quadro" id="stQuadro"><img id="stImg" alt="" loading="lazy" decoding="async"></div>
+  <div class="st-pe"><a class="bt bt-1" id="stPedir" href="#"><svg><use href="#zap"/></svg>Pedir essa oferta no WhatsApp</a><small>Toque nos lados para trocar · segure para pausar · arraste para baixo para fechar</small></div>
+</dialog>
+
+<script>
+(function () {
+  var R = GLORIA, $ = function (id) { return document.getElementById(id); };
+  var DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function min(hhmm) { var p = hhmm.split(":"); return +p[0] * 60 + +p[1]; }
+  function iso(y, m, d) { return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+  function somaDia(dataIso, n) { var p = dataIso.split("-"); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return iso(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+  function diaSemana(dataIso) { var p = dataIso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); }
+  function feriado(dataIso) { for (var i = 0; i < R.feriados.length; i++) if (R.feriados[i].data === dataIso) return R.feriados[i]; return null; }
+  function especial(dataIso) { for (var i = 0; i < (R.especiais || []).length; i++) if (R.especiais[i].data === dataIso) return R.especiais[i]; return null; }
+  function grade(dataIso) {
+    var x = especial(dataIso);
+    if (x) return x.fechado ? null : x;
+    var f = feriado(dataIso);
+    if (f && f.fechado) return null;
+    return (f || diaSemana(dataIso) === 0) ? R.horario.domingo : R.horario.semana;
+  }
+  function agora() {
+    var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { data: p.year + "-" + p.month + "-" + p.day, min: +p.hour * 60 + +p.minute };
+  }
+  function gradeEnt(d) { if (!R.entrega) return null; var w = diaSemana(d); return (feriado(d) || especial(d) || w === 0) ? R.entrega.domingo : w === 6 ? R.entrega.sabado : R.entrega.util; }
+  function hm(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+  var IMG_TEMA = { limpeza: "limpeza", hortifruti: "tomate", suina: "suino", carne: "carne", economia: "economia", ofertas: "ofertas" };
+  function img(k) { return (R.imagens && R.imagens[k]) || ""; }
+  function tema(w) { for (var i = 0; i < (R.temas || []).length; i++) if (R.temas[i].dia === w) return R.temas[i]; return null; }
+  function marcosDo(d, g) {
+    var w = diaSemana(d);
+    var fer = !!(feriado(d) || w === 0);
+    return (R.marcos || []).filter(function (m) { return m.hora && !(m.semFeriado && fer) && m.dias.indexOf(w) > -1 && g && min(m.hora) >= min(g.abre) && min(m.hora) < min(g.fecha); });
+  }
+
+  var zap = R.whatsapp ? "https://wa.me/" + R.whatsapp.replace(/\D/g, "") : "";
+  function zapMsg(t) { return zap + "?text=" + encodeURIComponent(t); }
+  var e = R.endereco, temEnd = !!(e && e.rua);
+  var endLinha = temEnd ? [e.rua, e.bairro, (e.cidade ? e.cidade + (e.uf ? " - " + e.uf : "") : ""), e.cep].filter(Boolean).join(", ") : "";
+  var mapa = R.mapa || (temEnd ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(R.nome + ", " + endLinha) : "");
+
+  var S = {}; // estado calculado, usado pelo botão que acompanha e lista
+  function viraTexto(el, t) {
+    if (el.dataset.t === t) return; el.dataset.t = t; el.textContent = "";
+    if (calmo) { el.textContent = t; return; }
+    t.split("").forEach(function (c, i) { var s = document.createElement("i"); s.textContent = c === " " ? " " : c; s.style.animationDelay = (i * 28) + "ms"; el.appendChild(s); });
+    el.setAttribute("aria-label", t);
+  }
+
+  function atualiza() {
+    var n = agora(), g = grade(n.data), w = diaSemana(n.data), est = $("estado");
+    var aberto = !!(g && n.min >= min(g.abre) && n.min < min(g.fecha)), rot, resto, prox = null;
+    if (aberto) {
+      var falta = min(g.fecha) - n.min;
+      rot = "Aberto agora";
+      resto = falta <= 60 ? "fecha em " + falta + " min" : "fecha às " + g.fecha;
+    } else {
+      rot = "Fechado";
+      if (g && n.min < min(g.abre)) { resto = "abre hoje às " + g.abre; prox = "hoje"; }
+      else for (var i = 1; i <= 7; i++) {
+        var d = somaDia(n.data, i), gg = grade(d);
+        if (gg) { resto = "abre " + (i === 1 ? "amanhã" : DIAS[diaSemana(d)]) + " às " + gg.abre; prox = i === 1 ? "amanhã" : DIAS[diaSemana(d)]; break; }
+      }
+    }
+    est.dataset.estado = aberto ? "aberto" : "fechado";
+    est.querySelector(".rotulo").textContent = rot;
+    viraTexto(est.querySelector(".resto"), resto || "");
+    var h = Math.floor(n.min / 60);
+    document.documentElement.dataset.luz = (h < 5 || h >= 18) ? "noite" : h < 11 ? "manha" : h < 16 ? "dia" : "tarde";
+    document.documentElement.dataset.estado = aberto ? "aberto" : "fechado";
+
+    // Saudação com a cidade, nunca o bairro
+    $("saud").textContent = (h >= 5 && h < 12 ? "Bom dia, " : h >= 12 && h < 18 ? "Boa tarde, " : "Boa noite, ") + (R.cidade || "Goiânia") + "!";
+
+    // Oferta somente nos dias definidos; feriados ficam sem destaque.
+    var t = (feriado(n.data) || especial(n.data)) ? null : tema(w), quando = "Hoje é";
+    if (t) {
+      $("temaQuando").textContent = ""; $("temaNome").textContent = t.nome;
+      document.documentElement.style.setProperty("--dia", t.cor);
+      var ti = img(IMG_TEMA[t.desenho]); $("vtImg").parentNode.hidden = !ti; if (ti && $("vtImg").getAttribute("src") !== ti) $("vtImg").src = ti;
+      $("vtQuando").textContent = "Tema de hoje"; $("vtNome").textContent = "";
+      $("vtLista").innerHTML = "";
+      if (t.nota) {
+        var nota = document.createElement("li");
+        if (t.nota.indexOf("10%") === 0) { var dez = document.createElement("strong"); dez.textContent = "10%"; nota.appendChild(dez); nota.appendChild(document.createTextNode(t.nota.slice(3))); }
+        else nota.textContent = t.nota;
+        $("vtLista").appendChild(nota);
+      }
+    } else {
+      $("temaQuando").textContent = ""; $("temaNome").textContent = R.nome;
+      $("vtQuando").textContent = ""; $("vtNome").textContent = "";
+      $("vtImg").parentNode.hidden = true;
+    }
+    S.tema = t; S.temaQuando = quando; S.aberto = aberto; S.prox = prox; S.g = g; S.n = n;
+
+    // Entrega
+    var ge = gradeEnt(n.data), on = !!(ge && n.min >= min(ge.abre) && n.min < min(ge.fecha)), entTxt = "";
+    if (R.entrega) {
+      $("linhaEnt").hidden = false; $("linhaEnt").firstChild.href = zapMsg("Olá, Glória! Quero pedir para ENTREGAR em casa.");
+      $("entEstado").textContent = entTxt; $("entEstado").dataset.estado = on ? "aberto" : "fechado";
+      var fd = !!(feriado(n.data) || especial(n.data) || w === 0);
+      $("enUtil").classList.toggle("agora", !fd && w < 6); $("enSab").classList.toggle("agora", !fd && w === 6); $("enDom").classList.toggle("agora", fd);
+    }
+    S.entregando = on; S.ge = ge;
+    var fh = feriado(n.data), xh = especial(n.data), dom = !!((fh && !xh) || w === 0);
+    $("hrSemana").classList.toggle("agora", !dom && !xh); $("hrDomingo").classList.toggle("agora", dom);
+
+    // Toldo desce quando a loja está aberta
+    setTimeout(function () { $("toldo").classList.add("desce"); }, 250);
+
+    // Aviso de data especial (7 dias) ou feriado (30 dias)
+    var px = null, aviso = "";
+    for (var j = 0; j < 7 && !px; j++) px = especial(somaDia(n.data, j));
+    if (px) { var pp = px.data.split("-"); aviso = px.nome + ", " + pp[2] + "/" + pp[1] + ": " + (px.fechado ? "fechado" : px.abre + " às " + px.fecha); }
+    else {
+      var pf = null;
+      for (var k = 0; k <= 30 && !pf; k++) { var dd = somaDia(n.data, k); if (feriado(dd)) pf = feriado(dd); }
+      if (pf) { var p = pf.data.split("-"); aviso = (pf.data === n.data ? "Hoje é " : "Próximo feriado: ") + pf.nome + ", " + p[2] + "/" + p[1] + " · " + (pf.fechado ? "fechado" : R.horario.domingo.abre + " às " + R.horario.domingo.fecha); }
+    }
+    $("proxFeriado").hidden = !aviso; $("proxFeriado").textContent = aviso; S.aviso = aviso;
+
+    var vl = $("vtLista"), vi = [];
+    if (S.temaQuando === "Hoje é" || !S.tema) { marcosDo(n.data, g).forEach(function (m) { vi.push(m.nome + " às " + m.hora); }); if (g) vi.push(aberto ? "Aberto até " + g.fecha : "Hoje das " + g.abre + " às " + g.fecha); }
+    vl.innerHTML = "";
+    function comDez(el, x) { if (x.indexOf("10%") === 0) { var dez = document.createElement("strong"); dez.textContent = "10%"; el.appendChild(dez); el.appendChild(document.createTextNode(x.slice(3))); } else el.textContent = x; }
+    var nt = S.tema && S.tema.nota; $("temaNota").hidden = !nt; $("temaNota").textContent = ""; if (nt) { comDez($("temaNota"), nt); var ln = document.createElement("li"); comDez(ln, nt); vl.appendChild(ln); }
+    vi.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; vl.appendChild(li); });
+    diaGlória(); semana(); zapLabel(); textoBotoes();
+  }
+
+  // 5. O dia do Mercado Glória
+  function diaGlória() {
+    var n = S.n, g = S.g, ul = $("drLista"), fio = $("drFio");
+    ul.querySelectorAll("li,.dr-agora").forEach(function (x) { x.remove(); });
+    if (!g) { $("drSub").textContent = "Hoje o Glória não abre."; return; }
+    var fh = especial(n.data) || feriado(n.data);
+    $("drSub").textContent = "Hoje, " + DIAS[diaSemana(n.data)] + (fh ? " · " + fh.nome : "") + ". Do abrir ao fechar.";
+    var m = [{ h: g.abre, n: "A loja abre", o: 0 }];
+    marcosDo(n.data, g).forEach(function (x) { m.push({ h: x.hora, n: x.nome, o: 1 }); });
+    var ge = gradeEnt(n.data);
+    if (ge) { m.push({ h: ge.abre, n: "Entrega começa", o: 2 }); m.push({ h: ge.fecha, n: "Entrega encerra", o: 3 }); }
+    m.push({ h: g.fecha, n: "A loja fecha", o: 4 });
+    m.sort(function (a, b) { return min(a.h) - min(b.h) || a.o - b.o; });
+    var lis = m.map(function (x) {
+      var li = document.createElement("li"); li.className = "rv vis" + (min(x.h) <= n.min ? " passou" : "");
+      li.innerHTML = "<time></time><b></b>"; li.firstChild.textContent = x.h; li.lastChild.textContent = x.n; ul.appendChild(li); return li;
+    });
+    // Onde o dia está agora
+    if (n.min >= min(g.abre) && n.min < min(g.fecha)) {
+      var ag = document.createElement("div"); ag.className = "dr-agora"; ag.innerHTML = "<i></i><span></span>"; ag.lastChild.textContent = "Agora · " + hm(n.min);
+      ul.appendChild(ag);
+      requestAnimationFrame(function () {
+        var idx = -1; m.forEach(function (x, i) { if (min(x.h) <= n.min) idx = i; });
+        var a = lis[idx], b = lis[idx + 1];
+        var ya = a.offsetTop + a.offsetHeight, yb = b ? b.offsetTop : ya;
+        ag.style.top = ((ya + yb) / 2 - 12) + "px";
+      });
+    }
+  }
+
+  // A semana do Mercado Glória
+  function semana() {
+    var w = diaSemana(S.n.data), row = $("semanaRow"), sig = w + "";
+    if (row.dataset.w === sig) return; row.dataset.w = sig; row.innerHTML = "";
+    var hojeEl = null;
+    (R.temas || []).slice().sort(function (a, b) { return a.dia - b.dia; }).forEach(function (t) {
+      var diff = (t.dia - w + 7) % 7, el = document.createElement("article");
+      el.className = "dia rv" + (diff === 0 ? " hoje" : ""); el.style.setProperty("--c", t.cor);
+      var partes = t.nome.replace(/^Hoje é dia/, "Dia").split(" "), d1 = partes.shift();
+      var di = img(IMG_TEMA[t.desenho]);
+      el.innerHTML = '<span class="quando"></span>' + (di ? '<img class="im3d d-img" alt="" aria-hidden="true" loading="lazy" decoding="async">' : "") + '<h3><span></span></h3>' + (t.nota ? '<p class="nota"></p>' : "");
+      if (di) el.querySelector(".d-img").src = di;
+      el.querySelector(".quando").textContent = diff === 0 ? "hoje" : diff === 1 ? "amanhã" : DIAS[t.dia];
+      el.querySelector("h3 span").textContent = d1; el.querySelector("h3").appendChild(document.createTextNode(partes.join(" ")));
+      if (t.nota) el.querySelector(".nota").textContent = t.nota.charAt(0).toUpperCase() + t.nota.slice(1);
+      row.appendChild(el); if (diff === 0) hojeEl = el;
+    });
+    $("semSub").textContent = "Terça: 10% de desconto em todos os produtos de hortifrúti · quinta: carnes · sexta: 10% de desconto em toda cerveja.";
+    requestAnimationFrame(function () { if (hojeEl && row.scrollWidth > row.clientWidth) row.scrollLeft = hojeEl.offsetLeft - 16; });
+    observa(row.querySelectorAll(".rv"));
+  }
+
+  // Textos do WhatsApp mudam com o tema do dia
+  function msgBase() {
+    var t = S.tema;
+    if (t && S.temaQuando === "Hoje é") return "Olá, Glória! Quero as ofertas de hoje: " + DIAS[t.dia] + ".";
+    return "Olá, Glória! Quero fazer um pedido.";
+  }
+  function textoBotoes() {
+    if (!zap) return;
+    $("btZap").href = zapMsg(msgBase());
+    $("btZap").lastChild.textContent = S.tema && S.temaQuando === "Hoje é" ? "Ofertas de " + DIAS[S.tema.dia] : "Pedir pelo WhatsApp";
+  }
+
+  // 7. Botão que acompanha
+  var secAtual = "base", noRodape = false;
+  function zapLabel() {
+    var b = $("zapVoa"); if (!zap) return;
+    var txt, msg;
+    if (secAtual === "lista") { b.classList.add("some"); return; }
+    var nomes = { acougue: "açougue", padaria: "padaria", hortifruti: "hortifruti", mercearia: "mercearia" };
+    if (nomes[secAtual]) { txt = "Pedir " + (secAtual === "padaria" || secAtual === "mercearia" ? "da " : "do ") + nomes[secAtual]; msg = "Olá, Glória! Quero pedir " + (secAtual === "padaria" || secAtual === "mercearia" ? "da " : "do ") + nomes[secAtual] + ":"; }
+    else if (!S.aberto) { txt = S.prox === "hoje" ? "Deixar pedido pra mais tarde" : "Deixar pedido pra " + (S.prox || "amanhã"); msg = "Olá, Glória! Quero deixar um pedido para " + (S.prox === "hoje" ? "hoje" : (S.prox || "amanhã")) + "."; }
+    else if (R.entrega && !S.entregando) { txt = "Chamar no WhatsApp"; msg = "Olá, Glória!"; }
+    else { txt = "Pedir agora"; msg = msgBase(); }
+    var sp = b.querySelector("span");
+    if (sp.textContent !== txt) { var ns = sp.cloneNode(); ns.textContent = txt; sp.replaceWith(ns); }
+    b.href = zapMsg(msg);
+    b.classList.toggle("some", noRodape || secAtual === "heroi" || window.scrollY < innerHeight * .6);
+  }
+
+  // Links, endereço, horários
+  $("hrSemana").querySelector("td").textContent = R.horario.semana.abre + " às " + R.horario.semana.fecha;
+  $("hrDomingo").querySelector("td").textContent = R.horario.domingo.abre + " às " + R.horario.domingo.fecha;
+  if (zap) { $("btZap").hidden = false; $("zapVoa").hidden = false; $("lista").hidden = false; }
+  if (mapa) $("btChegar").hidden = false;
+  if (R.entrega) {
+    $("enUtil").querySelector("td").textContent = R.entrega.util.abre + " às " + R.entrega.util.fecha;
+    $("enSab").querySelector("td").textContent = R.entrega.sabado.abre + " às " + R.entrega.sabado.fecha;
+    $("enDom").querySelector("td").textContent = R.entrega.domingo.abre + " às " + R.entrega.domingo.fecha;
+    $("horasEnt").hidden = false;
+  } else { $("mEnt").parentNode.hidden = true; $("entEstado").hidden = true; }
+  if (R.telefone) { $("btTel").href = "tel:+55" + R.telefone.replace(/\D/g, ""); $("btTel").textContent = "Ligar " + R.telefone; $("btTel").hidden = false; }
+  if (temEnd) {
+    $("endRua").textContent = e.rua;
+    $("endResto").textContent = [e.bairro, "a 3 ruas do Flamboyant", "Alto da Glória, Jardim Goiás e região", (e.cidade ? e.cidade + (e.uf ? " - " + e.uf : "") : ""), e.cep ? "CEP " + e.cep : ""].filter(Boolean).join(" · ");
+    $("btMapa").href = mapa; $("endBox").hidden = false; $("mapaBox").hidden = false;
+    $("btCopiar").addEventListener("click", function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(endLinha) : Promise.reject()).then(function () { b.textContent = "Endereço copiado"; }, function () { b.textContent = endLinha; });
+      setTimeout(function () { b.textContent = "Copiar endereço"; }, 2500);
+    });
+  }
+  document.querySelectorAll("[data-pedir]").forEach(function (a) {
+    if (!zap) { a.hidden = true; return; }
+    var s = a.dataset.pedir, alvo = { "açougue": "do açougue", padaria: "da padaria", hortifruti: "do hortifrúti", mercearia: "da mercearia", bebidas: "de bebidas", outros: "da estação fit, festa e pets" }[s] || s;
+    a.href = zapMsg("Olá, Glória! Quero pedir " + alvo + ":");
+  });
+  // Rodapé: três ícones redondos e dois links de texto
+  var ICO = {
+    insta: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    zap: '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.3 8.2c-.4 0-.9.5-.9 1.3 0 2.4 3.6 6 6 6 .8 0 1.3-.5 1.3-.9l-.2-.9-1.8-.7-.8.8c-1-.4-2.3-1.7-2.7-2.7l.8-.8-.7-1.8z"/>',
+    tel: '<path d="M20.5 16.4v2.6a1.8 1.8 0 0 1-2 1.8A17.6 17.6 0 0 1 3.2 5.5a1.8 1.8 0 0 1 1.8-2h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.8.3 1.6.6 2.4a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.4.6a1.8 1.8 0 0 1 1.5 1.8z"/>'
+  };
+  function icone(href, nome, glifo) {
+    var li = document.createElement("li"), a = document.createElement("a"); a.href = href; a.setAttribute("aria-label", nome); a.title = nome;
+    if (/^http/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[glifo] + "</svg>";
+    li.appendChild(a); $("contatos").appendChild(li);
+  }
+  function texto(href, txt) { var a = document.createElement("a"); a.href = href; a.textContent = txt; a.target = "_blank"; a.rel = "noopener"; $("trabalhe").appendChild(a); }
+  if (R.instagram) icone("https://instagram.com/" + R.instagram.replace(/^@/, ""), "Instagram do Glória", "insta");
+  if (zap) icone(zapMsg("Olá, Glória!"), "WhatsApp do Glória", "zap");
+  if (R.telefone) icone("tel:+55" + R.telefone.replace(/\D/g, ""), "Ligar para o Glória", "tel");
+  $("trabalhe").hidden = true;
+
+  // 2. Divisória: a esteira do caixa. Lê as mesmas imagens 3D; sem nenhuma, vira borda de toldo.
+  (function () {
+    var nomes = ["pao", "tomate", "folha", "maca", "carne", "mercearia", "sacola", "limpeza", "suino", "economia", "ofertas"].filter(function (k) { return img(k); });
+    if (!nomes.length) { $("esteira").classList.add("vazia"); return; }
+    var metade = "", n = 0, bar = 0;
+    while (n < 22) { // uma metade passa de 1600 px: a fila nunca abre buraco em tela larga
+      metade += '<span class="et-prod"><img src="' + img(nomes[n % nomes.length]).replace("img/3d/", "img/3d/p/") + '" alt="" width="48" height="48" loading="lazy" decoding="async"></span>';
+      n++; if (n % 4 === 0) metade += '<span class="et-barra' + (bar++ % 2 ? " az" : "") + '"></span>';
+    }
+    $("etFila").innerHTML = metade + metade;
+  })();
+
+  // 3. Oferta do dia como story
+  // ASK 037: além da lista fixa (R.ofertas), lê a oferta agendada na aba Marketing do financeiro
+  // do Glória (visão oferta_hoje, só a de hoje pelo horário de Brasília). Sem oferta, o bloco não aparece; à meia-noite some sem recarregar.
+  var hojeIso = agora().data, OFERTA_API = { url: "https://gsuwbkicmsljmsnopwyv.supabase.co", chave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdXdia2ljbXNsam1zbm9wd3l2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNjg0MzQsImV4cCI6MjExMDg0NDQzNH0.NC4t5D-r4nCIYf-eYXFcd0NAB-cT_CLTQZ6Jyf4gSr8" };
+  var fixas = (R.ofertas || []).filter(function (o) { return o.data === hojeIso && o.imagem; }), artes = fixas.slice(), ofLigada = false;
+  function pintaOferta() {
+    $("vit").querySelectorAll(".folha").forEach(function (f) { f.remove(); });
+    var tem = artes.length > 0;
+    $("btVerOferta").hidden = !tem; $("btChegar").hidden = tem || !mapa; $("vit").hidden = !tem; $("vitTema").hidden = tem; $("ofChamada").hidden = !tem;
+    if (!tem) return;
+    artes.slice(0, 3).reverse().forEach(function (o, k, a) { var f = document.createElement("span"); f.className = "folha f" + (a.length - k); var im = document.createElement("img"); im.decoding = "async"; im.src = o.imagem; im.alt = ""; f.appendChild(im); $("vit").insertBefore(f, $("vit").querySelector(".vit-rot")); });
+    $("vit").setAttribute("aria-label", "Ver a oferta do dia em tela cheia: " + (artes[0].descricao || ""));
+    $("ofChamada").textContent = artes.length === 1 ? "Oferta do dia saiu agora." : "Oferta do dia: " + artes.length + " artes de hoje.";
+    if (ofLigada) return; ofLigada = true;
+    $("vit").addEventListener("click", function () { abreStory(0); });
+    $("btVerOferta").addEventListener("click", function (ev) { ev.preventDefault(); abreStory(0); });
+  }
+  if (artes.length) pintaOferta();
+  function precoTxt(v) { return "R$ " + Number(v).toFixed(2).replace(".", ","); }
+  try {
+    fetch(OFERTA_API.url + "/rest/v1/oferta_hoje?select=dia,arte,produto,detalhe,preco,unidade", { headers: { apikey: OFERTA_API.chave, Authorization: "Bearer " + OFERTA_API.chave } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (l) {
+        var o = Array.isArray(l) && l[0]; if (!o || o.dia !== agora().data || !o.arte) return;
+        artes = [{ data: o.dia, imagem: OFERTA_API.url + "/storage/v1/object/public/ofertas/" + encodeURI(o.arte), descricao: o.produto + " " + precoTxt(o.preco) + "/" + o.unidade }].concat(fixas);
+        pintaOferta();
+      }).catch(function () {});
+  } catch (er) {}
+  setInterval(function () { if (agora().data !== hojeIso && artes.length) { hojeIso = agora().data; artes = (R.ofertas || []).filter(function (o) { return o.data === hojeIso && o.imagem; }); fixas = artes.slice(); pintaOferta(); } }, 30000);
+  var st = $("story"), stI = 0, stT = 0, stPausa = false, stRaf = 0, stUlt = 0, DUR = 5000;
+  function abreStory(i) {
+    $("stBarras").innerHTML = artes.map(function () { return "<span><i></i></span>"; }).join("");
+    st.showModal(); mostra(i); stUlt = performance.now(); cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(passo);
+    $("zapVoa").classList.add("some");
+  }
+  function mostra(i) {
+    stI = i; stT = 0; var o = artes[i];
+    $("stImg").src = o.imagem; $("stImg").alt = o.descricao || "Oferta do dia";
+    $("stPedir").href = zapMsg("Olá, Glória! Quero esta oferta do dia" + (o.descricao ? ": " + o.descricao : "") + ".");
+    $("stPedir").hidden = !zap;
+    $("stBarras").querySelectorAll("i").forEach(function (b, k) { b.style.transform = "scaleX(" + (k < i ? 1 : 0) + ")"; });
+  }
+  function passo(t) {
+    var dt = t - stUlt; stUlt = t;
+    if (!stPausa) stT += dt;
+    var b = $("stBarras").querySelectorAll("i")[stI]; if (b) b.style.transform = "scaleX(" + Math.min(1, stT / DUR) + ")";
+    if (stT >= DUR) { if (stI < artes.length - 1) mostra(stI + 1); else return fecha(); }
+    if (st.open) stRaf = requestAnimationFrame(passo);
+  }
+  function fecha() { cancelAnimationFrame(stRaf); if (st.open) st.close(); $("stQuadro").style.transform = ""; zapLabel(); }
+  st.addEventListener("close", function () { cancelAnimationFrame(stRaf); });
+  $("stFechar").addEventListener("click", fecha);
+  var pd = null;
+  st.addEventListener("pointerdown", function (ev) { if (ev.target.closest("a,button")) return; pd = { x: ev.clientX, y: ev.clientY, t: performance.now() }; stPausa = true; });
+  st.addEventListener("pointermove", function (ev) { if (!pd) return; var dy = ev.clientY - pd.y; if (dy > 0) $("stQuadro").style.transform = "translateY(" + dy + "px) scale(" + (1 - dy / 2000) + ")"; });
+  st.addEventListener("pointerup", function (ev) {
+    if (!pd) return; var dy = ev.clientY - pd.y, dx = ev.clientX - pd.x, dt = performance.now() - pd.t; pd = null; stPausa = false;
+    if (dy > 100) return fecha();
+    $("stQuadro").style.transform = "";
+    if (dt < 300 && Math.abs(dy) < 12 && Math.abs(dx) < 12) {
+      if (ev.clientX < innerWidth / 3) mostra(Math.max(0, stI - 1)); else if (stI < artes.length - 1) mostra(stI + 1); else fecha();
+    }
+  });
+  st.addEventListener("pointercancel", function () { pd = null; stPausa = false; $("stQuadro").style.transform = ""; });
+  document.addEventListener("keydown", function (ev) { if (!st.open) return; if (ev.key === "ArrowRight") { if (stI < artes.length - 1) mostra(stI + 1); } if (ev.key === "ArrowLeft") mostra(Math.max(0, stI - 1)); });
+
+  // 4. Lista de compras (fica no aparelho)
+  var CH = "mercado-gloria-lista", L = { itens: [], modo: "entregar" };
+  try { var sv = JSON.parse(localStorage.getItem(CH)); if (sv && sv.itens) L = sv; } catch (er) {}
+  function grava() { try { localStorage.setItem(CH, JSON.stringify(L)); } catch (er) {} }
+  function desenhaLista(pulo) {
+    var ul = $("itens"); ul.innerHTML = "";
+    L.itens.forEach(function (it, i) {
+      var li = document.createElement("li"); if (it.ok) li.className = "ok";
+      var b = document.createElement("button"); b.type = "button"; b.className = "risca"; b.setAttribute("aria-pressed", it.ok ? "true" : "false");
+      b.innerHTML = "<i></i><span></span>"; b.lastChild.textContent = it.t;
+      b.addEventListener("click", function () { it.ok = !it.ok; grava(); desenhaLista(); });
+      var x = document.createElement("button"); x.type = "button"; x.className = "tira"; x.textContent = "×"; x.setAttribute("aria-label", "Tirar " + it.t + " da lista");
+      x.addEventListener("click", function () { L.itens.splice(i, 1); grava(); desenhaLista(); });
+      li.appendChild(b); li.appendChild(x); ul.appendChild(li);
+    });
+    var vale = L.itens.filter(function (x) { return !x.ok; });
+    $("vazia").hidden = L.itens.length > 0;
+    $("sacConta").textContent = vale.length;
+    $("sacEnche").style.transform = "scaleX(" + Math.min(1, vale.length / 10) + ")";
+    $("sacTxt").textContent = vale.length === 1 ? "item na sacola" : "itens na sacola";
+    if (pulo) { $("sacola").classList.add("pulo"); setTimeout(function () { $("sacola").classList.remove("pulo"); }, 300); }
+    $("mEnt").setAttribute("aria-pressed", L.modo === "entregar"); $("mBus").setAttribute("aria-pressed", L.modo === "buscar");
+    var cab = L.modo === "entregar" ? "Olá, Glória! Minha lista para ENTREGAR em casa:" : "Olá, Glória! Minha lista para BUSCAR na loja:";
+    var corpo = vale.map(function (x) { return "• " + x.t; }).join("\n");
+    var pe = (L.modo === "entregar" && R.entrega && !S.entregando) ? "\n\nPode ser na próxima entrega." : "";
+    $("btLista").href = vale.length ? zapMsg(cab + "\n" + corpo + pe) : "#addTxt";
+    $("btLista").lastChild.textContent = vale.length ? "Mandar lista no WhatsApp (" + vale.length + ")" : "Ponha um item para mandar";
+    $("entEstado").hidden = L.modo !== "entregar" || !R.entrega;
+  }
+  $("addForm").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var v = $("addTxt").value.trim(); if (!v) return;
+    L.itens.push({ t: v, ok: false }); $("addTxt").value = ""; grava(); desenhaLista(true); $("addTxt").focus();
+  });
+  $("mEnt").addEventListener("click", function () { L.modo = "entregar"; grava(); desenhaLista(); });
+  $("mBus").addEventListener("click", function () { L.modo = "buscar"; grava(); desenhaLista(); });
+
+  // Imagens 3D: só aparecem com arquivo em GLORIA.imagens
+  document.querySelectorAll("img[data-img]").forEach(function (im) {
+    var s = img(im.dataset.img), box = im.closest(".cam,.s-img");
+    if (s) { im.loading = "lazy"; im.decoding = "async"; im.src = s; im.hidden = false; if (box) box.hidden = false; } else { im.remove(); }
+  });
+  document.querySelectorAll(".s-img").forEach(function (b) { if (!b.querySelector("img")) b.remove(); });
+  if (R.fachada) { $("fachadaBox").hidden = false; $("fachadaImg").src = R.fachada; } // lazy só carrega se o bloco estiver visível
+
+  // Fotos (só com fotos)
+  if ((R.fotos || []).length) {
+    R.fotos.forEach(function (f) { var fg = document.createElement("figure"), im = document.createElement("img"); im.decoding = "async"; im.loading = "lazy"; im.src = f.src; im.alt = f.legenda || ""; im.loading = "lazy"; im.width = 640; im.height = 480; fg.appendChild(im); if (f.legenda) { var c = document.createElement("figcaption"); c.textContent = f.legenda; fg.appendChild(c); } $("galeria").appendChild(fg); });
+    $("fotos").hidden = false;
+  }
+
+  // Google: dados de negócio local, do mesmo bloco
+  var ld = {
+    "@context": "https://schema.org", "@type": "GroceryStore", name: R.nome, url: R.site,
+    logo: R.site + "/img/logo-gloria-vermelha.svg", image: R.site + "/img/compartilhar.png",
+    openingHoursSpecification: [
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: R.horario.semana.abre, closes: R.horario.semana.fecha },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: R.horario.domingo.abre, closes: R.horario.domingo.fecha }
+    ].concat(R.feriados.concat((R.especiais || []).map(function (x) { return { data: x.data, fechado: x.fechado, h: x }; })).map(function (f) {
+      return f.fechado ? { "@type": "OpeningHoursSpecification", validFrom: f.data, validThrough: f.data, opens: "00:00", closes: "00:00" }
+        : { "@type": "OpeningHoursSpecification", validFrom: f.data, validThrough: f.data, opens: (f.h || R.horario.domingo).abre, closes: (f.h || R.horario.domingo).fecha };
+    }))
+  };
+  if (R.telefone) ld.telephone = "+55 " + R.telefone;
+  if (temEnd) ld.address = { "@type": "PostalAddress", streetAddress: e.rua + (e.bairro ? " - " + e.bairro : ""), addressLocality: e.cidade, addressRegion: e.uf, postalCode: e.cep, addressCountry: "BR" };
+  if (R.instagram) ld.sameAs = ["https://instagram.com/" + R.instagram.replace(/^@/, "")];
+  if (mapa) ld.hasMap = mapa;
+  var sc = document.getElementById("dados-local") || document.createElement("script"); sc.type = "application/ld+json"; sc.id = "dados-local"; sc.textContent = JSON.stringify(ld); if (!sc.parentNode) document.head.appendChild(sc);
+
+  // Tema claro/escuro
+  function temaAtual() { var t = document.documentElement.getAttribute("data-theme"); return t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  function rotTema() { $("btTema").setAttribute("aria-label", temaAtual() === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro"); }
+  $("btTema").addEventListener("click", function () { var t = temaAtual() === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem("gloria-tema", t); } catch (er) {} rotTema(); });
+  rotTema();
+
+  // Movimento: entrada na rolagem, setores que só vivem na tela, esteira que pausa fora da tela
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("vis"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" }) : null;
+  function observa(els) { els.forEach(function (el) { if (io && !calmo) io.observe(el); else el.classList.add("vis"); }); }
+  observa(document.querySelectorAll(".rv"));
+  if ("IntersectionObserver" in window) {
+    var ioV = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle("vivo", x.isIntersecting); }); }, { threshold: .3 });
+    document.querySelectorAll(".setor").forEach(function (s) { ioV.observe(s); });
+    new IntersectionObserver(function (es) { $("etFila").style.animationPlayState = es[0].isIntersecting ? "" : "paused"; }).observe($("esteira"));
+    new IntersectionObserver(function (es) { noRodape = es[0].isIntersecting; zapLabel(); }).observe($("rodape"));
+    var ioS = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { secAtual = x.target.dataset.zap; zapLabel(); } }); }, { rootMargin: "-45% 0px -45% 0px" });
+    document.querySelectorAll("[data-zap]").forEach(function (s) { ioS.observe(s); });
+  }
+
+  // Vitrine em camadas: rolagem + inclinação do celular
+  var cams = [].slice.call(document.querySelectorAll(".cam")), tx = 0, ty = 0, pend = false;
+  function camadas() {
+    pend = false; var y = window.scrollY; if (y > innerHeight * 1.2 && !tx && !ty) return;
+    cams.forEach(function (c) { var p = +c.dataset.p; c.style.transform = "translate3d(" + (tx * 30 * p).toFixed(1) + "px," + (-y * p * .5 + ty * 24 * p).toFixed(1) + "px,0)"; });
+    // Fio do dia do Glória acompanha a rolagem
+    var r = $("drLista").getBoundingClientRect(), pr = Math.max(0, Math.min(1, (innerHeight * .7 - r.top) / r.height));
+    $("drFio").style.transform = "scaleY(" + pr.toFixed(3) + ")";
+  }
+  function pede() { if (!pend) { pend = true; requestAnimationFrame(camadas); } }
+  if (!calmo) {
+    addEventListener("scroll", function () { pede(); if (window.scrollY > innerHeight * .6 !== zapLabel._y) { zapLabel._y = window.scrollY > innerHeight * .6; zapLabel(); } }, { passive: true });
+    function inclina(ev) { if (ev.gamma == null) return; tx = Math.max(-1, Math.min(1, ev.gamma / 30)); ty = Math.max(-1, Math.min(1, (ev.beta - 45) / 30)); pede(); }
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function" && matchMedia("(pointer: coarse)").matches) {
+      $("btMexer").hidden = false;
+      $("btMexer").addEventListener("click", function () { DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") addEventListener("deviceorientation", inclina); $("btMexer").hidden = true; }, function () { $("btMexer").hidden = true; }); });
+    } else addEventListener("deviceorientation", inclina);
+    pede();
+  } else addEventListener("scroll", function () { if (window.scrollY > innerHeight * .6 !== zapLabel._y) { zapLabel._y = window.scrollY > innerHeight * .6; zapLabel(); } }, { passive: true });
+
+  atualiza();
+  desenhaLista();
+  setInterval(atualiza, 30000);
+})();
+</script>
+</body>
+</html>
