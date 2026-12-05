@@ -990,7 +990,7 @@ main,footer{position:relative;z-index:1}
   // Oferta do dia: além da lista fixa (R.ofertas), lê as ofertas cadastradas na aba "Oferta do dia"
   // do financeiro (visão oferta_hoje, só as de hoje pelo horário de Brasília). Sem oferta, o bloco não aparece; à meia-noite some sem recarregar.
   // Preencha com a Project URL e a anon public key do SEU Supabase (os mesmos de financeiro/config.js).
-  var hojeIso = agora().data, OFERTA_API = { url: "https://vmffrhuenaghndnmxdfk.supabase.co", chave: "COLE_AQUI_A_ANON_PUBLIC_KEY" };
+  var hojeIso = agora().data, OFERTA_API = { url: "https://vmffrhuenaghndnmxdfk.supabase.co", chave: "sb_publishable_7-aFjRfVygf25fbtFQUDAw_DtYad254" };
   var fixas = (R.ofertas || []).filter(function (o) { return o.data === hojeIso && o.imagem; }), artes = fixas.slice(), ofLigada = false;
   function pintaOferta() {
     $("vit").querySelectorAll(".folha").forEach(function (f) { f.remove(); });
@@ -1007,7 +1007,7 @@ main,footer{position:relative;z-index:1}
   if (artes.length) pintaOferta();
   function precoTxt(v) { return "R$ " + Number(v).toFixed(2).replace(".", ","); }
   if (OFERTA_API.url.indexOf("https://") === 0) try {
-    fetch(OFERTA_API.url + "/rest/v1/oferta_hoje?select=dia,arte,produto,detalhe,preco,unidade", { headers: { apikey: OFERTA_API.chave, Authorization: "Bearer " + OFERTA_API.chave } })
+    fetch(OFERTA_API.url + "/rest/v1/oferta_hoje?select=dia,arte,produto,detalhe,preco,unidade", { headers: { apikey: OFERTA_API.chave } })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (l) {
         var hj = (Array.isArray(l) ? l : []).filter(function (o) { return o && o.dia === agora().data && o.arte; });

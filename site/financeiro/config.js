@@ -4,5 +4,5 @@
 // porque as regras do banco (financeiro.sql) só liberam os dados para você.
 window.FIN_CONFIG = {
   supabaseUrl: "https://vmffrhuenaghndnmxdfk.supabase.co",
-  supabaseChave: "COLE_AQUI_A_ANON_PUBLIC_KEY"
+  supabaseChave: "sb_publishable_7-aFjRfVygf25fbtFQUDAw_DtYad254"
 };
