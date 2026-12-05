@@ -82,6 +82,14 @@ tr:last-child td{border-bottom:0}
 .cat div:first-child{display:flex;justify-content:space-between;font-size:14px}
 .tabela-rola{overflow-x:auto}
 
+/* Oferta do dia */
+.of-grade{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:start}
+@media (max-width:760px){.of-grade{grid-template-columns:1fr}}
+.of-prev{aspect-ratio:9/16;border-radius:14px;background:#111 center/cover no-repeat;color:#fff;display:flex;align-items:flex-end;padding:12px;font-size:13px;box-shadow:var(--sombra);overflow:hidden}
+.of-prev span{background:rgba(0,0,0,.55);padding:6px 8px;border-radius:8px}
+.of-mini{width:44px;height:78px;object-fit:cover;border-radius:6px;background:#eee;display:block}
+.dica{font-size:12px;color:var(--suave);margin-top:4px}
+
 /* Login */
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#111}
 .login .cartao{width:100%;max-width:380px;padding:28px}
@@ -134,6 +142,7 @@ tr:last-child td{border-bottom:0}
     <button role="tab" data-aba="resumo" aria-selected="true">Resumo</button>
     <button role="tab" data-aba="lanc" aria-selected="false">Lançamentos</button>
     <button role="tab" data-aba="contas" aria-selected="false">Contas</button>
+    <button role="tab" data-aba="oferta" aria-selected="false">Oferta do dia</button>
   </nav>
 
   <main>
@@ -231,6 +240,47 @@ tr:last-child td{border-bottom:0}
         </table></div>
       </div>
     </section>
+    <!-- OFERTA DO DIA -->
+    <section data-painel="oferta" hidden>
+      <div class="cartao">
+        <h2>Nova oferta do dia</h2>
+        <div class="of-grade">
+          <form class="lanc" id="fOferta" autocomplete="off">
+            <label class="c2">Dia da oferta<input type="date" id="oDia" required></label>
+            <label class="c2">Preço (R$)<input id="oPreco" inputmode="decimal" placeholder="0,00" required></label>
+            <label class="c2">Unidade<select id="oUn">
+              <option value="kg">kg</option><option value="un">unidade</option><option value="pct">pacote</option>
+              <option value="bdj">bandeja</option><option value="L">litro</option><option value="dz">dúzia</option><option value="cx">caixa</option>
+            </select></label>
+            <label class="c3">Produto<input id="oProd" maxlength="80" placeholder="Ex.: Picanha bovina" required></label>
+            <label class="c3">Detalhe (opcional)<input id="oDet" maxlength="120" placeholder="Ex.: Enquanto durar o estoque"></label>
+            <label class="c6">Arte da oferta (imagem em pé, formato de story)
+              <input type="file" id="oArte" accept="image/jpeg,image/png,image/webp" required>
+              <span class="dica">Ideal: 1080 × 1920 pixels (a mesma medida do story do Instagram). Imagens maiores são reduzidas automaticamente.</span>
+            </label>
+            <div class="c6"><button class="bt" type="submit" id="oSalvar">Publicar oferta</button></div>
+          </form>
+          <div>
+            <div class="of-prev" id="oPrev"><span>A prévia da arte aparece aqui</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cartao">
+        <h2>Ofertas de hoje e agendadas</h2>
+        <p class="dica" style="margin:-6px 0 10px">A oferta aparece no site só no dia marcado, e some sozinha à meia-noite.</p>
+        <div class="tabela-rola"><table>
+          <thead><tr><th>Arte</th><th>Dia</th><th>Produto</th><th class="v">Preço</th><th></th></tr></thead>
+          <tbody id="tOfFut"></tbody>
+        </table></div>
+      </div>
+      <div class="cartao">
+        <h2>Últimas ofertas</h2>
+        <div class="tabela-rola"><table>
+          <thead><tr><th>Arte</th><th>Dia</th><th>Produto</th><th class="v">Preço</th><th></th></tr></thead>
+          <tbody id="tOfPas"></tbody>
+        </table></div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -288,7 +338,7 @@ var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseChave, {
 });
 
 /* ---------- Estado ---------- */
-var S = { mes: hoje().slice(0, 7), lanc: [], abertas: [], pagas: [], tipo: "entrada", ctipo: "pagar", editando: null };
+var S = { mes: hoje().slice(0, 7), lanc: [], abertas: [], pagas: [], ofFut: [], ofPas: [], tipo: "entrada", ctipo: "pagar", editando: null };
 
 /* ---------- Login ---------- */
 async function iniciar() {
@@ -332,15 +382,17 @@ async function carregar() {
   var res = await Promise.all([
     sb.from("lancamentos").select("*").gte("data", ini).lte("data", fim).order("data", { ascending: false }).order("id", { ascending: false }),
     sb.from("contas").select("*").is("pago_em", null).order("vencimento"),
-    sb.from("contas").select("*").gte("pago_em", ini).lte("pago_em", fim).order("pago_em", { ascending: false })
+    sb.from("contas").select("*").gte("pago_em", ini).lte("pago_em", fim).order("pago_em", { ascending: false }),
+    sb.from("ofertas").select("*").gte("dia", hoje()).order("dia").order("id"),
+    sb.from("ofertas").select("*").lt("dia", hoje()).order("dia", { ascending: false }).limit(10)
   ]);
   var erro = res.find(function (r) { return r.error; });
   if (erro) {
     if (erro.error.code === "PGRST301" || /JWT/i.test(erro.error.message)) { mostraLogin(); return; }
     toast("Erro ao carregar: " + erro.error.message); return;
   }
-  S.lanc = res[0].data; S.abertas = res[1].data; S.pagas = res[2].data;
-  desenhaResumo(); desenhaLanc(); desenhaContas();
+  S.lanc = res[0].data; S.abertas = res[1].data; S.pagas = res[2].data; S.ofFut = res[3].data; S.ofPas = res[4].data;
+  desenhaResumo(); desenhaLanc(); desenhaContas(); desenhaOfertas();
 }
 
 /* ---------- Resumo ---------- */
@@ -510,6 +562,81 @@ document.querySelector('[data-painel="contas"]').addEventListener("click", async
     if (lid) await sb.from("lancamentos").delete().eq("id", lid);
     toast("Pagamento desfeito."); carregar();
   }
+});
+
+/* ---------- Oferta do dia ---------- */
+$("oDia").value = hoje();
+function urlArte(caminho) { return sb.storage.from("ofertas").getPublicUrl(caminho).data.publicUrl; }
+function precoUn(o) { return brl(o.preco) + "/" + esc(o.unidade); }
+
+// Reduz a imagem para no máximo 1080 x 1920 e converte para JPEG
+function preparaImagem(arq) {
+  return new Promise(function (ok, falha) {
+    var img = new Image(), url = URL.createObjectURL(arq);
+    img.onload = function () {
+      var esc_ = Math.min(1, 1080 / img.width, 1920 / img.height);
+      var w = Math.round(img.width * esc_), h = Math.round(img.height * esc_);
+      var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      cv.toBlob(function (b) { b ? ok(b) : falha(new Error("não converteu")); }, "image/jpeg", 0.88);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); falha(new Error("Arquivo não é uma imagem válida.")); };
+    img.src = url;
+  });
+}
+
+function atualizaPrevia() {
+  var f = $("oArte").files[0], pv = $("oPrev");
+  var txt = ($("oProd").value.trim() || "Produto") + " · " + (isNaN(lerValor($("oPreco").value)) ? "R$ 0,00" : brl(lerValor($("oPreco").value))) + "/" + $("oUn").value;
+  if (atualizaPrevia.url) { URL.revokeObjectURL(atualizaPrevia.url); atualizaPrevia.url = null; }
+  if (f) { atualizaPrevia.url = URL.createObjectURL(f); pv.style.backgroundImage = 'url("' + atualizaPrevia.url + '")'; }
+  else pv.style.backgroundImage = "";
+  pv.firstChild.textContent = txt;
+}
+["oArte", "oProd", "oPreco", "oUn"].forEach(function (id) { $(id).addEventListener(id === "oArte" || id === "oUn" ? "change" : "input", atualizaPrevia); });
+
+$("fOferta").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var preco = lerValor($("oPreco").value), arq = $("oArte").files[0];
+  if (isNaN(preco)) { toast("Preço inválido. Use, por exemplo, 39,90"); $("oPreco").focus(); return; }
+  if (!arq) { toast("Escolha a arte da oferta."); return; }
+  $("oSalvar").disabled = true; $("oSalvar").textContent = "Enviando…";
+  try {
+    var u = await sb.auth.getUser(); if (u.error || !u.data.user) throw new Error("Entre de novo no sistema.");
+    var blob = await preparaImagem(arq), dia = $("oDia").value;
+    var caminho = u.data.user.id + "/" + dia + "-" + Date.now() + ".jpg";
+    var up = await sb.storage.from("ofertas").upload(caminho, blob, { contentType: "image/jpeg", upsert: false });
+    if (up.error) throw up.error;
+    var r = await sb.from("ofertas").insert({ dia: dia, produto: $("oProd").value.trim(), detalhe: $("oDet").value.trim() || null, preco: preco, unidade: $("oUn").value, arte: caminho });
+    if (r.error) { await sb.storage.from("ofertas").remove([caminho]); throw r.error; }
+    toast(dia === hoje() ? "Oferta publicada! Já aparece no site." : "Oferta agendada para " + dataBR(dia) + ".");
+    $("fOferta").reset(); $("oDia").value = hoje(); atualizaPrevia(); carregar();
+  } catch (e) {
+    toast("Não publicou: " + (e.message || e));
+  } finally {
+    $("oSalvar").disabled = false; $("oSalvar").textContent = "Publicar oferta";
+  }
+});
+
+function linhaOferta(o) {
+  var selo = o.dia === hoje() ? '<span class="tag ok">Hoje · no site</span>' : '<span class="tag">' + dataBR(o.dia) + "</span>";
+  return '<tr><td><a href="' + esc(urlArte(o.arte)) + '" target="_blank" rel="noopener"><img class="of-mini" loading="lazy" alt="" src="' + esc(urlArte(o.arte)) + '"></a></td><td>' + selo +
+    "</td><td>" + esc(o.produto) + (o.detalhe ? '<br><span class="dica">' + esc(o.detalhe) + "</span>" : "") +
+    '</td><td class="v num">' + precoUn(o) + '</td><td class="v"><button class="ico" data-odel="' + o.id + '" title="Apagar" aria-label="Apagar">🗑</button></td></tr>';
+}
+function desenhaOfertas() {
+  $("tOfFut").innerHTML = S.ofFut.length ? S.ofFut.map(linhaOferta).join("") : '<tr><td colspan="5" class="vazio">Nenhuma oferta para hoje ou agendada.</td></tr>';
+  $("tOfPas").innerHTML = S.ofPas.length ? S.ofPas.map(linhaOferta).join("") : '<tr><td colspan="5" class="vazio">Nenhuma oferta anterior.</td></tr>';
+}
+document.querySelector('[data-painel="oferta"]').addEventListener("click", async function (ev) {
+  var b = ev.target.closest("button[data-odel]"); if (!b) return;
+  var o = S.ofFut.concat(S.ofPas).find(function (x) { return String(x.id) === b.dataset.odel; }); if (!o) return;
+  if (!confirm("Apagar esta oferta" + (o.dia === hoje() ? "? Ela sai do site na hora." : "?"))) return;
+  var r = await sb.from("ofertas").delete().eq("id", o.id);
+  if (r.error) { toast("Não apagou: " + r.error.message); return; }
+  await sb.storage.from("ofertas").remove([o.arte]);
+  toast("Oferta apagada."); carregar();
 });
 
 sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_OUT") mostraLogin(); });

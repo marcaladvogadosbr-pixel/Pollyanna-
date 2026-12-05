@@ -60,3 +60,61 @@ create policy "so_a_dona" on public.contas
   for all to authenticated
   using (dono = auth.uid())
   with check (dono = auth.uid());
+
+-- =====================================================================
+-- OFERTA DO DIA
+-- Você cadastra no financeiro (aba "Oferta do dia"). O site público lê
+-- SOMENTE as ofertas de HOJE, pela visão oferta_hoje — nunca as futuras,
+-- nem o resto do financeiro.
+-- =====================================================================
+
+create table if not exists public.ofertas (
+  id          bigint generated always as identity primary key,
+  dono        uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  dia         date not null,
+  produto     text not null check (length(trim(produto)) > 0),
+  detalhe     text,
+  preco       numeric(10, 2) not null check (preco > 0),
+  unidade     text not null,
+  arte        text not null,              -- caminho da imagem no armazenamento "ofertas"
+  criado_em   timestamptz not null default now()
+);
+create index if not exists ofertas_dia on public.ofertas (dia);
+
+alter table public.ofertas enable row level security;
+
+-- Você (logada): tudo nas suas ofertas
+grant select, insert, update, delete on public.ofertas to authenticated;
+drop policy if exists "so_a_dona" on public.ofertas;
+create policy "so_a_dona" on public.ofertas
+  for all to authenticated
+  using (dono = auth.uid())
+  with check (dono = auth.uid());
+
+-- Visitante do site: só lê as colunas públicas, e só as ofertas de hoje
+revoke all on public.ofertas from anon;
+grant select (id, dia, produto, detalhe, preco, unidade, arte, criado_em) on public.ofertas to anon;
+drop policy if exists "site_le_oferta_de_hoje" on public.ofertas;
+create policy "site_le_oferta_de_hoje" on public.ofertas
+  for select to anon
+  using (dia = (now() at time zone 'America/Sao_Paulo')::date);
+
+create or replace view public.oferta_hoje
+  with (security_invoker = true) as
+  select dia, arte, produto, detalhe, preco, unidade
+  from public.ofertas
+  where dia = (now() at time zone 'America/Sao_Paulo')::date
+  order by criado_em;
+grant select on public.oferta_hoje to anon, authenticated;
+
+-- Armazenamento das artes (imagens): leitura pública, envio só por você
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('ofertas', 'ofertas', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update
+  set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "ofertas_dona_gerencia" on storage.objects;
+create policy "ofertas_dona_gerencia" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'ofertas' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'ofertas' and (storage.foldername(name))[1] = auth.uid()::text);

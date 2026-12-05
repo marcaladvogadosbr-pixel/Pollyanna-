@@ -1,7 +1,7 @@
 # Financeiro do Mercado Glória — passo a passo
 
 Sistema financeiro **só seu**: entradas e saídas do caixa, contas a pagar e a
-receber, resumo do mês e planilha para o contador. Fica no endereço
+receber, resumo do mês, planilha para o contador e a **oferta do dia** do site. Fica no endereço
 **mercadogloria.com.br/financeiro**, com login, e todas as contas são criadas
 no **seu** nome.
 
@@ -12,7 +12,7 @@ no **seu** nome.
 | `site/` | Cópia do site atual do Glória (página + imagens) |
 | `site/financeiro/` | O sistema financeiro |
 | `site/financeiro/config.js` | Onde entram os dados do seu banco de dados |
-| `supabase/financeiro.sql` | Cria as tabelas e as regras de acesso |
+| `supabase/financeiro.sql` | Cria as tabelas, o armazenamento das artes e as regras de acesso |
 
 ## Como funciona a proteção
 
@@ -21,6 +21,8 @@ no **seu** nome.
    Sem login, ninguém vê nada, nem com o endereço do banco.
 3. A sessão fecha sozinha **ao fechar o navegador** ou após **30 minutos parada**.
 4. A página não aparece no Google (`noindex`).
+5. O site público só consegue ler **a oferta de hoje** (produto, preço e arte) —
+   nada do financeiro e nem as ofertas agendadas para outros dias.
 
 ---
 
@@ -50,7 +52,13 @@ supabaseUrl: "https://SEU-PROJETO.supabase.co",
 supabaseChave: "a anon public key que você copiou"
 ```
 
-Clique em **Commit changes**. (Ou me mande os dois valores e eu coloco.)
+Clique em **Commit changes**.
+
+Faça o mesmo no site, para a oferta do dia: em `site/index.html`, procure
+`OFERTA_API` e troque `COLE_AQUI_A_PROJECT_URL` e `COLE_AQUI_A_ANON_PUBLIC_KEY`
+pelos **mesmos dois valores**.
+
+(Ou me mande os dois valores e eu coloco nos dois lugares.)
 
 ## 3. Publicar
 
@@ -76,6 +84,10 @@ domínio estiver no seu nome.
   automaticamente. O botão ↺ desfaz.
 - **Resumo:** entradas, saídas e saldo do mês; contas vencidas ou vencendo em 7 dias;
   gastos por categoria; entradas por forma de pagamento.
+- **Oferta do dia:** escolha o dia, preço, unidade, produto e a arte (imagem em pé,
+  1080 × 1920, como story do Instagram) → *Publicar oferta*. Se for para hoje, aparece
+  no site na hora; se for outro dia, fica agendada e entra sozinha no dia certo.
+  Dá para ter mais de uma oferta no mesmo dia. A lixeira tira a oferta do site.
 - **Baixar planilha (CSV):** abre no Excel/Google Planilhas — bom para o contador.
 - **Trocar categorias ou formas de pagamento:** no início do `<script>` de
   `site/financeiro/index.html` estão as listas `CATEGORIAS` e `FORMAS`.

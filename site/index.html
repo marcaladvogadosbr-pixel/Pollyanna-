@@ -987,9 +987,10 @@ main,footer{position:relative;z-index:1}
   })();
 
   // 3. Oferta do dia como story
-  // ASK 037: além da lista fixa (R.ofertas), lê a oferta agendada na aba Marketing do financeiro
-  // do Glória (visão oferta_hoje, só a de hoje pelo horário de Brasília). Sem oferta, o bloco não aparece; à meia-noite some sem recarregar.
-  var hojeIso = agora().data, OFERTA_API = { url: "https://gsuwbkicmsljmsnopwyv.supabase.co", chave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdXdia2ljbXNsam1zbm9wd3l2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNjg0MzQsImV4cCI6MjExMDg0NDQzNH0.NC4t5D-r4nCIYf-eYXFcd0NAB-cT_CLTQZ6Jyf4gSr8" };
+  // Oferta do dia: além da lista fixa (R.ofertas), lê as ofertas cadastradas na aba "Oferta do dia"
+  // do financeiro (visão oferta_hoje, só as de hoje pelo horário de Brasília). Sem oferta, o bloco não aparece; à meia-noite some sem recarregar.
+  // Preencha com a Project URL e a anon public key do SEU Supabase (os mesmos de financeiro/config.js).
+  var hojeIso = agora().data, OFERTA_API = { url: "COLE_AQUI_A_PROJECT_URL", chave: "COLE_AQUI_A_ANON_PUBLIC_KEY" };
   var fixas = (R.ofertas || []).filter(function (o) { return o.data === hojeIso && o.imagem; }), artes = fixas.slice(), ofLigada = false;
   function pintaOferta() {
     $("vit").querySelectorAll(".folha").forEach(function (f) { f.remove(); });
@@ -1005,12 +1006,13 @@ main,footer{position:relative;z-index:1}
   }
   if (artes.length) pintaOferta();
   function precoTxt(v) { return "R$ " + Number(v).toFixed(2).replace(".", ","); }
-  try {
+  if (OFERTA_API.url.indexOf("https://") === 0) try {
     fetch(OFERTA_API.url + "/rest/v1/oferta_hoje?select=dia,arte,produto,detalhe,preco,unidade", { headers: { apikey: OFERTA_API.chave, Authorization: "Bearer " + OFERTA_API.chave } })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (l) {
-        var o = Array.isArray(l) && l[0]; if (!o || o.dia !== agora().data || !o.arte) return;
-        artes = [{ data: o.dia, imagem: OFERTA_API.url + "/storage/v1/object/public/ofertas/" + encodeURI(o.arte), descricao: o.produto + " " + precoTxt(o.preco) + "/" + o.unidade }].concat(fixas);
+        var hj = (Array.isArray(l) ? l : []).filter(function (o) { return o && o.dia === agora().data && o.arte; });
+        if (!hj.length) return;
+        artes = hj.map(function (o) { return { data: o.dia, imagem: OFERTA_API.url + "/storage/v1/object/public/ofertas/" + encodeURI(o.arte), descricao: o.produto + " " + precoTxt(o.preco) + "/" + o.unidade }; }).concat(fixas);
         pintaOferta();
       }).catch(function () {});
   } catch (er) {}
