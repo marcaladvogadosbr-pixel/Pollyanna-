@@ -990,7 +990,7 @@ main,footer{position:relative;z-index:1}
   // Oferta do dia: além da lista fixa (R.ofertas), lê as ofertas cadastradas na aba "Oferta do dia"
   // do financeiro (visão oferta_hoje, só as de hoje pelo horário de Brasília). Sem oferta, o bloco não aparece; à meia-noite some sem recarregar.
   // Preencha com a Project URL e a anon public key do SEU Supabase (os mesmos de financeiro/config.js).
-  var hojeIso = agora().data, OFERTA_API = { url: "COLE_AQUI_A_PROJECT_URL", chave: "COLE_AQUI_A_ANON_PUBLIC_KEY" };
+  var hojeIso = agora().data, OFERTA_API = { url: "https://vmffrhuenaghndnmxdfk.supabase.co", chave: "COLE_AQUI_A_ANON_PUBLIC_KEY" };
   var fixas = (R.ofertas || []).filter(function (o) { return o.data === hojeIso && o.imagem; }), artes = fixas.slice(), ofLigada = false;
   function pintaOferta() {
     $("vit").querySelectorAll(".folha").forEach(function (f) { f.remove(); });
