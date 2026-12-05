@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Segurança: a página só fala com o seu Supabase e só carrega arquivos daqui e das fontes do Google -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Financeiro · Mercado Glória</title>
 <link rel="icon" href="../img/logo-gloria-vermelha.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,7 +290,8 @@ tr:last-child td{border-bottom:0}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Biblioteca da Supabase guardada aqui mesmo (versão fixa), sem depender de site externo -->
+<script src="vendor/supabase-js-2.120.0.js"></script>
 <script>
 (function () {
 "use strict";
