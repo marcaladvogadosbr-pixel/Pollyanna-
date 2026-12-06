@@ -106,11 +106,11 @@ const H30=addM(HOJE,1);
 const S={emp:[],con:[],fe:'',q:'',view:'painel',open:null,ro:false,ag:'30'};
 const SIS={price:'Price (parcelas fixas)',sac:'SAC (amortização constante)',fixa:'Sem juros (valor ÷ parcelas)',selic:'Base + Selic (valor ÷ parcelas, corrigir no pagamento)'};
 const ESF={rfb:'Federal — Receita Federal',pgfn:'Federal — PGFN (dívida ativa)',sn:'Simples Nacional',est:'Estadual — SEFAZ',mun:'Municipal',fgts:'FGTS — Caixa'};
-const REG={'14b':'3 parcelas, consecutivas ou não, ou 1 estando pagas as demais (Lei 10.522/02, art. 14-B)','3c6a':'3 consecutivas ou 6 alternadas (comum em transação — conferir o termo)',nenhuma:'Sem alerta automático'};
+const REG={'14b':'3 parcelas, consecutivas ou não, ou 1 estando pagas as demais (Lei 10.522/02, art. 14-B)','3c6a':'3 consecutivas ou 6 alternadas (comum em transação — conferir o termo)','2atr':'2 parcelas em atraso — perda dos descontos do Refis (renegociar antes)',nenhuma:'Sem alerta automático'};
 
 /* ---------- armazenamento ---------- */
 let db=null;const LK='mg-fin-v1';const chains={};
-const local={load(){try{const j=JSON.parse(localStorage.getItem(LK)||'{}');S.emp=j.emp||[];S.con=j.con||[]}catch(e){}},save(){try{localStorage.setItem(LK,JSON.stringify({emp:S.emp,con:S.con}))}catch(e){}}};
+const local={load(){try{const j=JSON.parse(localStorage.getItem(LK)||'{}');S.emp=j.emp||[];S.con=(j.con||[]).map(norm)}catch(e){}},save(){try{localStorage.setItem(LK,JSON.stringify({emp:S.emp,con:S.con}))}catch(e){}}};
 const arr=col=>col==='empresas'?S.emp:S.con;
 function put(col,obj){if(S.ro)return;const a=arr(col);const i=a.findIndex(x=>x.id===obj.id);i<0?a.push(obj):a[i]=obj;
  if(db){const k=col+'/'+obj.id;const body=JSON.parse(JSON.stringify(obj));delete body.id;chains[k]=(chains[k]||Promise.resolve()).then(()=>db.collection(col).doc(obj.id).set(body)).catch(fail)}else local.save();render()}
@@ -121,23 +121,26 @@ const setSt=h=>{$('#st').innerHTML=h};
 async function init(){
  if(window.claude&&window.claude.use){try{db=await window.claude.use('db')}catch(e){db=null}}
  if(db){let got=0;const tm=setTimeout(()=>setSt('<b>Os dados ainda não chegaram</b> — a conexão está lenta; o que aparece pode estar desatualizado.'),10000);
-  const sub=(col,key,bit)=>db.collection(col).onSnapshot(s=>{S[key]=s.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data()||{})),{id:d.id}));if(!s.metadata.fromCache){got|=bit;if(got===3){clearTimeout(tm);setSt('Dados compartilhados e salvos.')}}render()},e=>{clearTimeout(tm);setSt('<b>Sem conexão com a base de dados</b> ('+esc(e.code)+'). Recarregue mais tarde.')});
+  const sub=(col,key,bit)=>db.collection(col).onSnapshot(s=>{S[key]=s.docs.map(d=>norm(Object.assign(JSON.parse(JSON.stringify(d.data()||{})),{id:d.id})));if(!s.metadata.fromCache){got|=bit;if(got===3){clearTimeout(tm);setSt('Dados compartilhados e salvos.')}}render()},e=>{clearTimeout(tm);setSt('<b>Sem conexão com a base de dados</b> ('+esc(e.code)+'). Recarregue mais tarde.')});
   sub('empresas','emp',1);sub('contratos','con',2);
  }else{local.load();setSt('Salvo somente neste navegador.');render()}
 }
 
 /* ---------- cálculo ---------- */
+function norm(c){if(c&&c.primeiro&&c.n&&!Array.isArray(c.parcelas)&&!c.nome){c.parcelas=gerar(c).map(p=>c.pagasAte&&p.venc<=c.pagasAte?Object.assign(p,{pago:true,dataPgto:p.venc,valorPago:p.valor}):p)}return c}
 function gerar(c,old){const P=+c.valor||0,n=Math.max(1,parseInt(c.n)||1),i=(+c.taxa||0)/100;const prev={};(old||[]).forEach(p=>prev[p.n]=p);
  const out=[];let saldo=P;const pmt=c.sistema==='price'&&i>0?P*i/(1-Math.pow(1+i,-n)):P/n;
  for(let k=0;k<n;k++){const juros=(c.sistema==='price'||c.sistema==='sac')?r2(saldo*i):0;let amort=c.sistema==='price'?r2(pmt-juros):r2(P/n);if(k===n-1)amort=r2(saldo);
   const valor=r2(amort+juros);saldo=r2(saldo-amort);const o=prev[k+1]||{};
-  out.push({n:k+1,venc:addM(c.primeiro,k),valor,juros,amort,pago:!!o.pago,dataPgto:o.dataPgto||'',valorPago:o.valorPago??''})}
+  const dia=parseInt(c.dia);let venc=addM(c.primeiro,k);if(k>0&&dia>=1&&dia<=31){const[vy,vm]=venc.split('-').map(Number);venc=`${vy}-${pad(vm)}-${pad(Math.min(dia,new Date(vy,vm,0).getDate()))}`}
+  out.push({n:k+1,venc,valor,juros,amort,pago:!!o.pago,dataPgto:o.dataPgto||'',valorPago:o.valorPago??''})}
  return out}
 function stats(c){let saldo=0,atr=0,vatr=0,pagas=0,prox=null,pago=0;for(const p of c.parcelas||[]){if(p.pago){pagas++;pago+=+(p.valorPago||p.valor);continue}saldo+=+p.amort||0;if(p.venc<HOJE){atr++;vatr+=+p.valor||0}else if(!prox)prox=p}
  return{saldo:r2(saldo),atr,vatr:r2(vatr),pagas,total:(c.parcelas||[]).length,prox,pago:r2(pago)}}
 function risco(c){if(c.tipo!=='imposto'||!c.regra||c.regra==='nenhuma')return null;const ps=c.parcelas||[];const od=ps.filter(p=>!p.pago&&p.venc<HOJE);if(!od.length)return null;
  let run=0,max=0;for(const p of ps){if(p.venc>=HOJE)break;if(!p.pago){run++;max=Math.max(max,run)}else run=0}
  const abertas=ps.filter(p=>!p.pago).length;
+ if(c.regra==='2atr'){if(od.length>=2)return{g:2,t:`${od.length} parcela(s) vencida(s) — descontos do Refis em risco; avaliar renegociação imediata`};return{g:1,t:`1 parcela vencida — na 2ª em atraso perdem-se os descontos do Refis`}}
  if(c.regra==='14b'){if(od.length>=3||(abertas===1&&od.length===1))return{g:2,t:`${od.length} parcela(s) vencida(s) sem pagamento — hipótese de rescisão atingida`};return{g:1,t:`${od.length} parcela(s) vencida(s) — a 3ª em aberto autoriza a rescisão`}}
  if(max>=3||od.length>=6)return{g:2,t:`${max} consecutiva(s) / ${od.length} no total em atraso — hipótese de rescisão atingida`};
  return{g:1,t:`${od.length} em atraso (máx. ${max} consecutivas) — limite: 3 consecutivas ou 6 alternadas`}}
@@ -207,7 +210,7 @@ function renderSheet(c){const s=stats(c),r=risco(c);const sh=$('#sheet');const t
  <div style="display:flex;gap:8px;flex-wrap:wrap">${S.ro?'':`<button data-ed="${esc(c.id)}">Editar</button><button class="dan" data-del="${esc(c.id)}">Excluir</button>`}<button class="pri" data-a="fecha">Fechar</button></div></div>
  ${r?`<div class="alert"><b>${r.g===2?'Rescisão':'Atenção'}:</b> ${esc(r.t)}. Regra: ${esc(REG[c.regra])}.</div>`:''}
  <div class="facts"><div><small>${c.tipo==='imposto'?'Valor consolidado':'Valor contratado'}</small><b>${R(c.valor)}</b></div><div><small>Sistema</small><b>${esc(SIS[c.sistema]||'—')}</b></div>
- <div><small>Taxa</small><b>${c.sistema==='selic'?'Selic acumulada + 1%':(+c.taxa||0).toLocaleString('pt-BR')+'% a.m.'}</b></div><div><small>Parcelas pagas</small><b>${s.pagas} de ${s.total}</b></div>
+ <div><small>Taxa</small><b>${c.sistema==='selic'?'Selic acumulada + 1%':(+c.taxa||0).toLocaleString('pt-BR')+'% a.m.'}</b></div><div><small>Parcelas pagas</small><b>${s.pagas} de ${s.total}</b></div>${c.dia?`<div><small>Vencimento</small><b>todo dia ${esc(c.dia)}</b></div>`:''}
  <div><small>Saldo devedor</small><b>${R(s.saldo)}</b></div><div><small>Total já pago</small><b>${R(s.pago)}</b></div><div><small>Em atraso</small><b style="color:${s.atr?'var(--br)':'inherit'}">${s.atr?R(s.vatr)+' ('+s.atr+')':'—'}</b></div>
  ${c.modalidade?`<div><small>Modalidade</small><b>${esc(c.modalidade)}</b></div>`:''}</div>
  ${c.obs?`<p class="card" style="white-space:pre-wrap;margin:0 0 14px"><small style="color:var(--mut)">Observações / garantias</small><br>${esc(c.obs)}</p>`:''}
@@ -247,6 +250,7 @@ function formCon(c,tipo){c=c||{tipo,sistema:tipo==='imposto'?'selic':'price',reg
  ${F('Sistema de cálculo',`<select name="sistema">${opt(SIS,c.sistema)}</select>`)}
  ${F('Taxa de juros (% ao mês)',`<input name="taxa" inputmode="decimal" value="${esc(c.taxa!=null?String(c.taxa).replace('.',','):'')}" placeholder="Ex.: 1,89">`)}
  ${F('1º vencimento *',`<input name="primeiro" type="date" required value="${esc(c.primeiro)}">`)}
+ ${F('Dia de vencimento das demais parcelas',`<input name="dia" type="number" min="1" max="31" value="${esc(c.dia||'')}" placeholder="Igual ao da 1ª">`)}
  ${F('Alerta de rescisão',`<select name="regra">${opt(REG,c.regra)}</select>`,'t-imp')}
  ${F(c.tipo==='imposto'?'Observações (débitos incluídos, CDA, PER/DCOMP…)':'Garantias e observações',`<textarea name="obs" rows="3">${esc(c.obs)}</textarea>`,'w')}
  <div class="prev" id="prev"></div></div>
