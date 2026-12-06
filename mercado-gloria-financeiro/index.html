@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Glória · Financeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: livro-razão de tesouraria — sóbrio, exato, sem enfeite.
+   IDEA: a ficha de controle de dívidas que o financeiro mantém por CNPJ, com régua de vencimentos.
+   PICTURE: o painel vivo — saldo devedor grande, fluxo dos próximos 12 meses em barras, cronogramas em tabela.
+   COLOUR and TYPE: pedra #e7e4df, tinta preta, tijolo #c8371e para impostos/atraso, painéis brancos; Schibsted Grotesk.
+   LAYOUT: cabeçalho com filtro de empresa, abas, e cada aba é uma tabela bem regrada; ficha do contrato em painel lateral. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pn:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#5f5952,#a8a096);--ln:light-dark(#d3cdc5,#3a3531);--br:light-dark(#c8371e,#ea5d40);--brs:light-dark(#f6ddd6,#3d1f18);--ok:light-dark(#2f6b3a,#7fc48c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:21px;margin:0 0 12px;font-weight:700}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-bottom:12px}
+.sub{color:var(--mut);margin:6px 0 0;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--ink);margin-top:14px}
+nav a{padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:6px 6px 0 0;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--pn);cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg)}button.dan{border-color:var(--br);color:var(--br)}button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);width:100%}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);font-weight:500}label>span{display:block;margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.tools>input{flex:1 1 220px;width:auto}.tools>select{width:auto}
+.status{font-size:14px;color:var(--mut)}.status b{color:var(--br)}
+.kpis{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin:18px 0}
+.kpi{background:var(--pn);padding:16px 18px}.kpi small{display:block;color:var(--mut);font-size:14px}.kpi b{display:block;font-size:22px;white-space:nowrap}
+.kpi.big b{font-size:clamp(26px,3.2vw,40px);line-height:1.1;white-space:normal}.kpi.red b{color:var(--br)}.kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.flow{display:grid;gap:6px}.fr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.bar{display:flex;height:18px;background:light-dark(#f1eee9,#2b2724);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}
+.i-e{background:var(--ink)}.i-t{background:var(--br)}
+.num{text-align:right;white-space:nowrap}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:10px}.leg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td a{color:inherit;text-decoration-color:var(--br);text-underline-offset:3px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--ln);padding:9px 8px;vertical-align:middle}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:light-dark(#f6f4f0,#2a2622)}
+th.num,td.num{text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;border:1px solid var(--ln);white-space:nowrap}
+.tag.red{background:var(--brs);border-color:var(--br);color:var(--br);font-weight:700}.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.amb{border-color:var(--br);color:var(--br)}
+.alert{border-left:4px solid var(--br);background:var(--brs);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:15px}
+.alert button{margin-left:8px}
+.empty{padding:36px 18px;text-align:center;color:var(--mut)}.empty p{max-width:52ch;margin:0 auto 14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
+.ov[hidden]{display:none}
+.mod{background:var(--pn);border-radius:12px;padding:22px;width:min(720px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.fg .w{grid-column:1/-1}
+.prev{grid-column:1/-1;background:var(--bg);border-radius:8px;padding:12px 14px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+form.emprestimo .t-imp,form.imposto .t-emp{display:none}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(980px,100%);background:var(--bg);z-index:15;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.25);padding:20px max(3vw,14px)}
+.sheet[hidden]{display:none}
+.sh-h{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.facts small{display:block;color:var(--mut);font-size:13px}
+tr.pago td{color:var(--mut)}tr.atr td:first-child{box-shadow:inset 4px 0 var(--br)}
+td input{min-height:36px;padding:4px 6px;font-size:15px;max-width:150px}
+.mgrp{margin:18px 0 6px;font-weight:700;font-size:17px;border-bottom:1px solid var(--ink);padding-bottom:4px;display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:40;display:flex;gap:12px;align-items:center;max-width:94vw}
+.toast[hidden]{display:none}.toast button{background:transparent;color:var(--bg);border-color:var(--bg);min-height:36px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.sheet:not([hidden]){animation:sl .18s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.6}}}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.big{grid-column:1/-1}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.num{text-align:start}.fg{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:3.2em minmax(0,1fr) 6.6em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <div class="top">
+  <div><h1>Mercado Glória · Empréstimos e parcelamentos</h1>
+  <p class="sub">Controle por empresa do grupo: contratos bancários, parcelamentos tributários, cronogramas e baixas. <span class="status" id="st">Carregando…</span></p></div>
+  <label style="min-width:240px"><span>Empresa</span><select id="fe"></select></label>
+ </div>
+ <nav id="nav">
+  <a href="#painel">Painel</a><a href="#emprestimos">Empréstimos</a><a href="#impostos">Parcelamentos de impostos</a><a href="#agenda">Agenda de vencimentos</a><a href="#empresas">Empresas</a>
+ </nav>
+</div></header>
+<main class="band"><div class="wrap" id="main"></div></main>
+<aside class="sheet" id="sheet" hidden aria-label="Ficha do contrato"></aside>
+<div class="ov" id="ov" hidden><div class="mod" role="dialog" aria-modal="true" id="mod"></div></div>
+<div class="toast" id="toast" hidden role="status"><span id="tt"></span><button id="tu" class="sm" hidden>Desfazer</button></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const R=v=>brl.format(+v||0);
+const pad=n=>String(n).padStart(2,'0');
+const d0=new Date();const HOJE=`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`;
+const fd=s=>s?s.split('-').reverse().join('/'):'—';
+const addM=(iso,k)=>{const[y,m,d]=iso.split('-').map(Number);const t=m-1+k;const ny=y+Math.floor(t/12),nm=((t%12)+12)%12;const last=new Date(ny,nm+1,0).getDate();return `${ny}-${pad(nm+1)}-${pad(Math.min(d,last))}`};
+const r2=x=>Math.round((+x||0)*100)/100;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ml=ym=>{const[y,m]=ym.split('-');return MES[+m-1]+'/'+y.slice(2)};
+const H30=addM(HOJE,1);
+const S={emp:[],con:[],fe:'',q:'',view:'painel',open:null,ro:false,ag:'30'};
+const SIS={price:'Price (parcelas fixas)',sac:'SAC (amortização constante)',fixa:'Sem juros (valor ÷ parcelas)',selic:'Base + Selic (valor ÷ parcelas, corrigir no pagamento)'};
+const ESF={rfb:'Federal — Receita Federal',pgfn:'Federal — PGFN (dívida ativa)',sn:'Simples Nacional',est:'Estadual — SEFAZ',mun:'Municipal',fgts:'FGTS — Caixa'};
+const REG={'14b':'3 parcelas, consecutivas ou não, ou 1 estando pagas as demais (Lei 10.522/02, art. 14-B)','3c6a':'3 consecutivas ou 6 alternadas (comum em transação — conferir o termo)',nenhuma:'Sem alerta automático'};
+
+/* ---------- armazenamento ---------- */
+let db=null;const LK='mg-fin-v1';const chains={};
+const local={load(){try{const j=JSON.parse(localStorage.getItem(LK)||'{}');S.emp=j.emp||[];S.con=j.con||[]}catch(e){}},save(){try{localStorage.setItem(LK,JSON.stringify({emp:S.emp,con:S.con}))}catch(e){}}};
+const arr=col=>col==='empresas'?S.emp:S.con;
+function put(col,obj){if(S.ro)return;const a=arr(col);const i=a.findIndex(x=>x.id===obj.id);i<0?a.push(obj):a[i]=obj;
+ if(db){const k=col+'/'+obj.id;const body=JSON.parse(JSON.stringify(obj));delete body.id;chains[k]=(chains[k]||Promise.resolve()).then(()=>db.collection(col).doc(obj.id).set(body)).catch(fail)}else local.save();render()}
+function del(col,id){if(S.ro)return;const a=arr(col);const i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);
+ if(db){const k=col+'/'+id;chains[k]=(chains[k]||Promise.resolve()).then(()=>db.collection(col).doc(id).delete()).catch(fail)}else local.save();render()}
+function fail(e){const c=e&&e.code;if(c==='invalid_argument'){S.ro=true;toast('Seu acesso a este sistema é somente leitura.')}else if(c==='quota_exceeded')toast('Limite de armazenamento atingido. Exclua contratos antigos.');else toast('Não foi possível salvar agora. Tente de novo em instantes.');render()}
+const setSt=h=>{$('#st').innerHTML=h};
+async function init(){
+ if(window.claude&&window.claude.use){try{db=await window.claude.use('db')}catch(e){db=null}}
+ if(db){let got=0;const tm=setTimeout(()=>setSt('<b>Os dados ainda não chegaram</b> — a conexão está lenta; o que aparece pode estar desatualizado.'),10000);
+  const sub=(col,key,bit)=>db.collection(col).onSnapshot(s=>{S[key]=s.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data()||{})),{id:d.id}));if(!s.metadata.fromCache){got|=bit;if(got===3){clearTimeout(tm);setSt('Dados compartilhados e salvos.')}}render()},e=>{clearTimeout(tm);setSt('<b>Sem conexão com a base de dados</b> ('+esc(e.code)+'). Recarregue mais tarde.')});
+  sub('empresas','emp',1);sub('contratos','con',2);
+ }else{local.load();setSt('Salvo somente neste navegador.');render()}
+}
+
+/* ---------- cálculo ---------- */
+function gerar(c,old){const P=+c.valor||0,n=Math.max(1,parseInt(c.n)||1),i=(+c.taxa||0)/100;const prev={};(old||[]).forEach(p=>prev[p.n]=p);
+ const out=[];let saldo=P;const pmt=c.sistema==='price'&&i>0?P*i/(1-Math.pow(1+i,-n)):P/n;
+ for(let k=0;k<n;k++){const juros=(c.sistema==='price'||c.sistema==='sac')?r2(saldo*i):0;let amort=c.sistema==='price'?r2(pmt-juros):r2(P/n);if(k===n-1)amort=r2(saldo);
+  const valor=r2(amort+juros);saldo=r2(saldo-amort);const o=prev[k+1]||{};
+  out.push({n:k+1,venc:addM(c.primeiro,k),valor,juros,amort,pago:!!o.pago,dataPgto:o.dataPgto||'',valorPago:o.valorPago??''})}
+ return out}
+function stats(c){let saldo=0,atr=0,vatr=0,pagas=0,prox=null,pago=0;for(const p of c.parcelas||[]){if(p.pago){pagas++;pago+=+(p.valorPago||p.valor);continue}saldo+=+p.amort||0;if(p.venc<HOJE){atr++;vatr+=+p.valor||0}else if(!prox)prox=p}
+ return{saldo:r2(saldo),atr,vatr:r2(vatr),pagas,total:(c.parcelas||[]).length,prox,pago:r2(pago)}}
+function risco(c){if(c.tipo!=='imposto'||!c.regra||c.regra==='nenhuma')return null;const ps=c.parcelas||[];const od=ps.filter(p=>!p.pago&&p.venc<HOJE);if(!od.length)return null;
+ let run=0,max=0;for(const p of ps){if(p.venc>=HOJE)break;if(!p.pago){run++;max=Math.max(max,run)}else run=0}
+ const abertas=ps.filter(p=>!p.pago).length;
+ if(c.regra==='14b'){if(od.length>=3||(abertas===1&&od.length===1))return{g:2,t:`${od.length} parcela(s) vencida(s) sem pagamento — hipótese de rescisão atingida`};return{g:1,t:`${od.length} parcela(s) vencida(s) — a 3ª em aberto autoriza a rescisão`}}
+ if(max>=3||od.length>=6)return{g:2,t:`${max} consecutiva(s) / ${od.length} no total em atraso — hipótese de rescisão atingida`};
+ return{g:1,t:`${od.length} em atraso (máx. ${max} consecutivas) — limite: 3 consecutivas ou 6 alternadas`}}
+const emp=id=>S.emp.find(e=>e.id===id);
+const eName=id=>{const e=emp(id);return e?(e.apelido||e.nome):'—'};
+const vis=()=>S.con.filter(c=>!S.fe||c.empresaId===S.fe);
+const credor=c=>c.tipo==='imposto'?(c.tributo||'Tributo')+' · '+(ESF[c.esfera]||''):(c.credor||'—');
+function sit(c){const s=stats(c),r=risco(c);if(s.pagas===s.total&&s.total)return'<span class="tag ok">Quitado</span>';if(r&&r.g===2)return'<span class="tag red">Risco de rescisão</span>';if(s.atr)return`<span class="tag red">${s.atr} em atraso</span>`;return'<span class="tag">Em dia</span>'}
+
+/* ---------- views ---------- */
+function render(){
+ const fe=$('#fe');const cur=S.fe;fe.innerHTML='<option value="">Todas as empresas</option>'+S.emp.slice().sort((a,b)=>(a.apelido||a.nome).localeCompare(b.apelido||b.nome)).map(e=>`<option value="${esc(e.id)}">${esc(e.apelido||e.nome)}</option>`).join('');
+ if(cur&&!emp(cur))S.fe='';fe.value=S.fe;
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+S.view));
+ const v={painel:vPainel,emprestimos:()=>vLista('emprestimo'),impostos:()=>vLista('imposto'),agenda:vAgenda,empresas:vEmpresas}[S.view]||vPainel;
+ $('#main').innerHTML=v();
+ if(S.open){const c=S.con.find(x=>x.id===S.open);if(c)renderSheet(c);else closeSheet()}
+}
+const roNote=()=>S.ro?'<p class="alert">Acesso somente leitura: você pode consultar, mas não alterar.</p>':'';
+function emptyAll(){return`<div class="card empty"><p><b>Nenhum contrato cadastrado ainda.</b></p><p>Comece cadastrando as empresas do grupo (razão social e CNPJ) e, depois, os empréstimos e parcelamentos de cada uma.</p>
+ <button class="pri" data-a="nova-emp">Cadastrar empresa</button> <button data-a="exemplo">Carregar dados de exemplo</button><p class="note" style="margin-top:12px">Os exemplos ficam marcados e podem ser removidos de uma vez na aba Empresas.</p></div>`}
+function vPainel(){const cs=vis();if(!S.con.length)return roNote()+emptyAll();
+ let se=0,st=0,v30=0,n30=0,va=0,na=0;const meses={};const ym0=HOJE.slice(0,7);const lista=[];
+ for(let k=0;k<12;k++){meses[addM(ym0+'-01',k).slice(0,7)]={e:0,t:0}}
+ const porEmp={};
+ for(const c of cs){const s=stats(c);c.tipo==='imposto'?st+=s.saldo:se+=s.saldo;porEmp[c.empresaId]=porEmp[c.empresaId]||{e:0,t:0};porEmp[c.empresaId][c.tipo==='imposto'?'t':'e']+=s.saldo;
+  for(const p of c.parcelas||[]){if(p.pago)continue;if(p.venc<HOJE){va+=+p.valor;na++;lista.push([p,c])}else{if(p.venc<=H30){v30+=+p.valor;n30++;lista.push([p,c])}const m=meses[p.venc.slice(0,7)];if(m)m[c.tipo==='imposto'?'t':'e']+=+p.valor}}}
+ const mx=Math.max(1,...Object.values(meses).map(m=>m.e+m.t));
+ const alerts=cs.map(c=>[c,risco(c)]).filter(x=>x[1]).sort((a,b)=>b[1].g-a[1].g);
+ const em=Object.entries(porEmp).map(([id,o])=>[id,o,o.e+o.t]).sort((a,b)=>b[2]-a[2]);const mxe=Math.max(1,...em.map(x=>x[2]));
+ lista.sort((a,b)=>a[0].venc.localeCompare(b[0].venc));
+ return roNote()+`
+ <div class="kpis"><div class="kpi big"><small>Saldo devedor total</small><b>${R(se+st)}</b><em>principal em aberto; impostos pelo valor nominal, sem Selic</em></div>
+ <div class="kpi"><small>Empréstimos</small><b>${R(se)}</b><em>${cs.filter(c=>c.tipo==='emprestimo').length} contrato(s)</em></div>
+ <div class="kpi"><small>Parcelamentos de impostos</small><b>${R(st)}</b><em>${cs.filter(c=>c.tipo==='imposto').length} parcelamento(s)</em></div>
+ <div class="kpi"><small>Vence em 30 dias</small><b>${R(v30)}</b><em>${n30} parcela(s)</em></div>
+ <div class="kpi ${na?'red':''}"><small>Em atraso</small><b>${R(va)}</b><em>${na} parcela(s)</em></div></div>
+ ${alerts.map(([c,r])=>`<div class="alert"><b>${esc(eName(c.empresaId))} · ${esc(credor(c))}${c.numero?' nº '+esc(c.numero):''}:</b> ${esc(r.t)}. <button class="sm" data-open="${esc(c.id)}">Abrir</button></div>`).join('')}
+ <div class="grid2" style="margin-top:14px">
+  <section class="card"><h2>Desembolso previsto — próximos 12 meses</h2><div class="leg"><span><i class="i-e"></i>Empréstimos</span><span><i class="i-t"></i>Impostos</span></div>
+  <div class="flow">${Object.entries(meses).map(([k,m])=>`<div class="fr"><span>${ml(k)}</span><span class="bar"><i class="i-e" style="width:${m.e/mx*100}%"></i><i class="i-t" style="width:${m.t/mx*100}%"></i></span><span class="num">${R(m.e+m.t)}</span></div>`).join('')}</div>
+  <p class="note">Parcelas em aberto pelo valor do cronograma; atrasadas não entram aqui (ver “Em atraso”).</p></section>
+  <section class="card"><h2>Saldo por empresa</h2><div class="flow">${em.map(([id,o,t])=>`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px"><span>${esc(eName(id))}</span><span class="num">${R(t)}</span></div><span class="bar" style="height:10px"><i class="i-e" style="width:${o.e/mxe*100}%"></i><i class="i-t" style="width:${o.t/mxe*100}%"></i></span></div>`).join('')||'<p class="note">Sem saldo em aberto.</p>'}</div></section>
+ </div>
+ <section class="card" style="margin-top:18px"><h2>Atrasadas e próximos 30 dias</h2>${lista.length?tabParc(lista.slice(0,15)):'<p class="note">Nada vencido nem a vencer nos próximos 30 dias.</p>'}${lista.length>15?`<p class="note">Mais ${lista.length-15} na <a href="#agenda">agenda</a>.</p>`:''}</section>`}
+function tabParc(l){return`<div class="scroll"><table class="stack"><thead><tr><th>Vencimento</th><th>Empresa</th><th>Credor / tributo</th><th>Parcela</th><th class="num">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${l.map(([p,c])=>`<tr class="${p.venc<HOJE?'atr':''}"><td>${fd(p.venc)}</td><td>${esc(eName(c.empresaId))}</td><td><a href="#${S.view}" data-open="${esc(c.id)}">${esc(credor(c))}</a></td><td>${p.n}/${(c.parcelas||[]).length}</td><td class="num">${R(p.valor)}${c.sistema==='selic'?' <small>+Selic</small>':''}</td><td>${p.venc<HOJE?'<span class="tag red">Vencida</span>':p.venc===HOJE?'<span class="tag amb">Vence hoje</span>':'<span class="tag">A vencer</span>'}</td><td>${S.ro?'':`<button class="sm" data-pay="${esc(c.id)}:${p.n}">Dar baixa</button>`}</td></tr>`).join('')}</tbody></table></div>`}
+function vLista(tipo){const q=S.q.toLowerCase();const cs=vis().filter(c=>c.tipo===tipo).filter(c=>!q||[credor(c),c.numero,c.modalidade,eName(c.empresaId),c.obs].join(' ').toLowerCase().includes(q)).sort((a,b)=>eName(a.empresaId).localeCompare(eName(b.empresaId)));
+ const tot=cs.reduce((a,c)=>{const s=stats(c);a.s+=s.saldo;a.a+=s.vatr;return a},{s:0,a:0});
+ return roNote()+`<div class="tools"><input id="q" type="search" placeholder="Buscar por credor, nº, modalidade, empresa…" value="${esc(S.q)}" aria-label="Buscar">${S.ro?'':`<button class="pri" data-a="novo" data-t="${tipo}">${tipo==='imposto'?'Novo parcelamento':'Novo empréstimo'}</button>`}<button data-a="csv">Exportar planilha</button></div>
+ ${!S.con.length?emptyAll():!cs.length?'<div class="card empty"><p>Nenhum registro com esses filtros.</p></div>':`<div class="card scroll"><table class="stack"><thead><tr><th>Empresa</th><th>${tipo==='imposto'?'Tributo · órgão':'Credor'}</th><th>Nº / modalidade</th><th>Parcelas pagas</th><th>Próximo vencimento</th><th class="num">Saldo</th><th>Situação</th></tr></thead><tbody>
+ ${cs.map(c=>{const s=stats(c);return`<tr class="click" data-open="${esc(c.id)}"><td>${esc(eName(c.empresaId))}</td><td><b>${esc(credor(c))}</b></td><td>${esc(c.numero||'—')}${c.modalidade?'<br><small>'+esc(c.modalidade)+'</small>':''}</td><td>${s.pagas}/${s.total}</td><td>${s.prox?fd(s.prox.venc)+' · '+R(s.prox.valor):'—'}</td><td class="num">${R(s.saldo)}</td><td>${sit(c)}</td></tr>`}).join('')}
+ </tbody><tfoot><tr><td colspan="5"><b>Total (${cs.length})</b>${tot.a?` · em atraso ${R(tot.a)}`:''}</td><td class="num"><b>${R(tot.s)}</b></td><td></td></tr></tfoot></table></div>`}`}
+function vAgenda(){const l=[];for(const c of vis())for(const p of c.parcelas||[])if(!p.pago)l.push([p,c]);
+ const lim=S.ag==='tudo'?'9999':S.ag==='atr'?HOJE:addM(HOJE,+S.ag/30);
+ const f=l.filter(([p])=>S.ag==='atr'?p.venc<HOJE:p.venc<=lim).sort((a,b)=>a[0].venc.localeCompare(b[0].venc));
+ const g={};f.forEach(x=>{const k=x[0].venc<HOJE?'Vencidas':ml(x[0].venc.slice(0,7));(g[k]=g[k]||[]).push(x)});
+ return roNote()+`<div class="tools"><label style="min-width:240px"><span>Período</span><select id="ag">${[['atr','Somente vencidas'],['30','Vencidas + 30 dias'],['60','Vencidas + 60 dias'],['90','Vencidas + 90 dias'],['tudo','Todo o cronograma']].map(([v,t])=>`<option value="${v}" ${S.ag===v?'selected':''}>${t}</option>`).join('')}</select></label><button data-a="csv">Exportar planilha</button></div>
+ ${!f.length?'<div class="card empty"><p>Nenhuma parcela em aberto neste período.</p></div>':Object.entries(g).map(([k,x])=>`<div class="mgrp"><span>${k}</span><span class="num">${R(x.reduce((a,[p])=>a+ +p.valor,0))}</span></div>${tabParc(x)}`).join('')}`}
+function vEmpresas(){const ex=S.emp.some(e=>e.ex)||S.con.some(c=>c.ex);
+ return roNote()+`<div class="tools">${S.ro?'':'<button class="pri" data-a="nova-emp">Nova empresa</button>'}${ex&&!S.ro?'<button class="dan" data-a="limpa-ex">Remover dados de exemplo</button>':''}</div>
+ ${!S.emp.length?emptyAll():`<div class="card scroll"><table class="stack"><thead><tr><th>Empresa</th><th>CNPJ</th><th>Contratos</th><th class="num">Empréstimos</th><th class="num">Impostos</th><th></th></tr></thead><tbody>${S.emp.map(e=>{const cs=S.con.filter(c=>c.empresaId===e.id);const sm=t=>cs.filter(c=>c.tipo===t).reduce((a,c)=>a+stats(c).saldo,0);
+ return`<tr><td><b>${esc(e.apelido||e.nome)}</b>${e.apelido?'<br><small>'+esc(e.nome)+'</small>':''}${e.ex?' <span class="tag">exemplo</span>':''}</td><td>${esc(e.cnpj||'—')}</td><td>${cs.length}</td><td class="num">${R(sm('emprestimo'))}</td><td class="num">${R(sm('imposto'))}</td><td>${S.ro?'':`<button class="sm" data-ed-emp="${esc(e.id)}">Editar</button>`}</td></tr>`}).join('')}</tbody></table></div>`}`}
+
+/* ---------- ficha do contrato ---------- */
+function renderSheet(c){const s=stats(c),r=risco(c);const sh=$('#sheet');const top=sh.scrollTop;
+ sh.innerHTML=`<div class="sh-h"><div><p class="sub" style="margin:0">${esc(eName(c.empresaId))} · ${c.tipo==='imposto'?'Parcelamento tributário':'Empréstimo'}</p><h2 style="font-size:28px;margin:4px 0">${esc(credor(c))}${c.numero?' · nº '+esc(c.numero):''}</h2>${sit(c)}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${S.ro?'':`<button data-ed="${esc(c.id)}">Editar</button><button class="dan" data-del="${esc(c.id)}">Excluir</button>`}<button class="pri" data-a="fecha">Fechar</button></div></div>
+ ${r?`<div class="alert"><b>${r.g===2?'Rescisão':'Atenção'}:</b> ${esc(r.t)}. Regra: ${esc(REG[c.regra])}.</div>`:''}
+ <div class="facts"><div><small>${c.tipo==='imposto'?'Valor consolidado':'Valor contratado'}</small><b>${R(c.valor)}</b></div><div><small>Sistema</small><b>${esc(SIS[c.sistema]||'—')}</b></div>
+ <div><small>Taxa</small><b>${c.sistema==='selic'?'Selic acumulada + 1%':(+c.taxa||0).toLocaleString('pt-BR')+'% a.m.'}</b></div><div><small>Parcelas pagas</small><b>${s.pagas} de ${s.total}</b></div>
+ <div><small>Saldo devedor</small><b>${R(s.saldo)}</b></div><div><small>Total já pago</small><b>${R(s.pago)}</b></div><div><small>Em atraso</small><b style="color:${s.atr?'var(--br)':'inherit'}">${s.atr?R(s.vatr)+' ('+s.atr+')':'—'}</b></div>
+ ${c.modalidade?`<div><small>Modalidade</small><b>${esc(c.modalidade)}</b></div>`:''}</div>
+ ${c.obs?`<p class="card" style="white-space:pre-wrap;margin:0 0 14px"><small style="color:var(--mut)">Observações / garantias</small><br>${esc(c.obs)}</p>`:''}
+ ${c.sistema==='selic'?'<p class="note">Parcelas federais: o valor mostrado é a base (consolidado ÷ nº de parcelas). Ao dar baixa, informe o valor efetivamente pago no DARF, já com Selic acumulada até o mês anterior e 1% no mês do pagamento.</p>':''}
+ <div class="card scroll" style="padding:8px 10px"><table class="stack"><thead><tr><th>Nº</th><th>Vencimento</th><th class="num">Parcela</th><th class="num">Juros</th><th class="num">Amortização</th><th>Situação</th><th>Pago em</th><th>Valor pago</th></tr></thead><tbody>
+ ${(c.parcelas||[]).map(p=>{const at=!p.pago&&p.venc<HOJE;return`<tr class="${p.pago?'pago':''} ${at?'atr':''}"><td>${p.n}</td><td>${fd(p.venc)}</td><td class="num">${R(p.valor)}</td><td class="num">${R(p.juros)}</td><td class="num">${R(p.amort)}</td>
+ <td>${S.ro?(p.pago?'Paga':at?'Vencida':'Em aberto'):`<label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:22px;min-height:22px" data-chk="${p.n}" ${p.pago?'checked':''}> ${p.pago?'Paga':at?'<b style="color:var(--br)">Vencida</b>':'Em aberto'}</label>`}</td>
+ <td>${p.pago&&!S.ro?`<input type="date" data-dt="${p.n}" value="${esc(p.dataPgto)}" aria-label="Data do pagamento">`:fd(p.dataPgto)}</td>
+ <td>${p.pago&&!S.ro?`<input inputmode="decimal" data-vp="${p.n}" value="${esc(String(p.valorPago??'').replace('.',','))}" aria-label="Valor pago">`:p.pago?R(p.valorPago):''}</td></tr>`}).join('')}
+ </tbody></table></div>`;sh.hidden=false;sh.dataset.id=c.id;sh.scrollTop=top}
+function openSheet(id){S.open=id;const c=S.con.find(x=>x.id===id);if(c)renderSheet(c);$('#sheet').querySelector('button.pri')?.focus()}
+function closeSheet(){S.open=null;$('#sheet').hidden=true}
+const num=v=>{v=String(v??'').trim();if(!v)return'';v=v.replace(/\s|R\$/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return isNaN(n)?'':n};
+function editParc(id,n,fn){const c=JSON.parse(JSON.stringify(S.con.find(x=>x.id===id)));const p=c.parcelas.find(x=>x.n===n);if(!p)return;fn(p);put('contratos',c)}
+function pagar(id,n,on){editParc(id,n,p=>{p.pago=on;p.dataPgto=on?(p.dataPgto||HOJE):'';p.valorPago=on?(p.valorPago||p.valor):''});if(on)toast(`Parcela ${n} baixada.`,()=>pagar(id,n,false))}
+
+/* ---------- formulários ---------- */
+function modal(h){$('#mod').innerHTML=h;$('#ov').hidden=false;$('#mod').querySelector('input,select,button')?.focus()}
+function closeModal(){$('#ov').hidden=true;$('#mod').innerHTML=''}
+const F=(lbl,inp,cls='')=>`<label class="${cls}"><span>${lbl}</span>${inp}</label>`;
+function formEmp(e){e=e||{};modal(`<form id="femp"><h2>${e.id?'Editar empresa':'Nova empresa'}</h2><div class="fg">
+ ${F('Razão social *',`<input name="nome" required value="${esc(e.nome)}">`,'w')}${F('Nome curto (unidade/filial)',`<input name="apelido" value="${esc(e.apelido)}" placeholder="Ex.: Loja Centro">`)}${F('CNPJ',`<input name="cnpj" value="${esc(e.cnpj)}" placeholder="00.000.000/0000-00" inputmode="numeric">`)}</div>
+ <div class="acts">${e.id?`<button type="button" class="dan" data-del-emp="${esc(e.id)}" style="margin-right:auto">Excluir</button>`:''}<button type="button" data-a="cancela">Cancelar</button><button class="pri">Salvar</button></div></form>`);
+ $('#femp').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));put('empresas',Object.assign({},e,{id:e.id||uid(),nome:d.nome.trim(),apelido:d.apelido.trim(),cnpj:d.cnpj.trim()}));closeModal()}}
+function formCon(c,tipo){c=c||{tipo,sistema:tipo==='imposto'?'selic':'price',regra:tipo==='imposto'?'14b':'nenhuma',primeiro:addM(HOJE,1),empresaId:S.fe||(S.emp[0]||{}).id};
+ if(!S.emp.length){toast('Cadastre antes uma empresa do grupo.');formEmp();return}
+ const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${v===k?'selected':''}>${esc(t)}</option>`).join('');
+ modal(`<form id="fcon" class="${c.tipo}"><h2>${c.id?'Editar':'Novo'} ${c.tipo==='imposto'?'parcelamento de impostos':'empréstimo'}</h2><div class="fg">
+ ${F('Empresa *',`<select name="empresaId" required>${S.emp.map(e=>`<option value="${esc(e.id)}" ${c.empresaId===e.id?'selected':''}>${esc(e.apelido||e.nome)}</option>`).join('')}</select>`)}
+ ${F('Banco / credor *',`<input name="credor" list="dlb" value="${esc(c.credor)}">`,'t-emp')}
+ ${F('Órgão / esfera *',`<select name="esfera">${opt(ESF,c.esfera)}</select>`,'t-imp')}
+ ${F('Tributo *',`<input name="tributo" list="dlt" value="${esc(c.tributo)}">`,'t-imp')}
+ ${F(c.tipo==='imposto'?'Nº do parcelamento / processo':'Nº do contrato',`<input name="numero" value="${esc(c.numero)}">`)}
+ ${F('Modalidade',`<input name="modalidade" list="${c.tipo==='imposto'?'dlmi':'dlme'}" value="${esc(c.modalidade)}">`)}
+ ${F(c.tipo==='imposto'?'Valor consolidado (R$) *':'Valor contratado (R$) *',`<input name="valor" required inputmode="decimal" value="${esc(c.valor!=null?String(c.valor).replace('.',','):'')}">`)}
+ ${F('Nº de parcelas *',`<input name="n" required type="number" min="1" max="600" value="${esc(c.n||'')}">`)}
+ ${F('Sistema de cálculo',`<select name="sistema">${opt(SIS,c.sistema)}</select>`)}
+ ${F('Taxa de juros (% ao mês)',`<input name="taxa" inputmode="decimal" value="${esc(c.taxa!=null?String(c.taxa).replace('.',','):'')}" placeholder="Ex.: 1,89">`)}
+ ${F('1º vencimento *',`<input name="primeiro" type="date" required value="${esc(c.primeiro)}">`)}
+ ${F('Alerta de rescisão',`<select name="regra">${opt(REG,c.regra)}</select>`,'t-imp')}
+ ${F(c.tipo==='imposto'?'Observações (débitos incluídos, CDA, PER/DCOMP…)':'Garantias e observações',`<textarea name="obs" rows="3">${esc(c.obs)}</textarea>`,'w')}
+ <div class="prev" id="prev"></div></div>
+ <datalist id="dlb"><option>Banco do Brasil<option>Caixa Econômica Federal<option>Itaú Unibanco<option>Bradesco<option>Santander<option>Sicoob<option>Sicredi<option>BNDES</datalist>
+ <datalist id="dlt"><option>Simples Nacional<option>Contribuições previdenciárias (INSS)<option>IRPJ / CSLL<option>PIS / COFINS<option>IRRF<option>ICMS<option>ICMS-ST<option>ISS<option>IPTU<option>FGTS</datalist>
+ <datalist id="dlme"><option>Capital de giro<option>Pronampe<option>Financiamento de equipamentos<option>Antecipação de recebíveis<option>Conta garantida<option>CCB</datalist>
+ <datalist id="dlmi"><option>Parcelamento ordinário<option>Parcelamento simplificado<option>Transação por adesão<option>Transação individual<option>Refis / programa especial</datalist>
+ <div class="acts"><button type="button" data-a="cancela">Cancelar</button><button class="pri">Salvar e gerar cronograma</button></div>
+ ${c.id&&(c.parcelas||[]).some(p=>p.pago)?'<p class="note">Ao salvar, o cronograma é recalculado; as baixas já registradas são mantidas pelo número da parcela.</p>':''}</form>`);
+ const f=$('#fcon');const rd=()=>{const d=Object.fromEntries(new FormData(f));return Object.assign({},d,{valor:num(d.valor),taxa:num(d.taxa)||0,n:parseInt(d.n)||0})};
+ const pv=()=>{const d=rd();const tx=f.elements.taxa.closest('label');tx.style.display=(d.sistema==='price'||d.sistema==='sac')?'':'none';
+  if(!d.valor||!d.n||!d.primeiro){$('#prev').textContent='Informe valor, nº de parcelas e 1º vencimento para ver a simulação.';return}
+  const ps=gerar(d);const tot=ps.reduce((a,p)=>a+p.valor,0);$('#prev').innerHTML=`<b>${d.n}× ${d.sistema==='sac'?'de '+R(ps[0].valor)+' a '+R(ps[ps.length-1].valor):R(ps[0].valor)}</b>${d.sistema==='selic'?' + Selic':''} · de ${fd(ps[0].venc)} a ${fd(ps[ps.length-1].venc)} · total ${R(tot)}${tot-d.valor>0.009?' · juros '+R(tot-d.valor):''}`};
+ f.oninput=pv;pv();
+ f.onsubmit=ev=>{ev.preventDefault();const d=rd();if(!d.valor||d.n<1){toast('Valor e nº de parcelas são obrigatórios.');return}
+  if(c.tipo==='emprestimo'&&!String(d.credor).trim()){toast('Informe o banco ou credor.');return}if(c.tipo==='imposto'&&!String(d.tributo).trim()){toast('Informe o tributo.');return}
+  if(d.sistema!=='price'&&d.sistema!=='sac')d.taxa=0;
+  const o=Object.assign({},c,d,{id:c.id||uid(),tipo:c.tipo,criado:c.criado||HOJE});o.parcelas=gerar(o,c.parcelas);put('contratos',o);closeModal();openSheet(o.id)}}
+function confirmar(txt,ok){modal(`<h2>Confirmar</h2><p>${txt}</p><div class="acts"><button data-a="cancela">Cancelar</button><button class="pri dan" id="okc">Excluir</button></div>`);$('#okc').onclick=()=>{closeModal();ok()}}
+
+/* ---------- exemplo, exportação, toast ---------- */
+function exemplo(){const e1={id:uid(),nome:'Mercado Glória Ltda. (exemplo)',apelido:'Matriz',cnpj:'',ex:true},e2={id:uid(),nome:'Mercado Glória Filial (exemplo)',apelido:'Filial 2',cnpj:'',ex:true};
+ put('empresas',e1);put('empresas',e2);
+ const mk=(o,pagas)=>{o.id=uid();o.ex=true;o.criado=HOJE;o.parcelas=gerar(o).map(p=>p.n<=pagas?Object.assign(p,{pago:true,dataPgto:p.venc,valorPago:p.valor}):p);put('contratos',o)};
+ mk({tipo:'emprestimo',empresaId:e1.id,credor:'Banco do Brasil',numero:'CCB 40.118',modalidade:'Capital de giro',valor:250000,taxa:1.65,n:36,sistema:'price',primeiro:addM(HOJE,-10),regra:'nenhuma',obs:'Aval dos sócios; cessão fiduciária de recebíveis de cartão.'},10);
+ mk({tipo:'emprestimo',empresaId:e2.id,credor:'Sicoob',numero:'2025/0098',modalidade:'Pronampe',valor:120000,taxa:1.2,n:48,sistema:'sac',primeiro:addM(HOJE,-5),regra:'nenhuma',obs:''},5);
+ mk({tipo:'imposto',empresaId:e1.id,esfera:'pgfn',tributo:'Contribuições previdenciárias (INSS)',numero:'Transação 6.112.345',modalidade:'Transação por adesão',valor:84000,n:60,sistema:'selic',primeiro:addM(HOJE,-7),regra:'3c6a',obs:'Débitos inscritos em dívida ativa.'},5);
+ mk({tipo:'imposto',empresaId:e2.id,esfera:'est',tributo:'ICMS',numero:'PARC 2025.77',modalidade:'Parcelamento ordinário',valor:36500,n:24,sistema:'fixa',primeiro:addM(HOJE,-4),regra:'nenhuma',obs:''},1);
+ toast('Exemplos carregados (marcados como “exemplo”).')}
+function limpaEx(){confirmar('Remover todas as empresas e contratos marcados como exemplo?',()=>{S.con.filter(c=>c.ex).map(c=>c.id).forEach(id=>del('contratos',id));S.emp.filter(e=>e.ex).map(e=>e.id).forEach(id=>del('empresas',id))})}
+async function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const br=v=>v===''||v==null?'':String(r2(v)).replace('.',',');
+ const rows=[['Empresa','CNPJ','Tipo','Credor/Tributo','Órgão','Nº','Modalidade','Parcela','Total parcelas','Vencimento','Valor','Juros','Amortização','Situação','Pago em','Valor pago']];
+ for(const c of vis())for(const p of c.parcelas||[])rows.push([eName(c.empresaId),(emp(c.empresaId)||{}).cnpj,c.tipo==='imposto'?'Parcelamento':'Empréstimo',c.tipo==='imposto'?c.tributo:c.credor,c.tipo==='imposto'?ESF[c.esfera]:'',c.numero,c.modalidade,p.n,c.parcelas.length,fd(p.venc),br(p.valor),br(p.juros),br(p.amort),p.pago?'Paga':p.venc<HOJE?'Vencida':'Em aberto',fd(p.dataPgto),br(p.valorPago)]);
+ const txt='﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n');
+ try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:`mercado-gloria-parcelas-${HOJE}.csv`,data:new Blob([txt],{type:'text/csv;charset=utf-8'})});return}}catch(e){if(e&&e.code)return}
+ try{await navigator.clipboard.writeText(txt.slice(1));toast('Planilha copiada — cole no Excel ou Google Planilhas.')}catch(e){toast('Não foi possível exportar neste navegador.')}}
+let tto;function toast(t,undo){$('#tt').textContent=t;const u=$('#tu');u.hidden=!undo;u.onclick=()=>{undo();$('#toast').hidden=true};$('#toast').hidden=false;clearTimeout(tto);tto=setTimeout(()=>$('#toast').hidden=true,undo?7000:4500)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,a,tr[data-open]');if(!t)return;const ds=t.dataset;
+ if(ds.open){ev.preventDefault();openSheet(ds.open);return}
+ if(ds.pay){const[i,n]=ds.pay.split(':');pagar(i,+n,true);return}
+ if(ds.ed){const c=S.con.find(x=>x.id===ds.ed);if(c)formCon(c);return}
+ if(ds.del){const c=S.con.find(x=>x.id===ds.del);confirmar(`Excluir ${esc(credor(c))}${c.numero?' nº '+esc(c.numero):''} e todo o seu cronograma?`,()=>{const bk=JSON.parse(JSON.stringify(c));closeSheet();del('contratos',c.id);toast('Contrato excluído.',()=>put('contratos',bk))});return}
+ if(ds.edEmp){formEmp(emp(ds.edEmp));return}
+ if(ds.delEmp){const n=S.con.filter(c=>c.empresaId===ds.delEmp).length;if(n){toast(`Esta empresa tem ${n} contrato(s). Exclua-os ou transfira-os antes.`);return}closeModal();const bk=Object.assign({},emp(ds.delEmp));del('empresas',ds.delEmp);toast('Empresa excluída.',()=>put('empresas',bk));return}
+ const a=ds.a;if(!a)return;
+ ({'nova-emp':()=>formEmp(),novo:()=>formCon(null,ds.t),exemplo,'limpa-ex':limpaEx,csv,fecha:closeSheet,cancela:closeModal}[a]||(()=>{}))()});
+document.addEventListener('change',ev=>{const t=ev.target,id=$('#sheet').dataset.id;
+ if(t.id==='fe'){S.fe=t.value;render();return}if(t.id==='ag'){S.ag=t.value;render();return}
+ if(!t.closest('#sheet'))return;
+ if(t.dataset.chk)pagar(id,+t.dataset.chk,t.checked);
+ else if(t.dataset.dt)editParc(id,+t.dataset.dt,p=>p.dataPgto=t.value);
+ else if(t.dataset.vp)editParc(id,+t.dataset.vp,p=>p.valorPago=num(t.value))});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.q=ev.target.value;const pos=ev.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('#ov').hidden)closeModal();else if(S.open)closeSheet()}});
+$('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')closeModal()});
+const route=()=>{const h=location.hash.slice(1);S.view=['painel','emprestimos','impostos','agenda','empresas'].includes(h)?h:'painel';S.q='';closeSheet();render()};
+addEventListener('hashchange',route);route();init();
+}
+</script>
+</body></html>
