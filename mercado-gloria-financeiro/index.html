@@ -293,9 +293,9 @@ async function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const b
 let tto;function toast(t,undo){$('#tt').textContent=t;const u=$('#tu');u.hidden=!undo;u.onclick=()=>{undo();$('#toast').hidden=true};$('#toast').hidden=false;clearTimeout(tto);tto=setTimeout(()=>$('#toast').hidden=true,undo?7000:4500)}
 
 /* ======== OPERAÇÃO DIÁRIA: caixa, boletos, despesas, previsão e dashboards ======== */
-const CATS=['Mercadoria / fornecedores','Folha e encargos','Aluguel','Energia, água e internet','Impostos correntes','Manutenção e reparos','Embalagens e limpeza','Marketing','Taxas de cartão e bancárias','Frete e combustível','Retiradas dos sócios','Outras'];
-const FK=['dinheiro','pix','debito','credito','voucher','outros'];
-const FN={dinheiro:'Dinheiro',pix:'Pix',debito:'Cartão débito',credito:'Cartão crédito',voucher:'Voucher / ticket',outros:'Outros'};
+const CATS=['Boletos e Pix fornecedores','Compras/vale Polly','Compras/vale Maria','Pagamentos saindo do mercado','Retirada caixa mercado','Salários','Vale funcionários','Vale transporte','Almoço','FGTS','INSS','IRRF','Tesouro/DARE/ICMS, PIS, COFINS','Contador','Aluguel, cond. e IPTU','Água','Energia elétrica','Telefones / internet','Plano de saúde Bradesco','Tarifa bancária e juros','Tarifas dos cartões','Manutenção de loja','Cheques','Empréstimos','Outras'];
+const FK=['dinheiro','pix','debito','credito','voucher','clientes','funcionarios','outros'];
+const FN={dinheiro:'Dinheiro',pix:'Pix',debito:'Cartão débito',credito:'Cartão crédito',voucher:'Alimentação (voucher)',clientes:'Clientes (a receber)',funcionarios:'Funcionários (a receber)',outros:'Outros'};
 const PG={dinheiro:'Dinheiro',pix:'Pix',cartao:'Cartão',transf:'Transferência / TED',outro:'Outra'};
 const MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
@@ -319,8 +319,8 @@ const difCx=c=>c.contado===''||c.contado==null?null:r2(c.contado-esperado(c));
 function dinDia(eid,data){return sum(S.lan.filter(l=>l.empresaId===eid&&l.forma==='dinheiro'&&((l.tipo==='despesa'&&l.data===data)||(l.tipo==='boleto'&&l.pago&&l.dataPgto===data))),l=>l.tipo==='boleto'?(l.valorPago||l.valor):l.valor)}
 function saidasP(a,b){const o=[];
  for(const l of S.lan){if(!byE(l))continue;
-  if(l.tipo==='despesa'){if(inP(l.data,a,b))o.push({data:l.data,v:+l.valor||0,cat:l.categoria||'Outras',or:'Despesas do dia'})}
-  else if(l.pago&&inP(l.dataPgto,a,b))o.push({data:l.dataPgto,v:+(l.valorPago||l.valor)||0,cat:l.categoria||'Mercadoria / fornecedores',or:'Boletos'})}
+  if(l.tipo==='despesa'){if(inP(l.data,a,b))o.push({data:l.data,v:+l.valor||0,cat:l.categoria||'Outras',or:(l.categoria===CATS[0]?'Boletos':'Despesas do dia')})}
+  else if(l.pago&&inP(l.dataPgto,a,b))o.push({data:l.dataPgto,v:+(l.valorPago||l.valor)||0,cat:l.categoria||CATS[0],or:'Boletos'})}
  for(const c of S.con){if(!byE(c))continue;for(const p of c.parcelas||[])if(p.pago&&inP(p.dataPgto,a,b))o.push({data:p.dataPgto,v:+(p.valorPago||p.valor)||0,cat:c.tipo==='imposto'?'Parcelamentos de impostos':'Empréstimos',or:'Dívidas'})}
  return o}
 const grp=(a,k)=>{const m={};a.forEach(x=>m[k(x)]=(m[k(x)]||0)+x.v);return Object.entries(m).map(([l,v])=>({l,v}))};
@@ -347,7 +347,7 @@ function vMensal(){if(!S.emp.length)return semEmp();
   +(dfs.length?`<div class="alert"><b>Diferença de caixa no mês:</b> ${dsum<0?'falta':'sobra'} de ${R(Math.abs(dsum))} em ${dfs.length} dia(s).</div>`:'');
  const vazio=!cx.length&&!sd.length;
  return roNote()+`<div class="tools">${monthNav()}<button class="pri" data-a="novo-cx">Lançar caixa</button><button data-a="nova-desp">Lançar despesa</button><button data-a="novo-bol">Novo boleto</button></div>
- <div class="kpis">${kp('Faturamento do mês',R(fat),dl(fat,fatp),'big')}${kp('Saídas pagas',R(sai),dl(sai,saip))}${kp('Resultado',R(res),fat?pf(pct(res,fat))+'% do faturamento':'',res<0?'red':'')}${kp('Ticket médio',cup?R(vc/cup):'—',cup?cup.toLocaleString('pt-BR')+' cupons':'informe os cupons no caixa')}${kp('Dias lançados',String(new Set(cx.map(c=>c.data)).size),'de '+nd+' dias')}</div>
+ <div class="kpis">${kp('Faturamento do mês',R(fat),dl(fat,fatp)+(sum(cx,c=>(+c.voucher||0)+(+c.clientes||0)+(+c.funcionarios||0))>0?' · inclui '+R(sum(cx,c=>(+c.voucher||0)+(+c.clientes||0)+(+c.funcionarios||0)))+' a receber (alimentação, clientes, funcionários)':''),'big')}${kp('Saídas pagas',R(sai),dl(sai,saip))}${kp('Resultado',R(res),fat?pf(pct(res,fat))+'% do faturamento':'',res<0?'red':'')}${kp('Ticket médio',cup?R(vc/cup):'—',cup?cup.toLocaleString('pt-BR')+' cupons':'informe os cupons no caixa')}${kp('Dias lançados',String(new Set(cx.map(c=>c.data)).size),'de '+nd+' dias')}</div>
  ${al}${vazio?`<div class="card empty"><p><b>Nada lançado em ${mn(ym)}.</b></p><p>Lance o fechamento do caixa de cada dia, os boletos pagos e as despesas do dia a dia. O painel se monta sozinho.</p><button class="pri" data-a="novo-cx">Lançar caixa</button></div>`:`
  <section class="card" style="margin-top:14px"><h2>Dia a dia — vendas e saídas</h2>${pairChart(it,nd>20?3:1,'Vendas','Saídas pagas')}</section>
  <div class="grid2" style="margin-top:18px"><section class="card"><h2>Como o cliente pagou</h2>${barList(FK.map(k=>({l:FN[k],v:sum(cx,c=>c[k])})),fat)}</section>
@@ -461,11 +461,11 @@ function vDespesas(){if(!S.emp.length)return semEmp();
  ${!tot?`<div class="card empty"><p><b>Nenhuma despesa em ${mn(S.mes)}.</b></p><p>Lance aqui o que é pago no dia a dia: gelo, sacolas, motoboy, manutenção, pequenas compras. Boletos têm aba própria.</p>${S.ro?'':'<button class="pri" data-a="nova-desp">Lançar despesa</button>'}</div>`:`
  <div class="grid2"><section class="card"><h2>Por categoria</h2>${barList(grp(X.map(l=>({v:+l.valor,c:l.categoria||'Outras'})),x=>x.c),sum(X,l=>l.valor),'i-t')}</section>
  <section class="card"><h2>Resumo</h2><div class="facts" style="grid-template-columns:1fr 1fr"><div><small>Total no mês</small><b>${R(tot)}</b></div><div><small>Lançamentos</small><b>${X.length}</b></div><div><small>Média por dia</small><b>${R(tot/(S.mes===HOJE.slice(0,7)?+HOJE.slice(8):dim(S.mes)))}</b></div><div><small>Pagas em dinheiro</small><b>${R(sum(X.filter(l=>l.forma==='dinheiro'),l=>l.valor))}</b></div></div></section></div>
- <div class="card scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Empresa</th><th class="num">Valor</th></tr></thead><tbody>${X.map(l=>`<tr class="click" data-edl="${esc(l.id)}"><td>${fd(l.data).slice(0,5)} <small>${wd(l.data)}</small></td><td><b>${esc(l.descricao)}</b></td><td>${esc(l.categoria)}</td><td>${esc(PG[l.forma]||'—')}</td><td>${esc(eName(l.empresaId))}</td><td class="num">${R(l.valor)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5"><b>Total exibido</b></td><td class="num"><b>${R(sum(X,l=>l.valor))}</b></td></tr></tfoot></table></div>`}`}
+ <div class="card scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Empresa</th><th class="num">Valor</th></tr></thead><tbody>${X.map(l=>`<tr class="click" data-edl="${esc(l.id)}"><td>${fd(l.data).slice(0,5)} <small>${wd(l.data)}</small></td><td><b>${esc(l.descricao||l.categoria)}</b></td><td>${esc(l.categoria)}</td><td>${esc(PG[l.forma]||'—')}</td><td>${esc(eName(l.empresaId))}</td><td class="num">${R(l.valor)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5"><b>Total exibido</b></td><td class="num"><b>${R(sum(X,l=>l.valor))}</b></td></tr></tfoot></table></div>`}`}
 function formDesp(d){if(!S.emp.length){toast('Cadastre antes uma empresa do grupo.');formEmp();return}
  d=d||{};const sug=[...new Set(S.lan.filter(l=>l.tipo==='despesa').map(l=>l.descricao))].filter(Boolean).slice(0,60);
  modal(`<form id="fdp"><h2>${d.id?'Editar':'Lançar'} despesa</h2><div class="fg">${F('Empresa',empSel(d.empresaId||S.fe||S.emp[0].id))}${F('Data',`<input type="date" name="data" required value="${esc(d.data||HOJE)}">`)}
- ${F('Descrição *',`<input name="descricao" required list="dld" value="${esc(d.descricao)}" placeholder="Ex.: gelo, sacolas, motoboy">`,'w')}
+ ${F('Descrição *',`<input name="descricao" required list="dld" value="${esc(d.descricao||d.categoria)}" placeholder="Ex.: gelo, sacolas, motoboy">`,'w')}
  ${F('Categoria',`<select name="categoria">${CATS.map(c=>`<option ${c===(d.categoria||'Outras')?'selected':''}>${esc(c)}</option>`).join('')}</select>`)}${F('Valor (R$) *',`<input name="valor" required inputmode="decimal" value="${esc(fnum(d.valor))}">`)}
  ${F('Forma de pagamento',`<select name="forma">${Object.entries(PG).map(([k,t])=>`<option value="${k}" ${k===(d.forma||'dinheiro')?'selected':''}>${t}</option>`).join('')}</select>`,'w')}</div>
  <datalist id="dld">${sug.map(s=>`<option>${esc(s)}</option>`).join('')}</datalist>
