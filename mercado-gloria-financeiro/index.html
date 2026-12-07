@@ -88,7 +88,7 @@ td input{min-height:36px;padding:4px 6px;font-size:15px;max-width:150px}
   <label style="min-width:240px"><span>Empresa</span><select id="fe"></select></label>
  </div>
  <nav id="nav">
-  <a href="#hoje">Hoje</a><a href="#caixa">Caixa</a><a href="#boletos">Boletos</a><a href="#despesas">Despesas</a><a href="#mensal">Resultado do mês</a>
+  <a href="#hoje">Hoje</a><a href="#caixa">Caixa</a><a href="#boletos">Boletos</a><a href="#despesas">Despesas</a><a href="#mensal">Resultado do mês</a><a href="#conc">Conciliação</a>
   <span class="nsep">Análise e dívidas</span>
   <a class="sec" href="#anual">Ano</a><a class="sec" href="#previsao">Previsão</a><a class="sec" href="#painel">Dívidas</a><a class="sec" href="#emprestimos">Empréstimos</a><a class="sec" href="#impostos">Parcelamentos de impostos</a><a class="sec" href="#agenda">Agenda de dívidas</a><a class="sec" href="#empresas">Empresas</a>
  </nav>
@@ -165,7 +165,7 @@ function render(){
  const fe=$('#fe');const cur=S.fe;fe.innerHTML='<option value="">Todas as empresas</option>'+S.emp.slice().sort((a,b)=>(a.apelido||a.nome).localeCompare(b.apelido||b.nome)).map(e=>`<option value="${esc(e.id)}">${esc(e.apelido||e.nome)}</option>`).join('');
  if(cur&&!emp(cur))S.fe='';fe.value=S.fe;fe.closest('label').style.display=['painel','emprestimos','impostos','agenda','empresas'].includes(S.view)?'':'none';
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+S.view));
- const v={hoje:vHoje,mensal:vMensal,anual:vAnual,caixa:vCaixa,boletos:vBoletos,despesas:vDespesas,previsao:vPrev,painel:vPainel,emprestimos:()=>vLista('emprestimo'),impostos:()=>vLista('imposto'),agenda:vAgenda,empresas:vEmpresas}[S.view]||vHoje;
+ const v={hoje:vHoje,conc:vConc,mensal:vMensal,anual:vAnual,caixa:vCaixa,boletos:vBoletos,despesas:vDespesas,previsao:vPrev,painel:vPainel,emprestimos:()=>vLista('emprestimo'),impostos:()=>vLista('imposto'),agenda:vAgenda,empresas:vEmpresas}[S.view]||vHoje;
  $('#main').innerHTML=v();
  if(S.open){const c=S.con.find(x=>x.id===S.open);if(c)renderSheet(c);else closeSheet()}
 }
@@ -327,7 +327,7 @@ function dinDia(eid,data){return sum(S.lan.filter(l=>l.empresaId===eid&&l.forma=
 function saidasP(a,b){const o=[];
  for(const l of S.lan){if(!byE(l))continue;
   if(l.tipo==='despesa'){if(inP(l.data,a,b))o.push({data:l.data,v:+l.valor||0,cat:l.categoria||'Outras',or:(l.categoria===CATS[0]?'Boletos':'Despesas do dia')})}
-  else if(l.pago&&inP(l.dataPgto,a,b))o.push({data:l.dataPgto,v:+(l.valorPago||l.valor)||0,cat:l.categoria||CATS[0],or:'Boletos'})}
+  else if(l.tipo==='boleto'&&l.pago&&inP(l.dataPgto,a,b))o.push({data:l.dataPgto,v:+(l.valorPago||l.valor)||0,cat:l.categoria||CATS[0],or:'Boletos'})}
  for(const c of S.con){if(!byE(c))continue;for(const p of c.parcelas||[])if(p.pago&&inP(p.dataPgto,a,b))o.push({data:p.dataPgto,v:+(p.valorPago||p.valor)||0,cat:c.tipo==='imposto'?'Parcelamentos de impostos':'Empréstimos',or:'Dívidas'})}
  return o}
 const grp=(a,k)=>{const m={};a.forEach(x=>m[k(x)]=(m[k(x)]||0)+x.v);return Object.entries(m).map(([l,v])=>({l,v}))};
@@ -372,6 +372,45 @@ function vHoje(){if(!S.emp.length)return emptyAll();
  ${dv.length?lin(0,`<b>${dv.length} parcela(s) de dívidas</b> vencidas ou nos próximos 7 dias · ${R(sum(dv,p=>p.valor))}`,'<a href="#agenda"><button>Ver agenda</button></a>'):lin(1,'Nenhuma parcela de empréstimo ou imposto nos próximos 7 dias.')}
  </div>
  ${ont?`<p class="note">Vendas de ontem: <b>${R(totCx(ont))}</b></p>`:''}`}
+/* ---------- conciliação ---------- */
+const ADQ={stone:'Stone',pagbank:'PagBank'};const FC=['debito','credito','voucher','pix','outros'];
+const nrm=t=>String(t??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const pn=v=>{v=String(v??'').trim().replace(/\s|R\$/g,'');if(!v)return NaN;if(v.includes(',')&&v.includes('.'))v=v.replace(/\./g,'').replace(',','.');else if(v.includes(','))v=v.replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)};
+const pdt=v=>{v=String(v??'').trim();let m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:''};
+const clsF=t=>{t=nrm(t);if(/pix/.test(t))return'pix';if(/deb/.test(t))return'debito';if(/vale|voucher|alim|refei|benef|ticket|sodexo|alelo|vr\b/.test(t))return'voucher';if(/cred|parcel/.test(t))return'credito';return'outros'};
+function csvRows(txt){const L=txt.replace(/^﻿/,'').split(/\r?\n/).filter(x=>x.trim());if(!L.length)return[];const h=L.slice(0,5).join('\n');const sep=[[';',(h.match(/;/g)||[]).length],['\t',(h.match(/\t/g)||[]).length],[',',(h.match(/,/g)||[]).length]].sort((a,b)=>b[1]-a[1])[0][0];
+ return L.map(l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){c+='"';i++}else q=!q}else if(ch===sep&&!q){o.push(c.trim());c=''}else c+=ch}o.push(c.trim());return o})}
+function guess(head){const h=head.map(nrm),f=(...re)=>h.findIndex(x=>re.some(r=>r.test(x)));
+ return{data:f(/^data( da)? venda/,/data.*(venda|transac|captura)/,/^data$/,/data/),forma:f(/produto|modalidade|tipo.*(pag|cart|transac)|forma.*pag|meio/,/tipo/),bruto:f(/valor bruto|bruto|valor da venda|valor venda|valor total|^valor$/),liq:f(/valor liquido|liquido/)}}
+function formImp(adq,txt){S.imp=S.imp||{};
+ if(txt==null){modal(`<h2>Importar vendas da ${ADQ[adq]}</h2><p class="sub">Baixe no portal da ${ADQ[adq]} o relatório de vendas (CSV). Se vier em Excel, abra e use Salvar como CSV. Também dá para copiar as linhas do Excel e colar abaixo.</p><div class="fg">${F('Arquivo CSV',`<input type="file" id="impf" accept=".csv,.txt,.tsv">`,'w')}${F('…ou cole aqui as linhas, com o cabeçalho',`<textarea id="impt" rows="5"></textarea>`,'w')}</div><div class="acts"><button type="button" data-a="cancela">Cancelar</button><button class="pri" id="impc">Continuar</button></div>`);
+  $('#impf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=(enc,cb)=>{const r=new FileReader();r.onload=()=>cb(r.result);r.readAsText(fl,enc)};rd('utf-8',t=>t.includes('�')?rd('windows-1252',x=>formImp(adq,x)):formImp(adq,t))};
+  $('#impc').onclick=()=>{const t=$('#impt').value;if(!t.trim()){toast('Escolha um arquivo ou cole as linhas.');return}formImp(adq,t)};return}
+ let R0=csvRows(txt);let hi=R0.findIndex(r=>r.filter(x=>x).length>=3);if(hi<0){toast('Não encontrei uma tabela nesse arquivo.');return}
+ const head=R0[hi],rows=R0.slice(hi+1);let mp=(S.imp.txt===txt&&S.imp.map)||guess(head);S.imp={txt,map:mp,adq};
+ const opt=(k,none)=>`<select data-mp="${k}">${none?'<option value="-1">(não tem)</option>':''}${head.map((h,i)=>`<option value="${i}" ${mp[k]===i?'selected':''}>${esc(h||'Coluna '+(i+1))}</option>`).join('')}</select>`;
+ const ag={};let ign=0;for(const r of rows){const d=pdt(r[mp.data]),b=pn(r[mp.bruto]);if(!d||isNaN(b)){ign++;continue}const f=mp.forma>=0?clsF(r[mp.forma]):'outros',l=mp.liq>=0&&!isNaN(pn(r[mp.liq]))?pn(r[mp.liq]):b;const k=d+'|'+f;ag[k]=ag[k]||{data:d,forma:f,bruto:0,liquido:0,n:0};ag[k].bruto+=b;ag[k].liquido+=l;ag[k].n++}
+ const out=Object.values(ag).sort((a,b)=>a.data.localeCompare(b.data)||a.forma.localeCompare(b.forma));S.imp.out=out;
+ modal(`<h2>Conferir a importação · ${ADQ[adq]}</h2><p class="sub">Confira se as colunas foram reconhecidas. Se algo estiver errado, troque a coluna.</p><div class="fg">${F('Coluna da data da venda',opt('data'))}${F('Coluna da forma (débito, crédito, voucher, Pix)',opt('forma',1))}${F('Coluna do valor bruto',opt('bruto'))}${F('Coluna do valor líquido',opt('liq',1))}</div>
+ <p class="note">${out.length?`<b>${out.length}</b> combinações de dia e forma, de <b>${fd(out[0].data)}</b> a <b>${fd(out[out.length-1].data)}</b> · bruto <b>${R(sum(out,x=>x.bruto))}</b> · líquido <b>${R(sum(out,x=>x.liquido))}</b>`:'Nenhuma linha válida com essas colunas.'}${ign?` · ${ign} linha(s) ignorada(s) (sem data ou valor)`:''}</p>
+ <div class="scroll" style="max-height:220px"><table><thead><tr><th>Dia</th><th>Forma</th><th class="num">Vendas</th><th class="num">Bruto</th><th class="num">Líquido</th></tr></thead><tbody>${out.slice(0,60).map(x=>`<tr><td>${fd(x.data)}</td><td>${esc(FN[x.forma]||x.forma)}</td><td class="num">${x.n}</td><td class="num">${R(x.bruto)}</td><td class="num">${R(x.liquido)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="acts"><button type="button" data-a="cancela">Cancelar</button><button type="button" id="impv">Voltar</button><button class="pri" id="impg" ${out.length?'':'disabled'}>Importar ${out.length} registro(s)</button></div>`);
+ document.querySelectorAll('[data-mp]').forEach(s=>s.onchange=()=>{S.imp.map[s.dataset.mp]=+s.value;formImp(adq,txt)});
+ $('#impv').onclick=()=>formImp(adq);
+ $('#impg').onclick=()=>{for(const x of out)put('lancamentos',{id:`adq_${adq}_${x.data}_${x.forma}`,tipo:'adq',adquirente:adq,empresaId:OP,data:x.data,forma:x.forma,bruto:r2(x.bruto),liquido:r2(x.liquido),vendas:x.n});closeModal();toast(out.length+' registro(s) da '+ADQ[adq]+' importados.')}}
+function vConc(){if(!S.emp.length)return emptyAll();
+ const a=S.mes+'-01',b=S.mes+'-31',A=S.lan.filter(l=>l.tipo==='adq'&&inP(l.data,a,b)),C=S.cai.filter(c=>inP(c.data,a,b));
+ const dias=new Set([...A.map(l=>l.data),...C.map(c=>c.data)]);
+ const cx=iso=>{const c=S.cai.find(x=>x.id===OP+'_'+iso);return c?sum(FC,k=>c[k]):0},ad=(iso,q)=>sum(A.filter(l=>l.data===iso&&(!q||l.adquirente===q)),l=>l.bruto);
+ const rows=[...dias].sort().map(d=>{const c=cx(d),s=ad(d,'stone'),p=ad(d,'pagbank'),t=s+p;return{d,c,s,p,t,df:r2(t-c),tem:S.cai.some(x=>x.id===OP+'_'+d)}});
+ const totC=sum(rows,r=>r.c),totA=sum(A,l=>l.bruto),totL=sum(A,l=>l.liquido),dv=rows.filter(r=>Math.abs(r.df)>=0.01);
+ const imp=q=>{const n=new Set(A.filter(l=>l.adquirente===q).map(l=>l.data)).size;return n?`${n} dia(s) importado(s) neste mês`:'nada importado neste mês'};
+ return roNote()+`<div class="tools">${monthNav()}</div>
+ <div class="grid2"><div class="card"><h3 style="margin:0">Stone</h3><p class="note">${imp('stone')}</p>${S.ro?'':'<button class="pri" data-imp="stone">Importar vendas da Stone</button>'}</div><div class="card"><h3 style="margin:0">PagBank</h3><p class="note">${imp('pagbank')}</p>${S.ro?'':'<button class="pri" data-imp="pagbank">Importar vendas do PagBank</button>'}</div></div>
+ <div class="kpis" style="margin:14px 0;grid-template-columns:repeat(4,minmax(0,1fr))"><div class="kpi"><small>Cartões e Pix no caixa</small><b>${R(totC)}</b></div><div class="kpi"><small>Vendido segundo as operadoras (bruto)</small><b>${R(totA)}</b></div><div class="kpi"><small>Diferença</small><b style="color:${Math.abs(totA-totC)>=0.01?'var(--br)':'var(--ok)'}">${R(totA-totC)}</b></div><div class="kpi"><small>Taxas cobradas</small><b>${R(totA-totL)}</b><small>${totA?pct(totA-totL,totA).toString().replace('.',','):'0'}% do bruto</small></div></div>
+ ${!rows.length?'<div class="card empty"><p><b>Nada para conciliar em '+mn(S.mes)+'.</b></p><p>Lance o caixa dos dias e importe o relatório de vendas da Stone e do PagBank.</p></div>':`<p class="sub" style="margin:0 0 8px">${dv.length?`<b>${dv.length} dia(s) com diferença</b> entre o caixa e as operadoras.`:'Todos os dias conferem.'} O caixa soma débito, crédito, voucher, Pix e outros.</p>
+ <div class="card scroll"><table class="stack"><thead><tr><th>Dia</th><th class="num">Caixa</th><th class="num">Stone</th><th class="num">PagBank</th><th class="num">Operadoras</th><th class="num">Diferença</th><th>Situação</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr class="${Math.abs(r.df)>=0.01?'atr':''}"><td>${fd(r.d).slice(0,5)} <small>${wd(r.d)}</small></td><td class="num">${R(r.c)}</td><td class="num">${R(r.s)}</td><td class="num">${R(r.p)}</td><td class="num">${R(r.t)}</td><td class="num"><b>${R(r.df)}</b></td><td>${!r.tem?'<span class="tag red">Sem caixa</span>':Math.abs(r.df)<0.01?'<span class="tag ok">Confere</span>':r.df>0?'<span class="tag red">Operadoras a mais</span>':'<span class="tag red">Caixa a mais</span>'}</td><td><button class="sm" data-cx="${r.d}" data-ce="${OP}">${r.tem?'Editar caixa':'Lançar caixa'}</button></td></tr>`).join('')}</tbody><tfoot><tr><td><b>Total</b></td><td class="num"><b>${R(totC)}</b></td><td class="num">${R(sum(rows,r=>r.s))}</td><td class="num">${R(sum(rows,r=>r.p))}</td><td class="num">${R(totA)}</td><td class="num"><b>${R(totA-totC)}</b></td><td colspan="2"></td></tr></tfoot></table></div>`}`}
+
 function vMensal(){if(!S.emp.length)return semEmp();
  const ym=S.mes,a=ym+'-01',b=ym+'-31',pm=addM(a,-1).slice(0,7);
  const cx=S.cai.filter(c=>byE(c)&&inP(c.data,a,b)),sd=saidasP(a,b);
@@ -557,7 +596,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,a,tr[da
  if(ds.delEmp){const n=S.con.filter(c=>c.empresaId===ds.delEmp).length;if(n){toast(`Esta empresa tem ${n} contrato(s). Exclua-os ou transfira-os antes.`);return}closeModal();const bk=Object.assign({},emp(ds.delEmp));del('empresas',ds.delEmp);toast('Empresa excluída.',()=>put('empresas',bk));return}
  if(ds.mes){S.mes=addM(S.mes+'-01',+ds.mes).slice(0,7);render();return}
  if(ds.mesgo){S.mes=ds.mesgo;location.hash='#mensal';return}
- if(ds.cal){S.cd=ds.cal;if(ds.cal.slice(0,7)!==S.cm)S.cm=ds.cal.slice(0,7);render();return}if(ds.cmes){S.cm=ds.cmes==='0'?HOJE.slice(0,7):addM((S.cm||HOJE.slice(0,7))+'-01',+ds.cmes).slice(0,7);render();return}if(ds.nbol){formBol({venc:ds.nbol});return}
+ if(ds.imp){formImp(ds.imp);return}if(ds.cal){S.cd=ds.cal;if(ds.cal.slice(0,7)!==S.cm)S.cm=ds.cal.slice(0,7);render();return}if(ds.cmes){S.cm=ds.cmes==='0'?HOJE.slice(0,7):addM((S.cm||HOJE.slice(0,7))+'-01',+ds.cmes).slice(0,7);render();return}if(ds.nbol){formBol({venc:ds.nbol});return}
  if(ds.cx){formCx({empresaId:ds.ce,data:ds.cx});return}
  if(ds.cxed){const c=S.cai.find(x=>x.id===ds.cxed);if(c)formCx(c);return}
  if(ds.pg){pagarBol(ds.pg);return}
@@ -579,7 +618,7 @@ document.addEventListener('change',ev=>{const t=ev.target,id=$('#sheet').dataset
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.q=ev.target.value;const pos=ev.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('#ov').hidden)closeModal();else if(S.open)closeSheet()}});
 $('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')closeModal()});
-const route=()=>{const h=location.hash.slice(1);S.view=['hoje','mensal','anual','caixa','boletos','despesas','previsao','painel','emprestimos','impostos','agenda','empresas'].includes(h)?h:'hoje';S.q='';closeSheet();render()};
+const route=()=>{const h=location.hash.slice(1);S.view=['hoje','conc','mensal','anual','caixa','boletos','despesas','previsao','painel','emprestimos','impostos','agenda','empresas'].includes(h)?h:'hoje';S.q='';closeSheet();render()};
 addEventListener('hashchange',route);route();init();
 }
 </script>
