@@ -22,6 +22,8 @@ h2{font-size:21px;margin:0 0 12px;font-weight:700}
 nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--ink);margin-top:14px}
 nav a{padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:6px 6px 0 0;min-height:44px;display:flex;align-items:center}
 nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav a{font-size:17px}nav a.sec{font-size:14px;color:var(--mut);min-height:36px;padding:6px 10px}nav a.sec[aria-current]{color:var(--bg)}.nsep{flex-basis:100%;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:8px 0 0}
+.bb{min-height:68px;font-size:20px;padding:14px 28px;flex:1;min-width:200px}.hg{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.td{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--ln)}.td:first-of-type{border-top:0}.td b{font-size:18px}details.mo{grid-column:1/-1;border:1px solid var(--ln);border-radius:8px;padding:8px 12px}details.mo summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}details.mo .fg{margin-top:10px}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--pn);cursor:pointer;font-weight:500}
 button.pri{background:var(--ink);color:var(--bg)}button.dan{border-color:var(--br);color:var(--br)}button.sm{min-height:36px;padding:4px 10px;font-size:14px}
@@ -79,11 +81,13 @@ td input{min-height:36px;padding:4px 6px;font-size:15px;max-width:150px}
 <header class="band" style="padding-bottom:0"><div class="wrap">
  <div class="top">
   <div><h1>Mercado Glória · Financeiro</h1>
-  <p class="sub">Caixa diário, boletos, despesas, previsão de pagamentos, dívidas e dashboards por empresa do grupo. <span class="status" id="st">Carregando…</span></p></div>
+  <p class="sub">Lance o caixa, os boletos e as despesas do dia a dia. Análise, previsão e dívidas ficam na segunda linha do menu. <span class="status" id="st">Carregando…</span></p></div>
   <label style="min-width:240px"><span>Empresa</span><select id="fe"></select></label>
  </div>
  <nav id="nav">
-  <a href="#mensal">Dashboard mensal</a><a href="#anual">Dashboard anual</a><a href="#caixa">Caixa diário</a><a href="#boletos">Boletos</a><a href="#despesas">Despesas</a><a href="#previsao">Previsão</a><a href="#painel">Dívidas</a><a href="#emprestimos">Empréstimos</a><a href="#impostos">Parcelamentos de impostos</a><a href="#agenda">Agenda de dívidas</a><a href="#empresas">Empresas</a>
+  <a href="#hoje">Hoje</a><a href="#caixa">Caixa</a><a href="#boletos">Boletos</a><a href="#despesas">Despesas</a><a href="#mensal">Resultado do mês</a>
+  <span class="nsep">Análise e dívidas</span>
+  <a class="sec" href="#anual">Ano</a><a class="sec" href="#previsao">Previsão</a><a class="sec" href="#painel">Dívidas</a><a class="sec" href="#emprestimos">Empréstimos</a><a class="sec" href="#impostos">Parcelamentos de impostos</a><a class="sec" href="#agenda">Agenda de dívidas</a><a class="sec" href="#empresas">Empresas</a>
  </nav>
 </div></header>
 <main class="band"><div class="wrap" id="main"></div></main>
@@ -158,7 +162,7 @@ function render(){
  const fe=$('#fe');const cur=S.fe;fe.innerHTML='<option value="">Todas as empresas</option>'+S.emp.slice().sort((a,b)=>(a.apelido||a.nome).localeCompare(b.apelido||b.nome)).map(e=>`<option value="${esc(e.id)}">${esc(e.apelido||e.nome)}</option>`).join('');
  if(cur&&!emp(cur))S.fe='';fe.value=S.fe;fe.closest('label').style.display=['painel','emprestimos','impostos','agenda','empresas'].includes(S.view)?'':'none';
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+S.view));
- const v={mensal:vMensal,anual:vAnual,caixa:vCaixa,boletos:vBoletos,despesas:vDespesas,previsao:vPrev,painel:vPainel,emprestimos:()=>vLista('emprestimo'),impostos:()=>vLista('imposto'),agenda:vAgenda,empresas:vEmpresas}[S.view]||vMensal;
+ const v={hoje:vHoje,mensal:vMensal,anual:vAnual,caixa:vCaixa,boletos:vBoletos,despesas:vDespesas,previsao:vPrev,painel:vPainel,emprestimos:()=>vLista('emprestimo'),impostos:()=>vLista('imposto'),agenda:vAgenda,empresas:vEmpresas}[S.view]||vHoje;
  $('#main').innerHTML=v();
  if(S.open){const c=S.con.find(x=>x.id===S.open);if(c)renderSheet(c);else closeSheet()}
 }
@@ -331,6 +335,24 @@ const kp=(l,v,e,c)=>`<div class="kpi ${c||''}"><small>${l}</small><b>${v}</b><em
 /* ---------- dashboard mensal ---------- */
 function pendCx(ym){const emps=[OP];const ult=ym<HOJE.slice(0,7)?dim(ym):ym===HOJE.slice(0,7)?+HOJE.slice(8)-1:0;const out=[];
  for(const id of emps)for(let d=1;d<=ult;d++){const iso=ym+'-'+pad(d);if(!S.cai.some(c=>c.id===id+'_'+iso))out.push({id,iso})}return out}
+function vHoje(){if(!S.emp.length)return emptyAll();
+ const dias=[];for(let k=7;k>=1;k--){const iso=addD(HOJE,-k);if(!S.cai.some(c=>c.id===OP+'_'+iso))dias.push(iso)}
+ const hojeFeito=S.cai.some(c=>c.id===OP+'_'+HOJE);const bo=S.lan.filter(l=>l.tipo==='boleto'&&!l.pago);
+ const venc=bo.filter(l=>l.venc<HOJE),hj=bo.filter(l=>l.venc===HOJE),sem=bo.filter(l=>l.venc>HOJE&&l.venc<=addD(HOJE,7));
+ const dv=[];for(const c of S.con)for(const p of c.parcelas||[])if(!p.pago&&!(p.nd&&!+p.valor)&&p.venc<=addD(HOJE,7))dv.push(p);
+ const ont=S.cai.find(c=>c.id===OP+'_'+addD(HOJE,-1));
+ const lin=(ok,txt,btn)=>`<div class="td"><span>${ok?'<span class="tag ok">Em dia</span> ':''}${txt}</span>${btn||''}</div>`;
+ const bt=(l,h,t)=>l.length?lin(0,`<b>${l.length} boleto(s) ${t}</b> · ${R(sum(l,x=>x.valor))}`,`<a href="${h}"><button>Ver boletos</button></a>`):'';
+ return roNote()+`<h2 style="margin:0">${wd(HOJE)}, ${fd(HOJE)}</h2><p class="sub">O que fazer hoje, em ordem de importância.</p>
+ ${S.ro?'':`<div class="hg"><button class="pri bb" data-a="novo-cx">1 · Lançar caixa</button><button class="bb" data-a="novo-bol">2 · Lançar boleto</button><button class="bb" data-a="nova-desp">3 · Lançar despesa</button></div>`}
+ <div class="card"><h3 style="margin:0 0 4px">Para resolver agora</h3>
+ ${dias.length?lin(0,`<b>${dias.length} dia(s) sem caixa lançado</b> nos últimos 7 dias`,`<span>${dias.map(d=>`<button data-cx="${d}" data-ce="${OP}">${fd(d).slice(0,5)}</button>`).join(' ')}</span>`):lin(1,'Caixas dos últimos 7 dias lançados.')}
+ ${hojeFeito?lin(1,'Caixa de hoje lançado.'):''}
+ ${bt(venc,'#boletos','vencido(s)')}${bt(hj,'#boletos','vencendo hoje')}${bt(sem,'#boletos','nos próximos 7 dias')}
+ ${!venc.length&&!hj.length?lin(1,'Nenhum boleto vencido ou vencendo hoje.'):''}
+ ${dv.length?lin(0,`<b>${dv.length} parcela(s) de dívidas</b> vencidas ou nos próximos 7 dias · ${R(sum(dv,p=>p.valor))}`,'<a href="#agenda"><button>Ver agenda</button></a>'):lin(1,'Nenhuma parcela de empréstimo ou imposto nos próximos 7 dias.')}
+ </div>
+ ${ont?`<p class="note">Vendas de ontem: <b>${R(totCx(ont))}</b></p>`:''}`}
 function vMensal(){if(!S.emp.length)return semEmp();
  const ym=S.mes,a=ym+'-01',b=ym+'-31',pm=addM(a,-1).slice(0,7);
  const cx=S.cai.filter(c=>byE(c)&&inP(c.data,a,b)),sd=saidasP(a,b);
@@ -389,13 +411,13 @@ function formCx(c0){if(!S.emp.length){toast('Cadastre antes uma empresa do grupo
  ${hid(eid)}${F('Data',`<input type="date" name="data" required value="${esc(data)}" max="${HOJE}">`)}
  <p class="w" style="margin:6px 0 0;font-weight:700">Vendas do dia por forma de recebimento</p>
  ${FK.map(k=>F(FN[k],M(k,c[k]))).join('')}
- ${F('Nº de cupons (opcional)',`<input name="cupons" type="number" min="0" value="${esc(c.cupons)}">`,'w')}
- <p class="w" style="margin:6px 0 0;font-weight:700">Conferência da gaveta</p>
+ <div class="prev" id="cxc"></div>
+ <details class="mo" ${(c.cupons||c.sangria||c.contado!==''&&c.contado!=null||c.obs)?'open':''}><summary>Mais opções: cupons, conferência da gaveta e observações</summary><div class="fg">
+ ${F('Nº de cupons',`<input name="cupons" type="number" min="0" value="${esc(c.cupons)}">`,'w')}
  ${F('Fundo de troco (abertura)',M('abertura',ab))}${F('Sangria / retirada p/ cofre ou banco',M('sangria',c.sangria))}
  ${F('Dinheiro contado na gaveta no fechamento',M('contado',c.contado),'w')}
- ${F('Observações',`<textarea name="obs" rows="2">${esc(c.obs)}</textarea>`,'w')}
- <div class="prev" id="cxc"></div></div>
- <div class="acts">${ex?`<button type="button" class="dan" data-del-cx="${esc(ex.id)}" style="margin-right:auto">Excluir</button>`:''}<button type="button" data-a="cancela">Cancelar</button><button class="pri">Salvar</button></div></form>`);
+ ${F('Observações',`<textarea name="obs" rows="2">${esc(c.obs)}</textarea>`,'w')}</div></details></div>
+ <div class="acts">${ex?`<button type="button" class="dan" data-del-cx="${esc(ex.id)}" style="margin-right:auto">Excluir</button>`:''}<button type="button" data-a="cancela">Cancelar</button>${!ex&&addD(data,1)<=HOJE?'<button value="prox">Salvar e lançar o dia seguinte</button>':''}<button class="pri" value="fim">Salvar</button></div></form>`);
  const f=$('#fcx');
  const rd=()=>{const d=Object.fromEntries(new FormData(f));const o={empresaId:d.empresaId,data:d.data,obs:d.obs.trim(),cupons:d.cupons===''?'':parseInt(d.cupons)||0};FK.forEach(k=>o[k]=num(d[k])||0);o.abertura=num(d.abertura)||0;o.sangria=num(d.sangria)||0;o.contado=num(d.contado);return o};
  const calc=()=>{const o=rd(),dd=dinDia(o.empresaId,o.data),esp=r2(o.abertura+o.dinheiro-o.sangria-dd),dif=o.contado===''?null:r2(o.contado-esp),tv=totCx(o);
@@ -404,7 +426,7 @@ function formCx(c0){if(!S.emp.length){toast('Cadastre antes uma empresa do grupo
  f.elements.empresaId.onchange=f.elements.data.onchange=()=>formCx({empresaId:f.elements.empresaId.value,data:f.elements.data.value||HOJE});
  f.onsubmit=ev=>{ev.preventDefault();const o=rd();if(!o.data){toast('Informe a data.');return}
   if(totCx(o)<=0&&o.contado===''){toast('Informe ao menos as vendas do dia.');return}
-  o.id=o.empresaId+'_'+o.data;put('caixas',Object.assign({},ex||{},o));closeModal();toast('Caixa de '+fd(o.data)+' salvo.')}}
+  o.id=o.empresaId+'_'+o.data;put('caixas',Object.assign({},ex||{},o));const nx=addD(o.data,1);if(ev.submitter&&ev.submitter.value==='prox'&&nx<=HOJE){formCx({empresaId:o.empresaId,data:nx});toast('Caixa de '+fd(o.data)+' salvo. Agora o dia '+fd(nx)+'.')}else{closeModal();toast('Caixa de '+fd(o.data)+' salvo.')}}}
 
 /* ---------- boletos ---------- */
 const bst=l=>l.pago?'pago':l.venc<HOJE?'vencido':l.venc===HOJE?'hoje':'a vencer';
@@ -536,7 +558,7 @@ document.addEventListener('change',ev=>{const t=ev.target,id=$('#sheet').dataset
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.q=ev.target.value;const pos=ev.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('#ov').hidden)closeModal();else if(S.open)closeSheet()}});
 $('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')closeModal()});
-const route=()=>{const h=location.hash.slice(1);S.view=['mensal','anual','caixa','boletos','despesas','previsao','painel','emprestimos','impostos','agenda','empresas'].includes(h)?h:'mensal';S.q='';closeSheet();render()};
+const route=()=>{const h=location.hash.slice(1);S.view=['hoje','mensal','anual','caixa','boletos','despesas','previsao','painel','emprestimos','impostos','agenda','empresas'].includes(h)?h:'hoje';S.q='';closeSheet();render()};
 addEventListener('hashchange',route);route();init();
 }
 </script>
