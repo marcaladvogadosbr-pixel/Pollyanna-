@@ -23,6 +23,9 @@ nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--ink);margi
 nav a{padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:6px 6px 0 0;min-height:44px;display:flex;align-items:center}
 nav a[aria-current]{background:var(--ink);color:var(--bg)}
 nav a{font-size:17px}nav a.sec{font-size:14px;color:var(--mut);min-height:36px;padding:6px 10px}nav a.sec[aria-current]{color:var(--bg)}.nsep{flex-basis:100%;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:8px 0 0}
+.cal{display:grid;grid-auto-rows:minmax(80px,auto);grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wh{font-size:13px;color:var(--mut);text-align:center;padding:4px 0}
+.cal button.dy{min-height:76px;padding:6px;border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;font-weight:500;gap:2px;border-color:var(--ln)}
+.cal button.dy small{font-size:12px;line-height:1.2;color:var(--mut)}.cal button.dy b{font-size:13px}.cal button.dy.v{background:var(--brs);border-color:var(--br)}.cal button.dy.v b{color:var(--br)}.cal button.dy.f b{color:var(--ink)}.cal button.dy.hj{outline:3px solid var(--ink);outline-offset:1px}.cal button.dy.sel{background:var(--ink);color:var(--bg)}.cal button.dy.sel small,.cal button.dy.sel b{color:var(--bg)}.cal .vz{visibility:hidden}
 .bb{min-height:68px;font-size:20px;padding:14px 28px;flex:1;min-width:200px}.hg{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.td{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--ln)}.td:first-of-type{border-top:0}.td b{font-size:18px}details.mo{grid-column:1/-1;border:1px solid var(--ln);border-radius:8px;padding:8px 12px}details.mo summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}details.mo .fg{margin-top:10px}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--pn);cursor:pointer;font-weight:500}
@@ -343,7 +346,23 @@ function vHoje(){if(!S.emp.length)return emptyAll();
  const ont=S.cai.find(c=>c.id===OP+'_'+addD(HOJE,-1));
  const lin=(ok,txt,btn)=>`<div class="td"><span>${ok?'<span class="tag ok">Em dia</span> ':''}${txt}</span>${btn||''}</div>`;
  const bt=(l,h,t)=>l.length?lin(0,`<b>${l.length} boleto(s) ${t}</b> · ${R(sum(l,x=>x.valor))}`,`<a href="${h}"><button>Ver boletos</button></a>`):'';
- return roNote()+`<h2 style="margin:0">${wd(HOJE)}, ${fd(HOJE)}</h2><p class="sub">O que fazer hoje, em ordem de importância.</p>
+ const ym=S.cm||HOJE.slice(0,7),sd=S.cd||HOJE,cr=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+ const bm=S.lan.filter(l=>l.tipo==='boleto'&&!l.pago&&l.venc&&l.venc.slice(0,7)===ym),bpm=S.lan.filter(l=>l.tipo==='boleto'&&l.pago&&l.venc&&l.venc.slice(0,7)===ym);
+ const todosV=S.lan.filter(l=>l.tipo==='boleto'&&!l.pago&&l.venc<HOJE);
+ const wd1=new Date(+ym.slice(0,4),+ym.slice(5)-1,1).getDay();let cel='';
+ for(let k=0;k<wd1;k++)cel+='<span class="vz"></span>';
+ for(let d=1;d<=dim(ym);d++){const iso=ym+'-'+pad(d),ab=bo.filter(l=>l.venc===iso),tv=sum(ab,l=>l.valor),tem=S.cai.some(c=>c.id===OP+'_'+iso),pas=iso<=HOJE;
+  cel+=`<button class="dy ${ab.length&&iso<HOJE?'v':ab.length?'f':''} ${iso===HOJE?'hj':''} ${iso===sd?'sel':''}" data-cal="${iso}" aria-label="Dia ${d}"><span>${d}</span>${ab.length?`<b>${cr(tv)}</b><small>${ab.length} boleto(s)${iso<HOJE?' vencido(s)':''}</small>`:'<small>&nbsp;</small>'}<small>${tem?'✓ caixa':pas?'○ sem caixa':''}</small></button>`}
+ const dab=bo.filter(l=>l.venc===sd),dpg=S.lan.filter(l=>l.tipo==='boleto'&&l.pago&&l.venc===sd),dc=S.cai.find(c=>c.id===OP+'_'+sd);
+ const painel=`<div class="card" style="margin-top:14px;background:var(--bg)"><div class="td" style="border:0;padding-top:0"><h3 style="margin:0">${wd(sd)}, ${fd(sd)}</h3><label style="margin:0">Escolher outro dia <input type="date" id="cxd" value="${esc(sd)}" style="width:auto"></label></div>
+  <div class="td"><span>${dc?`<span class="tag ok">Caixa lançado</span> <b>${R(totCx(dc))}</b> em vendas`:sd>HOJE?'Caixa só pode ser lançado até hoje.':'<b>Caixa deste dia ainda não lançado.</b>'}</span>${S.ro||sd>HOJE?'':`<button class="pri" data-cx="${sd}" data-ce="${OP}">${dc?'Editar':'Lançar'} caixa de ${fd(sd).slice(0,5)}</button>`}</div>
+  <div class="td"><span><b>Boletos deste dia:</b> ${dab.length?dab.length+' em aberto · '+R(sum(dab,l=>l.valor)):'nenhum em aberto'}${dpg.length?' · '+dpg.length+' pago(s)':''}</span>${S.ro?'':`<button data-nbol="${sd}">Novo boleto neste dia</button>`}</div>
+  ${dab.map(l=>`<div class="td"><span>${esc(l.fornecedor)} · <b>${R(l.valor)}</b> ${bTag(l)}</span>${S.ro?'':`<button class="sm" data-pg="${esc(l.id)}">Dar baixa</button>`}</div>`).join('')}</div>`;
+ const cal=`<div class="card"><div class="tools" style="margin-top:0"><button data-cmes="-1" aria-label="Mês anterior">‹</button><h3 style="margin:0;min-width:200px;text-align:center">${mn(ym)}</h3><button data-cmes="1" aria-label="Próximo mês">›</button>${ym!==HOJE.slice(0,7)?'<button data-cmes="0">Voltar para este mês</button>':''}</div>
+  <div class="kpis" style="margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><small>Vencidos em aberto (todos os meses)</small><b style="color:var(--br)">${R(sum(todosV,l=>l.valor))}</b><small>${todosV.length} boleto(s)</small></div><div class="kpi"><small>A vencer em ${mn(ym).split(' ')[0]}</small><b>${R(sum(bm.filter(l=>l.venc>=HOJE),l=>l.valor))}</b><small>${bm.filter(l=>l.venc>=HOJE).length} boleto(s)</small></div><div class="kpi"><small>Já pagos com vencimento no mês</small><b>${R(sum(bpm,l=>l.valor))}</b><small>${bpm.length} boleto(s)</small></div></div>
+  <div class="cal">${SEM.map(x=>`<span class="wh">${x.slice(0,3)}</span>`).join('')}${cel}</div><p class="note">Vermelho: boletos vencidos em aberto. Contorno grosso: hoje. Clique em um dia para lançar o caixa ou ver os boletos dele.</p>${painel}</div>`;
+ return roNote()+`<h2 style="margin:0">${wd(HOJE)}, ${fd(HOJE)}</h2><p class="sub">Calendário de boletos e caixa. Clique em um dia.</p>
+ ${cal}
  ${S.ro?'':`<div class="hg"><button class="pri bb" data-a="novo-cx">1 · Lançar caixa</button><button class="bb" data-a="novo-bol">2 · Lançar boleto</button><button class="bb" data-a="nova-desp">3 · Lançar despesa</button></div>`}
  <div class="card"><h3 style="margin:0 0 4px">Para resolver agora</h3>
  ${dias.length?lin(0,`<b>${dias.length} dia(s) sem caixa lançado</b> nos últimos 7 dias`,`<span>${dias.map(d=>`<button data-cx="${d}" data-ce="${OP}">${fd(d).slice(0,5)}</button>`).join(' ')}</span>`):lin(1,'Caixas dos últimos 7 dias lançados.')}
@@ -538,6 +557,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,a,tr[da
  if(ds.delEmp){const n=S.con.filter(c=>c.empresaId===ds.delEmp).length;if(n){toast(`Esta empresa tem ${n} contrato(s). Exclua-os ou transfira-os antes.`);return}closeModal();const bk=Object.assign({},emp(ds.delEmp));del('empresas',ds.delEmp);toast('Empresa excluída.',()=>put('empresas',bk));return}
  if(ds.mes){S.mes=addM(S.mes+'-01',+ds.mes).slice(0,7);render();return}
  if(ds.mesgo){S.mes=ds.mesgo;location.hash='#mensal';return}
+ if(ds.cal){S.cd=ds.cal;if(ds.cal.slice(0,7)!==S.cm)S.cm=ds.cal.slice(0,7);render();return}if(ds.cmes){S.cm=ds.cmes==='0'?HOJE.slice(0,7):addM((S.cm||HOJE.slice(0,7))+'-01',+ds.cmes).slice(0,7);render();return}if(ds.nbol){formBol({venc:ds.nbol});return}
  if(ds.cx){formCx({empresaId:ds.ce,data:ds.cx});return}
  if(ds.cxed){const c=S.cai.find(x=>x.id===ds.cxed);if(c)formCx(c);return}
  if(ds.pg){pagarBol(ds.pg);return}
@@ -548,6 +568,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,a,tr[da
  const a=ds.a;if(!a)return;
  ({'nova-emp':()=>formEmp(),novo:()=>formCon(null,ds.t),exemplo,'limpa-ex':limpaEx,csv,fecha:closeSheet,cancela:closeModal,'novo-cx':()=>formCx(),'nova-desp':()=>formDesp(),'novo-bol':()=>formBol()}[a]||(()=>{}))()});
 document.addEventListener('change',ev=>{const t=ev.target,id=$('#sheet').dataset.id;
+ if(t.id==='cxd'&&t.value){S.cd=t.value;S.cm=t.value.slice(0,7);render();return}
  if(t.dataset.cfg){const v=num(t.value);saveCfg('todas',t.dataset.cfg,v);return}
  if(t.id==='mes'){S.mes=t.value;render();return}if(t.id==='ano'){S.ano=t.value;render();return}if(t.id==='bf'){S.bf=t.value;render();return}
  if(t.id==='fe'){S.fe=t.value;render();return}if(t.id==='ag'){S.ag=t.value;render();return}
