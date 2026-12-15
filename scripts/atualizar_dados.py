@@ -10,10 +10,14 @@ ATUAL.json. Campos mínimos:
   pubs: data_disponibilizacao, tribunal, orgao, processo, partes, tipo, resumo,
         prazo_dias (int|null), audiencia ("AAAA-MM-DD HH:MM"|null), urgente (bool)
   jus:  data, tipo, processo, tribunal, partes, resumo, assunto_email
+  andamentos (e-mails "Novos andamentos" do Control JUS):
+        processo, tribunal, partes, orgao, assuntos, data, texto
 
 O script:
   * deduplica (processo + data + tipo + início do resumo);
-  * recalcula o vencimento de TODOS os prazos (campo "vence") em dias úteis:
+  * calcula o vencimento ("vence"; e "vence_sug" para os possíveis prazos em
+    "sug") apenas onde ainda não existe, sem reescrever datas já fixadas
+    (use --recalcular para forçar), e relata divergências; regras:
     publicação = 1º dia útil após a disponibilização no DJEN (art. 224, §2º, CPC;
     art. 4º, §3º, Lei 11.419/2006); início = 1º dia útil após a publicação
     (art. 224, §3º, CPC; art. 775 CLT); exclui sábados, domingos, feriados
@@ -129,17 +133,44 @@ def main():
             vistos.add(chave_jus(j))
             add_j += 1
 
+    add_a = 0
+    meta0 = {p["processo"]: p for p in D["proc"]}
+    for a in N.get("andamentos", []):
+        m = meta0.get(a["processo"])
+        if not m:
+            m = {"processo": a["processo"], "tribunal": a.get("tribunal"), "partes": a.get("partes"),
+                 "orgao": a.get("orgao", ""), "assuntos": a.get("assuntos", ""), "fase": "",
+                 "fontes": [], "eventos": []}
+            D["proc"].append(m)
+            meta0[a["processo"]] = m
+        for campo in ("orgao", "assuntos"):
+            if a.get(campo) and not m.get(campo):
+                m[campo] = a[campo]
+        if "Aviso Urgente" not in m["fontes"]:
+            m["fontes"].append("Aviso Urgente")
+        ev = {"data": a["data"], "fonte": "Andamento", "texto": a["texto"]}
+        if not any(e["data"] == ev["data"] and e["texto"] == ev["texto"] for e in m.setdefault("eventos", [])):
+            m["eventos"].append(ev)
+            add_a += 1
+
+    # Vencimentos: só calcula onde ainda não há data (não reescreve o que já foi
+    # fixado/conferido), salvo com --recalcular. Divergências são apenas relatadas.
+    recalc = "--recalcular" in sys.argv
     alterados = []
     for p in D["pubs"]:
         base = p.get("data_disponibilizacao") or p.get("data_envio")
-        if p.get("prazo_dias") and base:
+        if not base:
+            continue
+        if p.get("prazo_dias"):
             pub, venc = calcula_vencimento(base, p["prazo_dias"], p.get("tribunal"))
-            if p.get("vence") and p["vence"] != venc:
+            p.setdefault("data_publicacao", pub)
+            if not p.get("vence") or recalc:
+                p["vence"] = venc
+            elif p["vence"] != venc:
                 alterados.append((p["processo"], p["vence"], venc))
-            p["data_publicacao"] = pub
-            p["vence"] = venc
-        else:
-            p["vence"] = None
+        sug = p.get("sug")
+        if isinstance(sug, dict) and sug.get("dias") and (not p.get("vence_sug") or recalc):
+            p["vence_sug"] = calcula_vencimento(base, sug["dias"], p.get("tribunal"))[1]
 
     # Processos: preserva metadados existentes e reconstrói eventos.
     meta = {p["processo"]: p for p in D["proc"]}
@@ -190,9 +221,9 @@ def main():
     D["hoje"] = hoje
 
     json.dump(D, open(saida_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({"novas_publicacoes": add_p, "novos_alertas_jusbrasil": add_j,
+    print(json.dumps({"novas_publicacoes": add_p, "novos_alertas_jusbrasil": add_j, "novos_andamentos": add_a,
                       "total_publicacoes": len(D["pubs"]), "total_processos": len(D["proc"]),
-                      "vencimentos_corrigidos": alterados}, ensure_ascii=False, indent=1))
+                      "vencimentos_divergentes_mantidos": alterados}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

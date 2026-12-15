@@ -11,10 +11,14 @@ Aviso Urgente (publicações/intimações do DJEN) e dos alertas do Jusbrasil.
 ## Rotina diária (tarefa agendada)
 
 1. Ler o `dados.json` atual do artefato.
-2. Buscar no Gmail os e-mails do Aviso Urgente e do Jusbrasil desde a data `hoje` do arquivo.
-3. Extrair cada publicação/alerta para `novos.json` (`{"pubs": [...], "jus": [...]}`).
+2. Buscar no Gmail, desde a data `hoje` do arquivo: envios de publicações do Control JUS
+   (PDF anexo), e-mails de "Novos andamentos" do Control JUS e alertas do Jusbrasil.
+3. Extrair para `novos.json` (`{"pubs": [...], "jus": [...], "andamentos": [...]}`).
 4. `python3 scripts/atualizar_dados.py atual.json novos.json dados.json`
 5. Republicar somente `dados.json` no artefato.
+
+O script só calcula `vence`/`vence_sug` onde ainda não há data; datas já fixadas
+são mantidas e eventuais divergências apenas relatadas (`--recalcular` força o recálculo).
 
 ## Regras de contagem dos prazos
 

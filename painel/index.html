@@ -1,18 +1,23 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Painel de prazos e processos</title>
-<meta name="claude:search" content="Painel de acompanhamento processual de um escritório de advocacia trabalhista: prazos do dia, calendário semanal e mensal com marcação de cumprido ou não cumprido, publicações do diário, andamentos e alertas por processo, e uma aba de jurimetria com desfecho das decisões, distribuição por tribunal e ano de ajuizamento, idade do acervo e processos parados. Lembra uma agenda de prazos ou um controle de intimações, com cartões, calendário e tabelas filtráveis.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Painel de acompanhamento de um escritório de advocacia trabalhista com menu lateral: prazos do dia, calendário semanal e mensal com marcação de cumprido, controle de honorários com cobranças e divisão percentual entre as advogadas, publicações, processos, alertas e jurimetria do acervo. Lembra uma agenda de prazos somada a um livro-caixa de honorários.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--bg:#F6F4EF;--card:#fff;--borda:#E4DFD3;--txt:#1E2230;--sut:#6B6A66;--marinho:#14213D;--ouro:#C19A47;--serie:#14213D;--link:#1F4E8C;
+:root{--bg:#F6F4EF;--card:#fff;--borda:#E4DFD3;--txt:#1E2230;--sut:#6B6A66;--marinho:#0E1A2E;--ouro:#B8893F;--serie:#0E1A2E;--grafite:#464343;--link:#1F4E8C;
 --crit:#B42318;--crit-bg:#FDECEA;--aviso:#8A5A00;--aviso-bg:#FFF4DB;--ok:#1E6B3A;--ok-bg:#E6F4EA;--chip:#EFEBE1}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151D;--card:#1A1E29;--borda:#2C3242;--txt:#E7E5DF;--sut:#A3A29C;--serie:#D3B36E;--link:#8FB4E8;
---crit:#FF8A80;--crit-bg:#3A1C1C;--aviso:#F2C46D;--aviso-bg:#3A2E14;--ok:#7BD192;--ok-bg:#16301F;--chip:#262B38}}
-:root[data-theme="dark"]{--bg:#12151D;--card:#1A1E29;--borda:#2C3242;--txt:#E7E5DF;--sut:#A3A29C;--serie:#D3B36E;--link:#8FB4E8;
---crit:#FF8A80;--crit-bg:#3A1C1C;--aviso:#F2C46D;--aviso-bg:#3A2E14;--ok:#7BD192;--ok-bg:#16301F;--chip:#262B38}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1D1E;--card:#2A2829;--borda:#3F3B3C;--txt:#E7E5DF;--sut:#A3A29C;--serie:#D3B36E;--link:#8FB4E8;
+--crit:#FF8A80;--crit-bg:#3A1C1C;--aviso:#F2C46D;--aviso-bg:#3A2E14;--ok:#7BD192;--ok-bg:#16301F;--chip:#363233}}
+:root[data-theme="dark"]{--bg:#1E1D1E;--card:#2A2829;--borda:#3F3B3C;--txt:#E7E5DF;--sut:#A3A29C;--serie:#D3B36E;--link:#8FB4E8;
+--crit:#FF8A80;--crit-bg:#3A1C1C;--aviso:#F2C46D;--aviso-bg:#3A2E14;--ok:#7BD192;--ok-bg:#16301F;--chip:#363233}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Arial,Helvetica,sans-serif}
-header{background:var(--marinho);color:#fff;padding:14px 16px;border-bottom:4px solid var(--ouro)}
-header b{color:var(--ouro);letter-spacing:.06em}header small{display:block;opacity:.8;margin-top:2px}
-main{max-width:1180px;margin:0 auto;padding-block:16px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:#464343 url(fundo.webp) center/cover;color:#e9e4da;padding:6px 16px;border-bottom:3px solid var(--ouro);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{height:96px;width:auto;display:block}
+header .hd{text-align:right;font-family:Cinzel,Georgia,serif;letter-spacing:.08em;font-size:15px;color:#e9dcc0}
+header .hd small{display:block;font-family:Arial,Helvetica,sans-serif;letter-spacing:0;font-size:12px;color:#cfc8bb;margin-top:4px}
+@media(max-width:600px){header img{height:72px}header .hd{text-align:left;font-size:13px}}
+main{max-width:1240px;padding-block:8px 24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{padding-left:max(5vw,16px,env(safe-area-inset-left,0px))}*{min-width:0}body{overflow-x:clip}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:14px}
@@ -28,9 +33,19 @@ h2{font-size:17px;margin:22px 0 10px;color:var(--txt)}h2 em{font-style:normal;co
 .barra{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .barra input,.barra select{padding:9px 10px;border:1px solid var(--borda);border-radius:8px;background:var(--card);color:var(--txt);font:inherit}
 .barra input{flex:1;min-width:200px}
-.abas{display:flex;gap:4px;border-bottom:2px solid var(--borda);margin:18px 0 12px;overflow-x:auto}
-.abas button{background:none;border:0;padding:10px 14px;font:inherit;color:var(--sut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
-.abas button.on{color:var(--txt);border-bottom-color:var(--ouro);font-weight:bold}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:start}
+.abas{position:sticky;top:0;display:flex;flex-direction:column;gap:2px;padding:16px 10px;min-height:100vh;background:var(--card);border-right:1px solid var(--borda)}
+.abas button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;border-left:4px solid transparent;border-radius:0 8px 8px 0;padding:12px 12px;font:inherit;font-size:15px;color:var(--sut);cursor:pointer;text-align:left;min-height:44px}
+.abas button:hover{background:var(--chip);color:var(--txt)}
+.abas button.on{color:var(--txt);border-left-color:var(--ouro);background:var(--chip);font-weight:bold}
+.abas button:focus-visible{outline:2px solid var(--ouro);outline-offset:-2px}
+.bdg{font-size:12px;font-weight:bold;border-radius:99px;padding:1px 8px;background:var(--crit-bg);color:var(--crit)}.bdg:empty{display:none}
+h1{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.04em;font-size:26px;margin:14px 0 12px;color:var(--txt)}
+h2{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.02em}h2 em{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}
+ .abas{flex-direction:row;min-height:0;overflow-x:auto;padding:6px max(5vw,16px);border-right:0;border-bottom:1px solid var(--borda);z-index:5}
+ .abas button{border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;white-space:nowrap;flex:none;padding:10px 12px}
+ .abas button.on{border-bottom-color:var(--ouro)}}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--borda);vertical-align:top}
 th{font-size:12px;color:var(--sut);text-transform:uppercase;letter-spacing:.04em}
 .tabwrap{overflow-x:auto;background:var(--card);border:1px solid var(--borda);border-radius:10px}
@@ -40,6 +55,7 @@ svg text{fill:var(--sut);font-size:11px}.vazio{color:var(--sut);padding:12px}
 .nota{color:var(--sut);font-size:12px;margin-top:20px}
 .calnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .calnav button,.st button{border:1px solid var(--borda);background:var(--card);color:var(--txt);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.calnav input{padding:7px 8px;border:1px solid var(--borda);border-radius:8px;background:var(--card);color:var(--txt);font:inherit}.calnav label{display:flex;align-items:center;gap:6px}
 .calnav button.on{background:var(--marinho);color:#fff;border-color:var(--marinho)}.calnav strong{margin:0 6px}
 .semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .dia{background:var(--card);border:1px solid var(--borda);border-radius:8px;min-height:110px;padding:6px;font-size:12px}
@@ -47,6 +63,16 @@ svg text{fill:var(--sut);font-size:11px}.vazio{color:var(--sut);padding:12px}
 .dia.hoje h4{color:var(--txt);font-weight:bold}
 .ev2{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--aviso);background:var(--aviso-bg);color:var(--txt);border-radius:4px;padding:3px 5px;margin:0 0 4px;font:inherit;font-size:11.5px;cursor:pointer}
 .ev2.aud{border-left-color:var(--ouro);background:var(--chip)}.ev2.feito{border-left-color:var(--ok);background:var(--ok-bg);text-decoration:line-through}
+.ev2.sug{border-left-style:dashed;background:var(--chip);font-style:italic}
+.sugbox{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--aviso-bg);font-size:13px}.sugbox small{color:var(--sut)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px;font-size:12px;color:var(--sut)}.fx label{display:grid;gap:2px}.fx .mini{padding:6px 8px;font-size:14px;width:auto}
+.mini{border:1px solid var(--borda);border-radius:8px;background:var(--card);color:var(--txt);font:inherit}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:start}
+.kcol{background:var(--chip);border-radius:10px;padding:8px}.kcol h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between}
+.kc{background:var(--card);border:1px solid var(--borda);border-left:4px solid var(--aviso);border-radius:8px;padding:7px;margin-bottom:6px;font-size:12.5px}
+.kc.atr{border-left-color:var(--crit)}.kc.perto{border-left-color:var(--crit)}.kc .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--sut)}.kc .top b{color:var(--txt)}
+.kp{font-weight:bold;margin:3px 0 1px}.ks{color:var(--sut)}.ka{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.ka .bt2{padding:4px 8px;font-size:12px}
+@media(max-width:1000px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kan{grid-template-columns:minmax(0,1fr)}}
 .ev2.nao{border-left-color:var(--crit);background:var(--crit-bg)}.ev2.venc{border-left-color:var(--crit)}
 .mes .dia{min-height:86px}.dsem{text-align:center;font-size:12px;color:var(--sut)}
 .st{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.st button.sel-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok);font-weight:bold}
@@ -58,22 +84,46 @@ svg text{fill:var(--sut);font-size:11px}.vazio{color:var(--sut);padding:12px}
 .bl .r{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl .v{text-align:right;font-variant-numeric:tabular-nums}
 .bl .t{background:var(--chip);border-radius:0 4px 4px 0;height:14px}.bl .b{background:var(--serie);height:14px;border-radius:0 4px 4px 0;min-width:2px}
 .bl:hover .b{opacity:.8}
+.hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.hk .card strong{font-size:22px}.hk .card small{display:block;color:var(--sut);font-size:12px;margin-top:2px}
+.socio{border-top:4px solid var(--ouro)}.socio.g{border-top-color:var(--serie)}
+form.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+form.hf label{display:grid;gap:4px;font-size:13px;color:var(--sut)}
+form.hf input,form.hf select,form.hf textarea,.mini{padding:9px 10px;border:1px solid var(--borda);border-radius:8px;background:var(--card);color:var(--txt);font:inherit;font-size:16px;width:100%}
+.bt{border:1px solid var(--marinho);background:var(--marinho);color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;min-height:40px}
+.bt2{border:1px solid var(--borda);background:var(--card);color:var(--txt);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.bt2.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}.bt2.del{color:var(--crit)}
+.soma{font-size:13px;padding:8px 10px;border-radius:8px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chips button.on{background:var(--marinho);color:#fff;border-color:var(--marinho)}
+td.r,th.r{text-align:right;white-space:nowrap}.hon td{font-size:13.5px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--borda)}.stack td{display:flow-root;border:0;padding:2px 8px;padding-inline-start:8.5em;text-align:start!important;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--sut);font-size:12px}.stack td:empty{display:none}}
 @media(max-width:760px){.semana:not(.mes){grid-template-columns:1fr}.semana:not(.mes) .dia{min-height:0}.mes{gap:3px}.mes .dia{min-height:58px;padding:3px}.mes .ev2{font-size:0;padding:0;height:6px;margin:2px 0}.dsem{font-size:11px}}
 </style>
-<header><b>MARÇAL ADVOGADOS</b> · Painel de processos<small id="sub"></small></header>
+<header><img src="logo.webp" alt="Marçal Advogados — Cível e Trabalhista" width="567" height="213"><div class="hd">Painel de prazos e processos<small id="sub"></small></div></header>
+<div class="app">
+<nav class="abas" role="tablist" aria-label="Seções">
+ <button data-aba="inicio">Início</button>
+ <button class="on" data-aba="prazos">Prazos<span class="bdg" id="b_prazos"></span></button>
+ <button data-aba="hon">Honorários<span class="bdg" id="b_hon"></span></button>
+ <button data-aba="pubs">Publicações</button>
+ <button data-aba="proc">Processos</button>
+ <button data-aba="jus">Jusbrasil</button>
+ <button data-aba="juri">Jurimetria</button>
+</nav>
 <main>
+<h1 id="tit">Prazos</h1>
+<div id="inicio" hidden>
 <div class="kpis" id="kpis"></div>
 <div class="grid2">
  <section><h2>Atenção agora <em>prazos e audiências (estimativa — conferir no PJe)</em></h2><div id="atencao"></div></section>
  <section><h2>Publicações por semana</h2><div class="card" id="graf"></div></section>
 </div>
-<div class="abas" role="tablist">
- <button class="on" data-aba="prazos">Prazos</button><button data-aba="pubs">Publicações (Aviso Urgente)</button><button data-aba="proc">Processos</button><button data-aba="jus">Jusbrasil</button><button data-aba="juri">Jurimetria</button>
 </div>
 <div class="barra" id="barra"><input id="busca" placeholder="Buscar por número, parte, vara, assunto…"><select id="trib"><option value="">Todos os tribunais</option></select></div>
 <div id="conteudo"><div class="card vazio">Carregando…</div></div>
 <p class="nota" id="sync"></p><p class="nota">Fontes: e-mails do Aviso Urgente (Control JUS, conta 045000) e alertas do Jusbrasil. O prazo final é estimado em dias úteis a partir da publicação, com o recesso de 20/12 a 20/01 (art. 775-A da CLT; art. 220 do CPC); feriados locais e suspensões avulsas não estão no cálculo, então confira sempre no PJe.</p>
 </main>
+</div>
 <script>
 {
 const start=async()=>{
@@ -117,27 +167,55 @@ const salvaST=async(id,v)=>{
  const ref=DB.collection("prazos").doc(hid(id));
  try{if(v)await ref.set({ref:id,status:v,em:Date.now()});else await ref.delete()}
  catch(e){sync("Não foi possível salvar a marcação ("+(e&&e.code||"erro")+"). Você pode não ter permissão de edição.");}};
-const EVS=[];D.pubs.forEach(p=>{const base=p.processo+"|"+(p.resumo||"").slice(0,40);
- if(p.vence)EVS.push({id:"p|"+base+"|"+p.vence,dia:p.vence,hora:"",t:"prazo",p});
- if(p.audiencia)EVS.push({id:"a|"+base+"|"+p.audiencia,dia:p.audiencia.slice(0,10),hora:p.audiencia.slice(11,16),t:"aud",p});});
-EVS.sort((a,b)=>(a.dia+a.hora)<(b.dia+b.hora)?-1:1);
+// ---------- FLUXO DE TRABALHO DOS PRAZOS (coleção "fluxo") ----------
+let FL={};try{FL=JSON.parse(localStorage.getItem("marcal_fluxo")||"{}")}catch(e){}
+const ETAPAS=["A fazer","Em elaboração","Revisão","Protocolado"],RESP=["","Pollyanna","Gabrielly","Letícia"];
+let EVS=[];
+function montaEVS(){const L=[];D.pubs.forEach(p=>{const base=p.processo+"|"+(p.resumo||"").slice(0,40);
+ if(p.vence)L.push({id:"p|"+base+"|"+p.vence,orig:p.vence,hora:"",t:"prazo",p});
+ if(p.vence_sug&&p.sug)L.push({id:"s|"+base+"|"+p.vence_sug,orig:p.vence_sug,hora:"",t:"prazo",sug:1,p});
+ if(p.audiencia)L.push({id:"a|"+base+"|"+p.audiencia,orig:p.audiencia.slice(0,10),hora:p.audiencia.slice(11,16),t:"aud",p});});
+ L.forEach(e=>{const f=FL[e.id]||{};e.f=f;e.dia=f.vence||e.orig;e.pend=!!(e.sug&&!f.conf);e.etapa=f.etapa||"A fazer"});
+ EVS=L.filter(e=>!(e.sug&&e.f.conf=="nao")&&!(e.pend&&e.dia<HJ));
+ EVS.sort((a,b)=>(a.dia+a.hora)<(b.dia+b.hora)?-1:1)}
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const addD=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return fmt(d)};
 const segunda=s=>{const d=new Date(s+"T12:00");return addD(s,-((d.getDay()+6)%7))};
 const DS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 let vis="semana",ref=HJ,aberto=null;
-const cls=e=>{const s=ST[e.id];return s=="ok"?"feito":s=="nao"?"nao":(e.dia<HJ&&e.t=="prazo"?"venc":"")+(e.t=="aud"?" aud":"")};
-const rotulo=e=>(e.t=="aud"?"🗓 Aud. "+e.hora+" · ":"⏰ ")+(e.p.partes||e.p.processo).split(/ x | × /i)[0].slice(0,38);
+const utilJ=s=>{const d=new Date(s+"T12:00"),w=d.getDay(),m=d.getMonth()+1,dd=d.getDate();return w>0&&w<6&&!((m==12&&dd>=20)||(m==1&&dd<=20))};
+const meta=s=>{let d=s,n=0;while(n<2){d=addD(d,-1);if(utilJ(d))n++}return d};
+const salvaFL=async(id,patch)=>{FL[id]=Object.assign({},FL[id]||{},patch,{ref:id,em:Date.now()});montaEVS();render();
+ if(!DB){try{localStorage.setItem("marcal_fluxo",JSON.stringify(FL))}catch(e){}return}
+ try{await DB.collection("fluxo").doc(hid(id)).set(FL[id])}catch(e){sync("Não foi possível salvar o fluxo ("+(e&&e.code||"erro")+").")}};
+montaEVS();
+const sugTxt=e=>e.p.sug?`${esc(e.p.sug.peca)} · ${e.p.sug.dias} dias úteis (${esc(e.p.sug.base)})`:"";
+function fluxoUI(e){const id=esc(e.id),f=e.f;
+ return `<div class="fx">${e.pend?`<button class="bt2 ok" data-fc="sim" data-id="${id}">Confirmar prazo</button><button class="bt2 del" data-fc="nao" data-id="${id}">Descartar (não se aplica)</button>`:""}
+ <label>Etapa <select class="mini" data-fe="${id}">${ETAPAS.map(x=>`<option ${e.etapa==x?"selected":""}>${x}</option>`).join("")}</select></label>
+ <label>Responsável <select class="mini" data-fr="${id}">${RESP.map(x=>`<option value="${x}" ${(f.resp||"")==x?"selected":""}>${x||"—"}</option>`).join("")}</select></label>
+ <label>Vencimento <input class="mini" type="date" data-fv="${id}" value="${e.dia}"></label>
+ <span class="tag">Meta interna ${br(meta(e.dia))}</span>${f.vence&&f.vence!=e.orig?`<span class="tag aviso">ajustado (calculado ${br(e.orig)})</span>`:""}</div>`}
+const cls=e=>{const s=ST[e.id];return (s=="ok"?"feito":s=="nao"?"nao":(e.dia<HJ&&e.t=="prazo"?"venc":"")+(e.t=="aud"?" aud":""))+(e.pend?" sug":"")};
+const rotulo=e=>(e.t=="aud"?"🗓 Aud. "+e.hora+" · ":e.pend?"? Possível · ":"⏰ ")+(e.p.partes||e.p.processo).split(/ x | × /i)[0].slice(0,38)+(e.t=="prazo"&&!e.pend&&e.etapa!="A fazer"?" · "+e.etapa:"");
 function cartao(e){const s=ST[e.id]||"",r=dias(HJ,e.dia);
  const quando=e.t=="aud"?`<span class="tag aviso">Audiência ${br(e.dia)} ${e.hora}</span>`:`<span class="tag ${s=="ok"?"ok":r<0||r<=2?"crit":"aviso"}">${s=="ok"?"Cumprido":"Vence "+br(e.dia)+(r<0?" · vencido há "+(-r)+" dia(s)":r==0?" · hoje":r==1?" · amanhã":" · em "+r+" dias")}</span>`;
- return `<div class="item ${s=="ok"?"feito":e.t=="aud"?"aud":"urg"}"><div class="top">${quando}${e.p.prazo_dias&&e.t=="prazo"?`<span class="tag">${e.p.prazo_dias} dias</span>`:""}<span class="num">${esc(e.p.processo)}</span><span>${esc(e.p.tribunal)} · ${esc(e.p.orgao)}</span></div><div>${esc(e.p.partes)}</div><div>${esc(e.p.resumo)}</div>
+ return `<div class="item ${s=="ok"?"feito":e.t=="aud"?"aud":"urg"}"><div class="top">${quando}${e.p.prazo_dias&&e.t=="prazo"?`<span class="tag">${e.p.prazo_dias} dias</span>`:""}${e.sug?`<span class="tag ${e.pend?"aviso":"ok"}">${e.pend?"Possível prazo · confirmar":"Prazo confirmado"}</span>`:""}<span class="num">${esc(e.p.processo)}</span><span>${esc(e.p.tribunal)} · ${esc(e.p.orgao)}</span></div><div>${esc(e.p.partes)}</div><div>${esc(e.p.resumo)}</div>
+ ${e.sug?`<div class="sugbox"><b>${sugTxt(e)}</b>${e.p.sug.obs?" — "+esc(e.p.sug.obs):""}<br><small>Prazo legal presumido a partir do tipo de ato; depende do polo do cliente e do cabimento. Confirme ou descarte.</small></div>`:""}
+ ${e.t=="prazo"?fluxoUI(e):""}
  <div class="st"><button data-st="ok" data-id="${esc(e.id)}" class="${s=="ok"?"sel-ok":""}">✓ Cumprido</button><button data-st="nao" data-id="${esc(e.id)}" class="${s=="nao"?"sel-nao":""}">✗ Não cumprido</button>${s?`<button data-st="" data-id="${esc(e.id)}">Limpar</button>`:""}</div></div>`}
 function grade(ini,n,mes){let h=mes?DS.map(d=>`<div class="dsem">${d}</div>`).join(""):"";
  for(let i=0;i<n;i++){const d=addD(ini,i),L=EVS.filter(e=>e.dia==d&&casa(e.p)),dt=new Date(d+"T12:00");
   h+=`<div class="dia ${d==HJ?"hoje":""} ${mes&&d.slice(5,7)!=ref.slice(5,7)?"fora":""}"><h4>${mes?dt.getDate():DS[i%7]+" "+br(d).slice(0,5)}${d==HJ?" · hoje":""}</h4>${L.map(e=>`<button class="ev2 ${cls(e)}" data-abre="${esc(e.id)}" title="${esc(e.p.processo+" — "+e.p.resumo)}">${esc(rotulo(e))}</button>`).join("")}</div>`}
  return `<div class="semana ${mes?"mes":""}">${h}</div>`}
+function kanban(){const lim=addD(HJ,30),L=EVS.filter(e=>e.t=="prazo"&&casa(e.p)&&e.dia<=lim&&(e.dia>=HJ||(!ST[e.id]&&!e.pend&&e.dia>=addD(HJ,-5))||((e.etapa=="Protocolado"||ST[e.id]=="ok")&&e.dia>=addD(HJ,-7))));
+ const cols=[["A confirmar",L.filter(e=>e.pend)],...ETAPAS.map(x=>[x,L.filter(e=>!e.pend&&(x=="Protocolado"?e.etapa==x||ST[e.id]=="ok":e.etapa==x&&ST[e.id]!="ok"))])];
+ const kc=e=>{const r=dias(HJ,e.dia),i=ETAPAS.indexOf(e.etapa);return `<div class="kc ${r<0?"atr":r<=2?"perto":""}"><div class="top"><b>${br(e.dia)}</b><span>${r<0?"vencido":r==0?"hoje":r==1?"amanhã":"em "+r+"d"}</span>${e.f.resp?`<span class="tag">${esc(e.f.resp)}</span>`:""}</div>
+  <div class="kp">${esc((e.p.partes||e.p.processo).split(/ x | × /i)[0].slice(0,44))}</div><div class="ks">${e.sug?esc(e.p.sug.peca):esc((e.p.resumo||"").slice(0,70))}</div>
+  <div class="ka">${e.pend?`<button class="bt2 ok" data-fc="sim" data-id="${esc(e.id)}">Confirmar</button><button class="bt2 del" data-fc="nao" data-id="${esc(e.id)}">Descartar</button>`:`${i>0?`<button class="bt2" data-mv="-1" data-id="${esc(e.id)}" aria-label="Voltar etapa">◀</button>`:""}${i<3?`<button class="bt2" data-mv="1" data-id="${esc(e.id)}" aria-label="Avançar etapa">${ETAPAS[i+1]} ▶</button>`:""}`}<button class="bt2" data-abre="${esc(e.id)}">Detalhes</button></div></div>`};
+ return `<h2>Fluxo de trabalho <em>prazos dos próximos 30 dias, por etapa (vencidos antigos ficam em "Vencidos sem marcação", no fim da página)</em></h2><div class="kan">${cols.map(([t,l])=>`<div class="kcol"><h4>${t} <span class="tag">${l.length}</span></h4>${l.map(kc).join("")||'<div class="vazio" style="font-size:12px">—</div>'}</div>`).join("")}</div>`}
 function renderPrazos(){
- const hoje=EVS.filter(e=>e.dia==HJ&&casa(e.p)),atras=EVS.filter(e=>e.dia<HJ&&e.t=="prazo"&&!ST[e.id]&&casa(e.p));
+ const hoje=EVS.filter(e=>e.dia==HJ&&casa(e.p)),atras=EVS.filter(e=>e.dia<HJ&&e.t=="prazo"&&!ST[e.id]&&!e.pend&&casa(e.p));
  let ini,n,tit;if(vis=="semana"){ini=segunda(ref);n=7;tit="Semana de "+br(ini).slice(0,5)+" a "+br(addD(ini,6))}
  else{const p=ref.slice(0,8)+"01";ini=segunda(p);const fim=addD(ref.slice(0,8)+"01",40).slice(0,8)+"01";n=Math.ceil(dias(ini,fim)/7)*7;const dt=new Date(p+"T12:00");tit=MS[dt.getMonth()]+" de "+dt.getFullYear()}
  const sem=EVS.filter(e=>{const a=segunda(ref);return e.dia>=a&&e.dia<=addD(a,6)&&casa(e.p)});
@@ -149,14 +227,14 @@ function renderPrazos(){
  <button data-vis="semana" class="${vis=="semana"?"on":""}">Semana</button><button data-vis="mes" class="${vis=="mes"?"on":""}">Mês</button>
  <span class="tag ok">${ok} cumprido(s)</span><span class="tag crit">${nao} não cumprido(s)</span><span class="tag">${lista.length-ok-nao} em aberto</span><button data-csv="1">Baixar controle (planilha)</button></div>
  ${grade(ini,n,vis=="mes")}<div id="det">${aberto?(EVS.filter(e=>e.id==aberto).map(cartao).join("")):""}</div>
- <h2>${vis=="semana"?"Prazos da semana":"Prazos do mês"}</h2>${lista.length?lista.map(cartao).join(""):'<div class="card vazio">Nada neste período.</div>'}
+ ${kanban()}
+ <h2>${vis=="semana"?"Agenda da semana":"Agenda do mês"} <em>prazos das publicações, possíveis prazos e audiências</em></h2>${lista.length?lista.map(cartao).join(""):'<div class="card vazio">Nada neste período.</div>'}
  ${atras.length?`<details style="margin-top:18px"><summary style="cursor:pointer"><b>Vencidos sem marcação (${atras.length})</b> <span style="color:var(--sut)">— toque para abrir e marcar se foram cumpridos</span></summary>${atras.map(cartao).join("")}</details>`:""}
- <p class="nota">A marcação de cumprido/não cumprido fica salva neste navegador e neste aparelho. Use "Baixar controle" para guardar uma cópia.</p>`}
-function csv(){const l=[["Data","Hora","Tipo","Processo","Tribunal","Órgão","Partes","Resumo","Situação"]];
- EVS.forEach(e=>l.push([br(e.dia),e.hora,e.t=="aud"?"Audiência":"Prazo",e.p.processo,e.p.tribunal,e.p.orgao,e.p.partes,e.p.resumo,ST[e.id]=="ok"?"Cumprido":ST[e.id]=="nao"?"Não cumprido":(e.dia<HJ?"Vencido sem marcação":"Em aberto")]));
+ <p class="nota">A marcação de cumprido/não cumprido fica salva na página e aparece igual para todos com acesso de edição. Use "Baixar controle" para guardar uma cópia.</p>`}
+function csv(){const l=[["Data","Hora","Tipo","Processo","Tribunal","Órgão","Partes","Resumo","Peça / base legal (possível prazo)","Etapa","Responsável","Situação"]];
+ EVS.forEach(e=>l.push([br(e.dia),e.hora,e.t=="aud"?"Audiência":e.pend?"Possível prazo (a confirmar)":e.sug?"Prazo legal (confirmado)":"Prazo",e.p.processo,e.p.tribunal,e.p.orgao,e.p.partes,e.p.resumo,e.sug?e.p.sug.peca+" — "+e.p.sug.base:"",e.t=="prazo"?e.etapa:"",e.f.resp||"",ST[e.id]=="ok"?"Cumprido":ST[e.id]=="nao"?"Não cumprido":(e.dia<HJ?"Vencido sem marcação":"Em aberto")]));
  const t="\ufeff"+l.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
  claude.use("downloads").then(d=>{if(!d){sync("Download indisponível neste aparelho.");return}return d.save({filename:"controle_prazos_"+HJ+".csv",data:new Blob([t],{type:"text/csv"})})}).catch(()=>{})}
-
 // ---------- JURIMETRIA ----------
 const anoCNJ=n=>{const m=String(n||"").match(/^\d{7}-\d{2}\.(\d{4})\./);return m?+m[1]:null};
 const desfecho=r=>{r=(r||"").toLowerCase();
@@ -194,27 +272,162 @@ function renderJuri(){
  <h2>Processos sem movimentação há mais de 60 dias <em>${parados.length} — candidatos a impulso oficial, pedido de prosseguimento ou revisão de arquivamento</em></h2>
  ${parados.length?`<div class="tabwrap"><table><tr><th>Processo</th><th>Partes</th><th>Tribunal</th><th>Última movimentação</th><th>Dias parado</th></tr>${parados.map(p=>`<tr><td style="font-family:Consolas,monospace;white-space:nowrap">${esc(p.processo)}</td><td>${esc(p.partes)}</td><td>${esc(p.tribunal)}</td><td>${br(p.ultimo)}</td><td>${dias(p.ultimo,HJ)}</td></tr>`).join("")}</table></div>`:'<div class="card vazio">Nenhum processo parado há mais de 60 dias no filtro atual.</div>'}
  <p class="nota">Base: publicações captadas pelo Aviso Urgente e alertas do Jusbrasil desde ${br((D.semanas[0]||{}).ini)}; não é o acervo completo do escritório, e processos sem publicação recente podem não constar. O desfecho é classificado automaticamente pelo texto do resumo e não indica, por si, êxito do cliente (o polo representado não consta da base). A taxa de cumprimento usa apenas as marcações feitas na aba Prazos.</p>`}
-function render(){let h="";
+// ---------- HONORÁRIOS (banco compartilhado: coleções "honorarios" e "cobrancas") ----------
+let HON={},COB={},honOk=false,hFiltro="abertas",hEdit=null,hForm=false,hMsg="";
+const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=v=>{v=String(v??"").trim();if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");return Math.round((parseFloat(v)||0)*100)/100};
+const cents=v=>Math.round(v*100)/100;
+const part=(c,q)=>{const v=+q.valor||0;return{P:cents(v*(+c.pct_pollyanna||0)/100),G:cents(v*(+c.pct_gabrielly||0)/100),O:cents(v*(+c.pct_outro||0)/100)}};
+const addM=(s,n)=>{const[y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1+n,1);const ult=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d,ult));return fmt(t)};
+function honStats(){const S={tot:0,rec:0,aber:0,atr:0,P:[0,0],G:[0,0,0],O:[0,0]};
+ Object.values(HON).forEach(c=>S.tot+=+c.valor_total||0);
+ Object.values(COB).forEach(q=>{const c=HON[q.caso];if(!c)return;const p=part(c,q),r=q.status=="recebido";
+  if(r){S.rec+=+q.valor;S.P[0]+=p.P;S.G[0]+=p.G;S.O[0]+=p.O;if(!q.gab_pago)S.G[2]+=p.G}else{S.aber+=+q.valor;S.P[1]+=p.P;S.G[1]+=p.G;S.O[1]+=p.O;if(q.vencimento&&q.vencimento<HJ)S.atr+=+q.valor}});return S}
+function formHon(){const c=hEdit?HON[hEdit]:{};const pros=D.proc.map(p=>`<option value="${esc(p.processo)}">${esc(p.partes)}</option>`).join("");
+ return `<div class="card" style="margin:0 0 14px"><h2 style="margin-top:0">${hEdit?"Editar honorário":"Novo honorário"}</h2>
+ <form class="hf" id="hf">
+ <label>Cliente *<input id="h_cli" required value="${esc(c.cliente||"")}"></label>
+ <label>Parte contrária<input id="h_adv" value="${esc(c.adverso||"")}"></label>
+ <label>Processo<input id="h_proc" list="h_pl" value="${esc(c.processo||"")}" placeholder="número CNJ"><datalist id="h_pl">${pros}</datalist></label>
+ <label>Tipo<select id="h_tipo">${["Contratual","Êxito","Acordo","Sucumbencial","Execução","Consultivo","Inventário","Outro"].map(t=>`<option ${c.tipo==t?"selected":""}>${t}</option>`).join("")}</select></label>
+ <label>Valor total dos honorários (R$) *<input id="h_val" inputmode="decimal" required value="${c.valor_total!=null?String(c.valor_total).replace(".",","):""}"></label>
+ <label>% Pollyanna<input id="h_pp" inputmode="decimal" value="${c.pct_pollyanna??90}"></label>
+ <label>% Gabrielly<input id="h_pg" inputmode="decimal" value="${c.pct_gabrielly??10}"></label>
+ <label>Outro participante (nome)<input id="h_on" value="${esc(c.outro_nome||"")}" placeholder="ex.: Letícia"></label>
+ <label>% outro<input id="h_po" inputmode="decimal" value="${c.pct_outro??0}"></label>
+ ${hEdit?"":`<label>Nº de parcelas<input id="h_np" type="number" min="1" max="60" value="1"></label>
+ <label>1º vencimento<input id="h_v1" type="date" value="${HJ}"></label>
+ <label>Já recebida a 1ª?<select id="h_r1"><option value="">Não</option><option value="1">Sim</option></select></label>`}
+ <label style="grid-column:1/-1">Observações<textarea id="h_obs" rows="2">${esc(c.obs||"")}</textarea></label>
+ <div id="h_soma" class="soma" style="grid-column:1/-1"></div>
+ <div style="display:flex;gap:8px;grid-column:1/-1"><button class="bt" type="submit">${hEdit?"Salvar alterações":"Lançar"}</button><button class="bt2" type="button" id="h_cancel">Cancelar</button></div>
+ </form></div>`}
+function renderHon(){
+ if(!DB)return `<div class="card vazio">Os honorários ficam no banco compartilhado da página. Entre com sua conta do claude.ai para ver e lançar.</div>`;
+ if(!honOk)return `<div class="card vazio">Carregando honorários…</div>`;
+ const S=honStats(),q=$("#busca").value.toLowerCase().trim();
+ const casa2=c=>!q||JSON.stringify(c).toLowerCase().includes(q);
+ let h=`<div class="hk">
+ <div class="card kpi"><span>Honorários contratados</span><strong>${brl(S.tot)}</strong></div>
+ <div class="card kpi"><span>Recebidos</span><strong>${brl(S.rec)}</strong></div>
+ <div class="card kpi"><span>A receber</span><strong>${brl(S.aber)}</strong></div>
+ <div class="card kpi"><span>Em atraso</span><strong style="color:${S.atr?"var(--crit)":"inherit"}">${brl(S.atr)}</strong></div></div>
+ <div class="hk"><div class="card kpi socio"><span>Pollyanna</span><strong>${brl(S.P[0])}</strong><small>recebido · a receber ${brl(S.P[1])}</small></div>
+ <div class="card kpi socio g"><span>Gabrielly</span><strong>${brl(S.G[0])}</strong><small>recebido · a receber ${brl(S.G[1])}</small><small>Repasse a pagar à Gabrielly: <b style="color:var(--txt)">${brl(S.G[2])}</b></small></div>
+ ${S.O[0]||S.O[1]?`<div class="card kpi socio"><span>Outros participantes</span><strong>${brl(S.O[0])}</strong><small>recebido · a receber ${brl(S.O[1])}</small></div>`:""}</div>
+ ${hMsg?`<div class="card" style="margin-bottom:10px">${esc(hMsg)}</div>`:""}
+ ${hForm?formHon():`<p><button class="bt" id="h_novo">+ Lançar honorário</button></p>`}`;
+ // cobranças
+ const L=Object.entries(COB).filter(([id,x])=>HON[x.caso]&&casa2(HON[x.caso])).filter(([id,x])=>{const r=x.status=="recebido";
+  return hFiltro=="abertas"?!r:hFiltro=="atrasadas"?!r&&x.vencimento&&x.vencimento<HJ:hFiltro=="mes"?(x.vencimento||"").slice(0,7)==HJ.slice(0,7)||(x.data_recebimento||"").slice(0,7)==HJ.slice(0,7):hFiltro=="recebidas"?r:hFiltro=="gab"?r&&!x.gab_pago&&+HON[x.caso].pct_gabrielly>0:true})
+  .sort((a,b)=>((a[1].vencimento||"9")<(b[1].vencimento||"9")?-1:1)*(hFiltro=="recebidas"?-1:1));
+ h+=`<h2>Cobranças</h2><div class="chips">${[["abertas","A receber"],["atrasadas","Atrasadas"],["mes","Este mês"],["recebidas","Recebidas"],["gab","Repasse Gabrielly pendente"],["todas","Todas"]].map(([k,t])=>`<button class="bt2 ${hFiltro==k?"on":""}" data-hf="${k}">${t}</button>`).join("")}</div>
+ <div class="tabwrap"><table class="hon stack"><thead><tr><th>Vencimento</th><th>Cliente</th><th>Parcela</th><th class="r">Honorários</th><th class="r">Pollyanna</th><th class="r">Gabrielly</th><th>Situação</th><th></th></tr></thead><tbody>
+ ${L.map(([id,x])=>{const c=HON[x.caso],p=part(c,x),r=x.status=="recebido",at=!r&&x.vencimento&&x.vencimento<HJ;
+  return `<tr><td>${br(x.vencimento)}</td><td>${esc(c.cliente)}${c.adverso?` <small style="color:var(--sut)">x ${esc(c.adverso)}</small>`:""}${x.obs?`<br><small style="color:var(--sut)">${esc(x.obs)}</small>`:""}</td><td>${x.numero||"-"}/${x.total_parcelas||"-"}</td>
+  <td class="r"><input class="mini" style="width:110px;text-align:right" data-qv="${esc(id)}" value="${(+x.valor||0).toFixed(2).replace(".",",")}" inputmode="decimal" aria-label="Valor"></td><td class="r">${brl(p.P)}</td><td class="r">${brl(p.G)}${p.O?`<br><small style="color:var(--sut)">${esc(c.outro_nome||"Outro")}: ${brl(p.O)}</small>`:""}</td>
+  <td>${r?`<span class="tag ok">Recebido ${br(x.data_recebimento)}</span>`:at?`<span class="tag crit">Atrasado ${dias(x.vencimento,HJ)} dia(s)</span>`:`<span class="tag">Em aberto</span>`}${r&&+c.pct_gabrielly>0?`<br><button class="bt2 ${x.gab_pago?"ok":""}" data-gp="${esc(id)}">${x.gab_pago?"✓ Repassado à Gabrielly":"Repassar à Gabrielly"}</button>`:""}</td>
+  <td>${r?`<button class="bt2" data-qr="${esc(id)}" data-v="">Desfazer</button>`:`<input class="mini" type="date" style="width:150px" id="dr_${esc(id)}" value="${HJ}" aria-label="Data do recebimento"> <button class="bt2 ok" data-qr="${esc(id)}" data-v="1">✓ Recebido</button>`} <button class="bt2 del" data-qd="${esc(id)}" aria-label="Excluir parcela">✕</button></td></tr>`}).join("")||`<tr><td colspan="8" class="vazio">Nenhuma cobrança neste filtro.</td></tr>`}</tbody></table></div>`;
+ // casos
+ const C=Object.entries(HON).filter(([id,c])=>casa2(c)).sort((a,b)=>a[1].cliente.localeCompare(b[1].cliente));
+ h+=`<h2>Honorários por caso</h2><div class="tabwrap"><table class="hon stack"><thead><tr><th>Cliente</th><th>Tipo / processo</th><th class="r">Total</th><th>Divisão</th><th class="r">Recebido</th><th class="r">A receber</th><th></th></tr></thead><tbody>
+ ${C.map(([id,c])=>{let rec=0,ab=0,n=0;Object.values(COB).forEach(x=>{if(x.caso==id){n++;x.status=="recebido"?rec+=+x.valor:ab+=+x.valor}});
+  const soma=(+c.pct_pollyanna||0)+(+c.pct_gabrielly||0)+(+c.pct_outro||0);
+  return `<tr><td><b>${esc(c.cliente)}</b>${c.adverso?`<br><small style="color:var(--sut)">x ${esc(c.adverso)}</small>`:""}${c.obs?`<br><small style="color:var(--sut)">${esc(c.obs)}</small>`:""}</td><td>${esc(c.tipo)}${c.processo?`<br><span style="font-family:Consolas,monospace;font-size:12px">${esc(c.processo)}</span>`:""}</td>
+  <td class="r">${brl(c.valor_total)}</td><td>Pollyanna ${esc(c.pct_pollyanna)}% · Gabrielly ${esc(c.pct_gabrielly)}%${+c.pct_outro?` · ${esc(c.outro_nome||"Outro")} ${esc(c.pct_outro)}%`:""}${Math.abs(soma-100)>.01?` <span class="tag crit">soma ${soma}%</span>`:""}</td>
+  <td class="r">${brl(rec)}</td><td class="r">${brl(ab)}${Math.abs(rec+ab-(+c.valor_total||0))>.05&&n?`<br><small style="color:var(--aviso)">parcelas ≠ total</small>`:""}</td>
+  <td><button class="bt2" data-ce="${esc(id)}">Editar</button> <button class="bt2" data-cp="${esc(id)}">+ Parcela</button> <button class="bt2 del" data-cd="${esc(id)}">Excluir</button></td></tr>`}).join("")||`<tr><td colspan="7" class="vazio">Nenhum honorário lançado.</td></tr>`}</tbody></table></div>`;
+ // resumo mensal
+ const M={};Object.values(COB).forEach(x=>{const c=HON[x.caso];if(!c||x.status!="recebido")return;const k=(x.data_recebimento||x.vencimento||"").slice(0,7);if(!k)return;const p=part(c,x);M[k]=M[k]||{t:0,P:0,G:0,O:0,gp:0};M[k].t+=+x.valor;M[k].P+=p.P;M[k].G+=p.G;M[k].O+=p.O;if(!x.gab_pago)M[k].gp+=p.G});
+ const ks=Object.keys(M).sort().reverse();
+ h+=`<h2>Recebimentos por mês</h2><div class="tabwrap"><table class="hon stack"><thead><tr><th>Mês</th><th class="r">Recebido</th><th class="r">Pollyanna</th><th class="r">Gabrielly</th><th class="r">Outros</th><th class="r">Gabrielly a repassar</th></tr></thead><tbody>
+ ${ks.map(k=>`<tr><td>${MS[+k.slice(5,7)-1]} ${k.slice(0,4)}</td><td class="r">${brl(M[k].t)}</td><td class="r">${brl(M[k].P)}</td><td class="r">${brl(M[k].G)}</td><td class="r">${brl(M[k].O)}</td><td class="r">${M[k].gp>.004?`<b style="color:var(--crit)">${brl(M[k].gp)}</b>`:"—"}</td></tr>`).join("")||`<tr><td colspan="6" class="vazio">Sem recebimentos.</td></tr>`}</tbody></table></div>
+ <p class="nota">A divisão de cada parcela segue os % do caso. Valores e percentuais podem ser corrigidos a qualquer momento: em "Editar" (caso) ou direto no valor da parcela. Tudo fica salvo para todos com acesso de edição.</p>`;
+ return h}
+const erroHon=e=>{hMsg="Não foi possível salvar ("+(e&&e.code||"erro")+"). Confira se você tem acesso de edição.";render()};
+function ligaHon(){const Q=s=>document.querySelectorAll(s);
+ const nv=$("#h_novo");if(nv)nv.onclick=()=>{hEdit=null;hForm=true;hMsg="";render();$("#h_cli").focus()};
+ Q("[data-hf]").forEach(b=>b.onclick=()=>{hFiltro=b.dataset.hf;render()});
+ Q("[data-ce]").forEach(b=>b.onclick=()=>{hEdit=b.dataset.ce;hForm=true;hMsg="";render();$("#hf").scrollIntoView({block:"start"})});
+ Q("[data-cd]").forEach(b=>b.onclick=async()=>{const id=b.dataset.cd;if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="Confirmar exclusão";return}
+  try{for(const[q,x]of Object.entries(COB))if(x.caso==id)await DB.collection("cobrancas").doc(q).delete();await DB.collection("honorarios").doc(id).delete();hMsg="Honorário excluído."}catch(e){erroHon(e)}});
+ Q("[data-cp]").forEach(b=>b.onclick=async()=>{const id=b.dataset.cp,ps=Object.values(COB).filter(x=>x.caso==id),n=ps.length+1,ult=ps.map(x=>x.vencimento).sort().pop();
+   try{await DB.collection("cobrancas").doc().set({caso:id,numero:n,total_parcelas:n,vencimento:ult?addM(ult,1):HJ,valor:0,status:"pendente",data_recebimento:"",gab_pago:false,obs:"",em:Date.now()});
+   for(const[q,x]of Object.entries(COB))if(x.caso==id&&x.total_parcelas!=n)await DB.collection("cobrancas").doc(q).update({total_parcelas:n});hMsg="Parcela adicionada: informe o valor na lista de cobranças.";hFiltro="abertas"}catch(e){erroHon(e)}});
+ Q("[data-qr]").forEach(b=>b.onclick=()=>{const id=b.dataset.qr,v=b.dataset.v,d=v?($("#dr_"+CSS.escape(id))||{}).value||HJ:"";
+  DB.collection("cobrancas").doc(id).update(v?{status:"recebido",data_recebimento:d,em:Date.now()}:{status:"pendente",data_recebimento:"",gab_pago:false,em:Date.now()}).catch(erroHon)});
+ Q("[data-gp]").forEach(b=>b.onclick=()=>{const id=b.dataset.gp;DB.collection("cobrancas").doc(id).update({gab_pago:!COB[id].gab_pago,em:Date.now()}).catch(erroHon)});
+ Q("[data-qd]").forEach(b=>b.onclick=()=>{if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="Excluir?";return}DB.collection("cobrancas").doc(b.dataset.qd).delete().catch(erroHon)});
+ Q("[data-qv]").forEach(i=>i.onchange=()=>{const v=num(i.value);DB.collection("cobrancas").doc(i.dataset.qv).update({valor:v,em:Date.now()}).catch(erroHon)});
+ const f=$("#hf");if(!f)return;
+ const soma=()=>{const t=num($("#h_pp").value)+num($("#h_pg").value)+num($("#h_po").value),v=num($("#h_val").value),ok=Math.abs(t-100)<.01;
+  const el=$("#h_soma");el.style.background=ok?"var(--ok-bg)":"var(--crit-bg)";el.style.color=ok?"var(--ok)":"var(--crit)";
+  el.textContent=(ok?"Divisão: ":"A soma dos percentuais é "+t+"% (precisa ser 100%). ")+(v?`Pollyanna ${brl(v*num($("#h_pp").value)/100)} · Gabrielly ${brl(v*num($("#h_pg").value)/100)}`+(num($("#h_po").value)?` · ${$("#h_on").value||"Outro"} ${brl(v*num($("#h_po").value)/100)}`:""):"");return ok};
+ f.oninput=soma;soma();$("#h_cancel").onclick=()=>{hForm=false;hEdit=null;render()};
+ f.onsubmit=async ev=>{ev.preventDefault();if(!soma())return;const btn=f.querySelector("[type=submit]");btn.disabled=true;
+  const c={cliente:$("#h_cli").value.trim(),adverso:$("#h_adv").value.trim(),processo:$("#h_proc").value.trim(),tipo:$("#h_tipo").value,valor_total:num($("#h_val").value),
+   pct_pollyanna:num($("#h_pp").value),pct_gabrielly:num($("#h_pg").value),outro_nome:$("#h_on").value.trim(),pct_outro:num($("#h_po").value),obs:$("#h_obs").value.trim(),status:"ativo",em:Date.now()};
+  try{if(hEdit){await DB.collection("honorarios").doc(hEdit).set(c);hMsg="Alterações salvas."}
+  else{const ref=DB.collection("honorarios").doc();await ref.set(c);const n=Math.max(1,Math.min(60,parseInt($("#h_np").value)||1)),v1=$("#h_v1").value||HJ,base=Math.floor(c.valor_total/n*100)/100;
+   for(let i=0;i<n;i++){const val=i==n-1?cents(c.valor_total-base*(n-1)):base,r=i==0&&$("#h_r1").value;
+    await DB.collection("cobrancas").doc().set({caso:ref.id,numero:i+1,total_parcelas:n,vencimento:addM(v1,i),valor:val,status:r?"recebido":"pendente",data_recebimento:r?v1:"",gab_pago:false,obs:"",em:Date.now()})}
+   hMsg=`Honorário de ${c.cliente} lançado em ${n} parcela(s).`}
+  hForm=false;hEdit=null;render()}catch(e){btn.disabled=false;erroHon(e)}};}
+let PV="semana",PR=D.hoje,PI="",PF="";try{PV=localStorage.getItem("pubs_vis")||"semana"}catch(e){}
+const guardaPV=()=>{try{localStorage.setItem("pubs_vis",PV)}catch(e){}};
+const TIT={inicio:"Início",prazos:"Prazos",hon:"Honorários",pubs:"Publicações (Aviso Urgente)",proc:"Processos",jus:"Alertas do Jusbrasil",juri:"Jurimetria"};
+function badges(){const sem=EVS.filter(e=>e.t=="prazo"&&!ST[e.id]&&e.dia>=HJ&&e.dia<=addD(HJ,7)).length;$("#b_prazos").textContent=sem||"";
+ let at=0;Object.values(COB).forEach(q=>{if(HON[q.caso]&&q.status!="recebido"&&q.vencimento&&q.vencimento<HJ)at++});$("#b_hon").textContent=at||"";
+ $("#b_prazos").title="Prazos em aberto nos próximos 7 dias";$("#b_hon").title="Cobranças atrasadas"}
+function render(){let h="";$("#tit").textContent=TIT[aba];$("#inicio").hidden=aba!="inicio";$("#barra").hidden=aba=="inicio";$("#trib").hidden=aba=="hon";badges();
+ if(aba=="inicio"){$("#conteudo").innerHTML="";return}
+ if(aba=="hon"){$("#conteudo").innerHTML=renderHon();ligaHon();return}
  if(aba=="prazos"){$("#conteudo").innerHTML=renderPrazos();
   document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const v=b.dataset.st,id=b.dataset.id;if(v)ST[id]=v;else delete ST[id];salvaST(id,v);render()});
   document.querySelectorAll("[data-abre]").forEach(b=>b.onclick=()=>{aberto=aberto==b.dataset.abre?null:b.dataset.abre;render();$("#det").scrollIntoView({block:"nearest"})});
   document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{const v=+b.dataset.nav;if(!v)ref=HJ;else if(vis=="semana")ref=addD(ref,7*v);else{const d=new Date(ref.slice(0,8)+"15T12:00");d.setMonth(d.getMonth()+v);ref=fmt(d)}render()});
   document.querySelectorAll("[data-vis]").forEach(b=>b.onclick=()=>{vis=b.dataset.vis;render()});
+  document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>salvaFL(b.dataset.id,{conf:b.dataset.fc}));
+  document.querySelectorAll("[data-fe]").forEach(x=>x.onchange=()=>{const id=x.dataset.fe,v=x.value;if(v=="Protocolado"&&ST[id]!="ok"){ST[id]="ok";salvaST(id,"ok")}salvaFL(id,{etapa:v})});
+  document.querySelectorAll("[data-fr]").forEach(x=>x.onchange=()=>salvaFL(x.dataset.fr,{resp:x.value}));
+  document.querySelectorAll("[data-fv]").forEach(x=>x.onchange=()=>salvaFL(x.dataset.fv,{vence:x.value||""}));
+  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const id=b.dataset.id,e=EVS.find(x=>x.id==id),i=Math.max(0,Math.min(3,ETAPAS.indexOf(e.etapa)+ +b.dataset.mv)),v=ETAPAS[i];if(v=="Protocolado"&&ST[id]!="ok"){ST[id]="ok";salvaST(id,"ok")}salvaFL(id,{etapa:v})});
   document.querySelector("[data-csv]").onclick=csv;return}
- if(aba=="pubs"){const L=D.pubs.filter(casa).sort((a,b)=>pdata(a)<pdata(b)?1:-1);
-  h=L.length?L.map(p=>`<div class="item ${p.urgente?"urg":""}"><div class="top"><span>${br(pdata(p))}</span><span class="tag">${esc(p.tipo)}</span>${p.urgente?'<span class="tag crit">Exige ação</span>':""}${p.vence?`<span class="tag aviso">Prazo ${p.prazo_dias} dias · vence ${br(p.vence)}</span>`:""}${p.audiencia?`<span class="tag aviso">Audiência ${br(p.audiencia.slice(0,10))} ${esc(p.audiencia.slice(11,16))}</span>`:""}<span class="num">${esc(p.processo)}</span><span>${esc(p.tribunal)} · ${esc(p.orgao)}</span></div><div>${esc(p.partes)}</div><div>${esc(p.resumo)}</div></div>`).join(""):'<div class="card vazio">Nada encontrado.</div>';}
+ if(aba=="pubs"){const base=D.pubs.filter(casa);let ini="",fim="",tit="Todas as datas";
+  if(PV=="dia"){ini=fim=PR;tit=DS[(new Date(PR+"T12:00").getDay()+6)%7]+", "+br(PR)}
+  else if(PV=="semana"){ini=segunda(PR);fim=addD(ini,6);tit="Semana de "+br(ini)+" a "+br(fim)}
+  else if(PV=="mes"){ini=PR.slice(0,8)+"01";const d=new Date(ini+"T12:00");d.setMonth(d.getMonth()+1);d.setDate(0);fim=fmt(d);tit=MS[+PR.slice(5,7)-1]+" de "+PR.slice(0,4)}
+  else if(PV=="per"){ini=PI||"";fim=PF||"";tit="Período "+(ini?br(ini):"…")+" a "+(fim?br(fim):"…")}
+  const L=base.filter(p=>{const d=pdata(p).slice(0,10);return(!ini||d>=ini)&&(!fim||d<=fim)}).sort((a,b)=>pdata(a)<pdata(b)?1:-1);
+  const nav=PV=="dia"||PV=="semana"||PV=="mes",urg=L.filter(p=>p.urgente).length;
+  const bt=(v,t)=>`<button data-pv="${v}" class="${PV==v?"on":""}">${t}</button>`;
+  h=`<div class="calnav">${bt("dia","Dia")}${bt("semana","Semana")}${bt("mes","Mês")}${bt("per","Período")}${bt("todas","Todas")}
+  ${nav?`<button data-pn="-1" aria-label="Anterior">◀</button><input type="${PV=="mes"?"month":"date"}" data-pd value="${PV=="mes"?PR.slice(0,7):PR}"><button data-pn="1" aria-label="Próximo">▶</button><button data-pn="0">Última publicação</button>`:""}
+  ${PV=="per"?`<label>de <input type="date" data-pi value="${PI}"></label><label>até <input type="date" data-pf value="${PF}"></label>`:""}
+  <strong>${tit}</strong><span class="tag">${L.length} publicação(ões)</span>${urg?`<span class="tag crit">${urg} exigem ação</span>`:""}</div>`;
+  let dia0="";
+  h+=L.length?L.map(p=>{const d=pdata(p).slice(0,10),cab=(PV!="dia"&&d!=dia0)?`<h2 style="margin-top:14px">${DS[(new Date(d+"T12:00").getDay()+6)%7]}, ${br(d)}</h2>`:"";dia0=d;return cab+`<div class="item ${p.urgente?"urg":""}"><div class="top"><span>${br(pdata(p))}</span><span class="tag">${esc(p.tipo)}</span>${p.urgente?'<span class="tag crit">Exige ação</span>':""}${p.vence?`<span class="tag aviso">Prazo ${p.prazo_dias} dias · vence ${br(p.vence)}</span>`:""}${p.audiencia?`<span class="tag aviso">Audiência ${br(p.audiencia.slice(0,10))} ${esc(p.audiencia.slice(11,16))}</span>`:""}<span class="num">${esc(p.processo)}</span><span>${esc(p.tribunal)} · ${esc(p.orgao)}</span></div><div>${esc(p.partes)}</div><div>${esc(p.resumo)}</div></div>`}).join(""):'<div class="card vazio">Nenhuma publicação neste período.</div>';}
  else if(aba=="proc"){const L=D.proc.filter(casa);
   h=`<div class="tabwrap"><table><tr><th>Processo</th><th>Partes</th><th>Tribunal</th><th>Última movimentação</th><th>Fontes</th></tr>`+L.map((p,i)=>`<tr class="lin" data-i="${i}"><td class="num" style="font-family:Consolas,monospace;white-space:nowrap">${esc(p.processo)}</td><td>${esc(p.partes)}${p.assuntos?`<br><small style="color:var(--sut)">${esc(p.assuntos)}</small>`:""}</td><td>${esc(p.tribunal)}${p.fase?`<br><span class="tag">${esc(p.fase)}</span>`:""}</td><td><b style="font-weight:normal;color:var(--sut)">${br(p.ultimo)}</b><br>${esc((p.eventos[0]||{}).texto||"").slice(0,140)}</td><td>${p.fontes.map(f=>`<span class="tag">${esc(f)}</span>`).join(" ")}</td></tr><tr class="det" hidden><td colspan="5">${p.orgao?`<div><b>Órgão:</b> ${esc(p.orgao)}</div>`:""}${p.eventos.map(e=>`<div class="ev"><b>${br(e.data)}</b> · <span class="tag">${esc(e.fonte)}</span> ${esc(e.texto)}</div>`).join("")}</td></tr>`).join("")+`</table></div><p class="nota">Toque na linha para ver o histórico do processo.</p>`;}
  else if(aba=="juri"){h=renderJuri()}
  else{const L=D.jus.filter(casa).sort((a,b)=>a.data<b.data?1:-1);
   h=L.length?L.map(j=>`<div class="item"><div class="top"><span>${br(j.data)}</span><span class="tag">${esc(j.tipo)}</span><span class="num">${esc(j.processo||"")}</span><span>${esc(j.tribunal)}</span></div><div>${esc(j.partes)}</div><div>${esc(j.resumo)}</div></div>`).join(""):'<div class="card vazio">Nada encontrado.</div>';}
  $("#conteudo").innerHTML=h;
+ if(aba=="pubs"){document.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{PV=b.dataset.pv;guardaPV();render()});
+  document.querySelectorAll("[data-pn]").forEach(b=>b.onclick=()=>{const n=+b.dataset.pn;if(!n)PR=D.hoje;else if(PV=="dia")PR=addD(PR,n);else if(PV=="semana")PR=addD(PR,7*n);else{const d=new Date(PR.slice(0,8)+"01T12:00");d.setMonth(d.getMonth()+n);PR=fmt(d)}render()});
+  const pd=document.querySelector("[data-pd]");if(pd)pd.onchange=()=>{if(pd.value){PR=pd.value.length==7?pd.value+"-01":pd.value;render()}};
+  const pi=document.querySelector("[data-pi]"),pf=document.querySelector("[data-pf]");if(pi){pi.onchange=()=>{PI=pi.value;render()};pf.onchange=()=>{PF=pf.value;render()}}}
  document.querySelectorAll("tr.lin").forEach(r=>r.onclick=()=>{const d=r.nextElementSibling;d.hidden=!d.hidden});}
-document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".abas button").forEach(x=>x.classList.remove("on"));b.classList.add("on");aba=b.dataset.aba;render()});
+document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".abas button").forEach(x=>x.classList.remove("on"));b.classList.add("on");aba=b.dataset.aba;render();window.scrollTo(0,0)});
 $("#busca").oninput=render;$("#trib").onchange=render;render();
 sync("Marcações salvas apenas neste aparelho até conectar…");
 claude.use("db").then(db=>{if(!db){sync("Marcações salvas apenas neste aparelho (entre com sua conta para compartilhar).");return}
- DB=db;let ok=false;const t=setTimeout(()=>{if(!ok)sync("Sem resposta do servidor; tentando de novo…")},10000);
+ DB=db;
+ const sub=(col,set)=>db.collection(col).onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const x=d.data();if(x)m[d.id]=x});set(m);if(!sn.metadata.fromCache)honOk=true;badges();const ae=document.activeElement;if(aba=="hon"&&!document.querySelector("#hf")&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.closest("#conteudo")))render()},e=>{hMsg="Falha ao carregar honorários ("+(e&&e.code||"erro")+").";if(aba=="hon")render()});
+ sub("honorarios",m=>{HON=m});sub("cobrancas",m=>{COB=m});
+ let ok=false;const t=setTimeout(()=>{if(!ok)sync("Sem resposta do servidor; tentando de novo…")},10000);
+ db.collection("fluxo").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const x=d.data();if(x&&typeof x.ref=="string")m[x.ref]=x});
+  if(!sn.metadata.fromCache)FL=m;else FL=Object.assign({},FL,m);montaEVS();const ae=document.activeElement;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.closest("#conteudo")))render()},e=>{sync("Falha ao sincronizar o fluxo ("+(e&&e.code||"erro")+").")});
  db.collection("prazos").onSnapshot(snap=>{ok=true;clearTimeout(t);const n={};snap.docs.forEach(d=>{const x=d.data();if(x&&typeof x.ref=="string"&&(x.status=="ok"||x.status=="nao"))n[x.ref]=x.status});
   if(!snap.metadata.fromCache){ST=n;sync("Marcações sincronizadas: aparecem iguais para todos com acesso a esta página.")}else ST=Object.assign({},ST,n);render()},
   e=>{sync("Falha ao sincronizar ("+(e&&e.code||"erro")+").")})}).catch(()=>{});
