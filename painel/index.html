@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Painel de prazos e processos</title>
+<meta name="claude:search" content="Painel de acompanhamento processual de um escritório de advocacia trabalhista: prazos do dia, calendário semanal e mensal com marcação de cumprido ou não cumprido, publicações do diário, andamentos e alertas por processo, e uma aba de jurimetria com desfecho das decisões, distribuição por tribunal e ano de ajuizamento, idade do acervo e processos parados. Lembra uma agenda de prazos ou um controle de intimações, com cartões, calendário e tabelas filtráveis.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#F6F4EF;--card:#fff;--borda:#E4DFD3;--txt:#1E2230;--sut:#6B6A66;--marinho:#14213D;--ouro:#C19A47;--serie:#14213D;--link:#1F4E8C;
+--crit:#B42318;--crit-bg:#FDECEA;--aviso:#8A5A00;--aviso-bg:#FFF4DB;--ok:#1E6B3A;--ok-bg:#E6F4EA;--chip:#EFEBE1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151D;--card:#1A1E29;--borda:#2C3242;--txt:#E7E5DF;--sut:#A3A29C;--serie:#D3B36E;--link:#8FB4E8;
+--crit:#FF8A80;--crit-bg:#3A1C1C;--aviso:#F2C46D;--aviso-bg:#3A2E14;--ok:#7BD192;--ok-bg:#16301F;--chip:#262B38}}
+:root[data-theme="dark"]{--bg:#12151D;--card:#1A1E29;--borda:#2C3242;--txt:#E7E5DF;--sut:#A3A29C;--serie:#D3B36E;--link:#8FB4E8;
+--crit:#FF8A80;--crit-bg:#3A1C1C;--aviso:#F2C46D;--aviso-bg:#3A2E14;--ok:#7BD192;--ok-bg:#16301F;--chip:#262B38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Arial,Helvetica,sans-serif}
+header{background:var(--marinho);color:#fff;padding:14px 16px;border-bottom:4px solid var(--ouro)}
+header b{color:var(--ouro);letter-spacing:.06em}header small{display:block;opacity:.8;margin-top:2px}
+main{max-width:1180px;margin:0 auto;padding-block:16px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-left:max(5vw,16px,env(safe-area-inset-left,0px))}*{min-width:0}body{overflow-x:clip}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:14px}
+.kpi span{color:var(--sut);font-size:13px}.kpi strong{display:block;font-size:28px;color:var(--txt);margin-top:2px}
+h2{font-size:17px;margin:22px 0 10px;color:var(--txt)}h2 em{font-style:normal;color:var(--sut);font-weight:normal;font-size:13px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.item{border-left:4px solid var(--borda);padding:8px 10px;margin:0 0 8px;background:var(--card);border-radius:6px;border:1px solid var(--borda);border-left-width:4px}
+.item.urg{border-left-color:var(--crit)}.item.aud{border-left-color:var(--ouro)}
+.item .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--sut)}
+.item .num{font-weight:bold;color:var(--txt);font-family:Consolas,monospace;font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--chip);color:var(--txt)}
+.tag.crit{background:var(--crit-bg);color:var(--crit);font-weight:bold}.tag.aviso{background:var(--aviso-bg);color:var(--aviso);font-weight:bold}.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.barra input,.barra select{padding:9px 10px;border:1px solid var(--borda);border-radius:8px;background:var(--card);color:var(--txt);font:inherit}
+.barra input{flex:1;min-width:200px}
+.abas{display:flex;gap:4px;border-bottom:2px solid var(--borda);margin:18px 0 12px;overflow-x:auto}
+.abas button{background:none;border:0;padding:10px 14px;font:inherit;color:var(--sut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.abas button.on{color:var(--txt);border-bottom-color:var(--ouro);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--borda);vertical-align:top}
+th{font-size:12px;color:var(--sut);text-transform:uppercase;letter-spacing:.04em}
+.tabwrap{overflow-x:auto;background:var(--card);border:1px solid var(--borda);border-radius:10px}
+tr.lin{cursor:pointer}tr.lin:hover td{background:var(--chip)}tr.det td{background:var(--bg)}
+.ev{margin:4px 0;font-size:13px}.ev b{font-family:Consolas,monospace;font-weight:normal;color:var(--sut)}
+svg text{fill:var(--sut);font-size:11px}.vazio{color:var(--sut);padding:12px}
+.nota{color:var(--sut);font-size:12px;margin-top:20px}
+.calnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.calnav button,.st button{border:1px solid var(--borda);background:var(--card);color:var(--txt);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.calnav button.on{background:var(--marinho);color:#fff;border-color:var(--marinho)}.calnav strong{margin:0 6px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{background:var(--card);border:1px solid var(--borda);border-radius:8px;min-height:110px;padding:6px;font-size:12px}
+.dia.hoje{border:2px solid var(--ouro)}.dia.fora{opacity:.45}.dia h4{margin:0 0 4px;font-size:12px;color:var(--sut);font-weight:normal}
+.dia.hoje h4{color:var(--txt);font-weight:bold}
+.ev2{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--aviso);background:var(--aviso-bg);color:var(--txt);border-radius:4px;padding:3px 5px;margin:0 0 4px;font:inherit;font-size:11.5px;cursor:pointer}
+.ev2.aud{border-left-color:var(--ouro);background:var(--chip)}.ev2.feito{border-left-color:var(--ok);background:var(--ok-bg);text-decoration:line-through}
+.ev2.nao{border-left-color:var(--crit);background:var(--crit-bg)}.ev2.venc{border-left-color:var(--crit)}
+.mes .dia{min-height:86px}.dsem{text-align:center;font-size:12px;color:var(--sut)}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.st button.sel-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok);font-weight:bold}
+.st button.sel-nao{background:var(--crit-bg);color:var(--crit);border-color:var(--crit);font-weight:bold}
+.item.feito{opacity:.7;border-left-color:var(--ok)}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.jgrid h3{margin:0 0 4px;font-size:15px}.jgrid .sub{color:var(--sut);font-size:12px;margin:0 0 10px}
+.bl{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:6px;align-items:center;font-size:13px;margin:0 0 6px}
+.bl .r{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl .v{text-align:right;font-variant-numeric:tabular-nums}
+.bl .t{background:var(--chip);border-radius:0 4px 4px 0;height:14px}.bl .b{background:var(--serie);height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.bl:hover .b{opacity:.8}
+@media(max-width:760px){.semana:not(.mes){grid-template-columns:1fr}.semana:not(.mes) .dia{min-height:0}.mes{gap:3px}.mes .dia{min-height:58px;padding:3px}.mes .ev2{font-size:0;padding:0;height:6px;margin:2px 0}.dsem{font-size:11px}}
+</style>
+<header><b>MARÇAL ADVOGADOS</b> · Painel de processos<small id="sub"></small></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+ <section><h2>Atenção agora <em>prazos e audiências (estimativa — conferir no PJe)</em></h2><div id="atencao"></div></section>
+ <section><h2>Publicações por semana</h2><div class="card" id="graf"></div></section>
+</div>
+<div class="abas" role="tablist">
+ <button class="on" data-aba="prazos">Prazos</button><button data-aba="pubs">Publicações (Aviso Urgente)</button><button data-aba="proc">Processos</button><button data-aba="jus">Jusbrasil</button><button data-aba="juri">Jurimetria</button>
+</div>
+<div class="barra" id="barra"><input id="busca" placeholder="Buscar por número, parte, vara, assunto…"><select id="trib"><option value="">Todos os tribunais</option></select></div>
+<div id="conteudo"><div class="card vazio">Carregando…</div></div>
+<p class="nota" id="sync"></p><p class="nota">Fontes: e-mails do Aviso Urgente (Control JUS, conta 045000) e alertas do Jusbrasil. O prazo final é estimado em dias úteis a partir da publicação, com o recesso de 20/12 a 20/01 (art. 775-A da CLT; art. 220 do CPC); feriados locais e suspensões avulsas não estão no cálculo, então confira sempre no PJe.</p>
+</main>
+<script>
+{
+const start=async()=>{
+let D;try{D=await (await fetch("dados.json")).json()}catch(e){document.querySelector("#conteudo").textContent="Não foi possível carregar os dados.";return}
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const br=s=>s?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4):"—";
+const hoje=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})(),dias=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const pdata=p=>p.data_disponibilizacao||p.data_envio||"";
+$("#sub").textContent="Dados atualizados até "+br(D.hoje);
+// KPIs
+const d30=new Date(hoje);d30.setDate(d30.getDate()-30);const L30=d30.toISOString().slice(0,10);
+const pend=D.pubs.filter(p=>p.vence&&p.vence>=hoje),auds=D.pubs.filter(p=>p.audiencia&&p.audiencia.slice(0,10)>=hoje);
+const k=[["Processos monitorados",D.proc.length],["Publicações nos últimos 30 dias",D.pubs.filter(p=>pdata(p)>=L30).length],
+["Prazos em curso",pend.length],["Audiências marcadas",auds.length],["Alertas Jusbrasil (30 dias)",D.jus.filter(j=>j.data>=L30).length]];
+$("#kpis").innerHTML=k.map(([a,b])=>`<div class="card kpi"><span>${a}</span><strong>${b}</strong></div>`).join("");
+// Atenção
+const at=[...pend.map(p=>({q:p.vence,p,t:"prazo"})),...auds.map(p=>({q:p.audiencia.slice(0,10),p,t:"aud"}))].sort((a,b)=>a.q<b.q?-1:1);
+$("#atencao").innerHTML=at.length?at.map(({q,p,t})=>{const r=dias(hoje,q);
+ const tg=t=="aud"?`<span class="tag aviso">Audiência ${br(q)} ${esc((p.audiencia||"").slice(11,16))}</span>`:`<span class="tag ${r<=3?"crit":"aviso"}">Vence ${br(q)} · ${r==0?"hoje":r==1?"amanhã":"em "+r+" dias"}</span>`;
+ return `<div class="item ${t=="aud"?"aud":"urg"}"><div class="top">${tg}<span class="num">${esc(p.processo)}</span><span>${esc(p.tribunal)} · ${esc(p.orgao)}</span></div><div>${esc(p.partes)}</div><div>${esc(p.resumo)}</div></div>`}).join(""):'<div class="card vazio">Nenhum prazo ou audiência identificado nas publicações.</div>';
+// Gráfico (uma série, sem legenda)
+(()=>{const S=D.semanas,W=420,H=190,m={l:28,r:8,t:10,b:28},max=Math.max(1,...S.map(s=>s.n)),
+ step=max<=5?1:max<=10?2:max<=25?5:10,top=Math.ceil(max/step)*step,bw=(W-m.l-m.r)/S.length,y=v=>m.t+(H-m.t-m.b)*(1-v/top);
+ let g="";for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--borda)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ S.forEach((s,i)=>{const x=m.l+i*bw+bw*.18,w=bw*.64,h=y(0)-y(s.n);
+  g+=`<g><title>Semana de ${br(s.ini)}: ${s.n} publicação(ões)</title><rect x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>${s.n?`<path d="M${x},${y(0)}v${-(h-4)}q0,-4 4,-4h${w-8}q4,0 4,4v${h-4}z" fill="var(--serie)"/>`:""}</g>`;
+  if(i%2==0||i==S.length-1)g+=`<text x="${m.l+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${s.ini.slice(8,10)}/${s.ini.slice(5,7)}</text>`;});
+ $("#graf").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Publicações por semana">${g}</svg>`;})();
+// Filtros
+const tribs=[...new Set([...D.proc.map(p=>p.tribunal),...D.pubs.map(p=>p.tribunal),...D.jus.map(j=>j.tribunal)].filter(Boolean))].sort();
+$("#trib").innerHTML+=tribs.map(t=>`<option>${esc(t)}</option>`).join("");
+let aba="prazos";const casa=o=>{const q=$("#busca").value.toLowerCase().trim(),t=$("#trib").value;
+ return(!t||o.tribunal==t)&&(!q||JSON.stringify(o).toLowerCase().includes(q)||JSON.stringify(o).replace(/\D/g,"").includes(q.replace(/\D/g,"")||"#"))};
+// ---------- PRAZOS: calendário + cumprido/não cumprido (salvo neste navegador) ----------
+const HJ=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+const ST_K="marcal_prazos_status";let ST={},DB=null;try{ST=JSON.parse(localStorage.getItem(ST_K)||"{}")}catch(e){}
+const hid=t=>{let h=5381,g=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h=(h*33^c)>>>0;g=(g*31+c)>>>0}return "p"+h.toString(36)+g.toString(36)};
+const sync=t=>{$("#sync").textContent=t};
+const salvaST=async(id,v)=>{
+ if(!DB){try{localStorage.setItem(ST_K,JSON.stringify(ST))}catch(e){}return}
+ const ref=DB.collection("prazos").doc(hid(id));
+ try{if(v)await ref.set({ref:id,status:v,em:Date.now()});else await ref.delete()}
+ catch(e){sync("Não foi possível salvar a marcação ("+(e&&e.code||"erro")+"). Você pode não ter permissão de edição.");}};
+const EVS=[];D.pubs.forEach(p=>{const base=p.processo+"|"+(p.resumo||"").slice(0,40);
+ if(p.vence)EVS.push({id:"p|"+base+"|"+p.vence,dia:p.vence,hora:"",t:"prazo",p});
+ if(p.audiencia)EVS.push({id:"a|"+base+"|"+p.audiencia,dia:p.audiencia.slice(0,10),hora:p.audiencia.slice(11,16),t:"aud",p});});
+EVS.sort((a,b)=>(a.dia+a.hora)<(b.dia+b.hora)?-1:1);
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addD=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return fmt(d)};
+const segunda=s=>{const d=new Date(s+"T12:00");return addD(s,-((d.getDay()+6)%7))};
+const DS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+let vis="semana",ref=HJ,aberto=null;
+const cls=e=>{const s=ST[e.id];return s=="ok"?"feito":s=="nao"?"nao":(e.dia<HJ&&e.t=="prazo"?"venc":"")+(e.t=="aud"?" aud":"")};
+const rotulo=e=>(e.t=="aud"?"🗓 Aud. "+e.hora+" · ":"⏰ ")+(e.p.partes||e.p.processo).split(/ x | × /i)[0].slice(0,38);
+function cartao(e){const s=ST[e.id]||"",r=dias(HJ,e.dia);
+ const quando=e.t=="aud"?`<span class="tag aviso">Audiência ${br(e.dia)} ${e.hora}</span>`:`<span class="tag ${s=="ok"?"ok":r<0||r<=2?"crit":"aviso"}">${s=="ok"?"Cumprido":"Vence "+br(e.dia)+(r<0?" · vencido há "+(-r)+" dia(s)":r==0?" · hoje":r==1?" · amanhã":" · em "+r+" dias")}</span>`;
+ return `<div class="item ${s=="ok"?"feito":e.t=="aud"?"aud":"urg"}"><div class="top">${quando}${e.p.prazo_dias&&e.t=="prazo"?`<span class="tag">${e.p.prazo_dias} dias</span>`:""}<span class="num">${esc(e.p.processo)}</span><span>${esc(e.p.tribunal)} · ${esc(e.p.orgao)}</span></div><div>${esc(e.p.partes)}</div><div>${esc(e.p.resumo)}</div>
+ <div class="st"><button data-st="ok" data-id="${esc(e.id)}" class="${s=="ok"?"sel-ok":""}">✓ Cumprido</button><button data-st="nao" data-id="${esc(e.id)}" class="${s=="nao"?"sel-nao":""}">✗ Não cumprido</button>${s?`<button data-st="" data-id="${esc(e.id)}">Limpar</button>`:""}</div></div>`}
+function grade(ini,n,mes){let h=mes?DS.map(d=>`<div class="dsem">${d}</div>`).join(""):"";
+ for(let i=0;i<n;i++){const d=addD(ini,i),L=EVS.filter(e=>e.dia==d&&casa(e.p)),dt=new Date(d+"T12:00");
+  h+=`<div class="dia ${d==HJ?"hoje":""} ${mes&&d.slice(5,7)!=ref.slice(5,7)?"fora":""}"><h4>${mes?dt.getDate():DS[i%7]+" "+br(d).slice(0,5)}${d==HJ?" · hoje":""}</h4>${L.map(e=>`<button class="ev2 ${cls(e)}" data-abre="${esc(e.id)}" title="${esc(e.p.processo+" — "+e.p.resumo)}">${esc(rotulo(e))}</button>`).join("")}</div>`}
+ return `<div class="semana ${mes?"mes":""}">${h}</div>`}
+function renderPrazos(){
+ const hoje=EVS.filter(e=>e.dia==HJ&&casa(e.p)),atras=EVS.filter(e=>e.dia<HJ&&e.t=="prazo"&&!ST[e.id]&&casa(e.p));
+ let ini,n,tit;if(vis=="semana"){ini=segunda(ref);n=7;tit="Semana de "+br(ini).slice(0,5)+" a "+br(addD(ini,6))}
+ else{const p=ref.slice(0,8)+"01";ini=segunda(p);const fim=addD(ref.slice(0,8)+"01",40).slice(0,8)+"01";n=Math.ceil(dias(ini,fim)/7)*7;const dt=new Date(p+"T12:00");tit=MS[dt.getMonth()]+" de "+dt.getFullYear()}
+ const sem=EVS.filter(e=>{const a=segunda(ref);return e.dia>=a&&e.dia<=addD(a,6)&&casa(e.p)});
+ const lista=vis=="semana"?sem:EVS.filter(e=>e.dia.slice(0,7)==ref.slice(0,7)&&casa(e.p));
+ const ok=lista.filter(e=>ST[e.id]=="ok").length,nao=lista.filter(e=>ST[e.id]=="nao").length;
+ return `<h2>Hoje · ${br(HJ)}</h2>${hoje.length?hoje.map(cartao).join(""):'<div class="card vazio">Nenhum prazo ou audiência para hoje.</div>'}
+
+ <h2>Calendário</h2><div class="calnav"><button data-nav="-1">◀</button><button data-nav="0">Hoje</button><button data-nav="1">▶</button><strong>${tit}</strong>
+ <button data-vis="semana" class="${vis=="semana"?"on":""}">Semana</button><button data-vis="mes" class="${vis=="mes"?"on":""}">Mês</button>
+ <span class="tag ok">${ok} cumprido(s)</span><span class="tag crit">${nao} não cumprido(s)</span><span class="tag">${lista.length-ok-nao} em aberto</span><button data-csv="1">Baixar controle (planilha)</button></div>
+ ${grade(ini,n,vis=="mes")}<div id="det">${aberto?(EVS.filter(e=>e.id==aberto).map(cartao).join("")):""}</div>
+ <h2>${vis=="semana"?"Prazos da semana":"Prazos do mês"}</h2>${lista.length?lista.map(cartao).join(""):'<div class="card vazio">Nada neste período.</div>'}
+ ${atras.length?`<details style="margin-top:18px"><summary style="cursor:pointer"><b>Vencidos sem marcação (${atras.length})</b> <span style="color:var(--sut)">— toque para abrir e marcar se foram cumpridos</span></summary>${atras.map(cartao).join("")}</details>`:""}
+ <p class="nota">A marcação de cumprido/não cumprido fica salva neste navegador e neste aparelho. Use "Baixar controle" para guardar uma cópia.</p>`}
+function csv(){const l=[["Data","Hora","Tipo","Processo","Tribunal","Órgão","Partes","Resumo","Situação"]];
+ EVS.forEach(e=>l.push([br(e.dia),e.hora,e.t=="aud"?"Audiência":"Prazo",e.p.processo,e.p.tribunal,e.p.orgao,e.p.partes,e.p.resumo,ST[e.id]=="ok"?"Cumprido":ST[e.id]=="nao"?"Não cumprido":(e.dia<HJ?"Vencido sem marcação":"Em aberto")]));
+ const t="\ufeff"+l.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ claude.use("downloads").then(d=>{if(!d){sync("Download indisponível neste aparelho.");return}return d.save({filename:"controle_prazos_"+HJ+".csv",data:new Blob([t],{type:"text/csv"})})}).catch(()=>{})}
+
+// ---------- JURIMETRIA ----------
+const anoCNJ=n=>{const m=String(n||"").match(/^\d{7}-\d{2}\.(\d{4})\./);return m?+m[1]:null};
+const desfecho=r=>{r=(r||"").toLowerCase();
+ if(/homolog\w*\s+(o\s+)?acordo/.test(r))return "Acordo homologado";
+ if(/embargos de declara/.test(r))return "Embargos de declaração";
+ if(/parcial|procedentes? em parte|procedência parcial/.test(r))return "Procedência parcial";
+ if(/improceden/.test(r))return "Improcedência";
+ if(/procedente|procedência/.test(r))return "Procedência";
+ if(/negou(-lhes)? provimento|nega(-lhes)? provimento/.test(r))return "Recurso desprovido";
+ if(/deu(-lhe)? provimento|dá(-lhe)? provimento/.test(r))return "Recurso provido";
+ if(/extin|quita|satisf|pagamento/.test(r))return "Extinção / satisfação";
+ return "Outros"};
+const conta=(arr,f)=>{const m={};arr.forEach(x=>{const k=f(x);if(k!=null&&k!=="")m[k]=(m[k]||0)+1});return Object.entries(m)};
+const barras=(L,un)=>{if(!L.length)return '<div class="vazio">Sem dados no filtro atual.</div>';const mx=Math.max(...L.map(x=>x[1]));
+ return L.map(([r,n])=>`<div class="bl" title="${esc(r)}: ${n} ${un}"><span class="r">${esc(r)}</span><span class="t"><span class="b" style="display:block;width:${(n/mx*100).toFixed(1)}%"></span></span><span class="v">${n}</span></div>`).join("")};
+function renderJuri(){
+ const P=D.proc.filter(casa),PU=D.pubs.filter(casa),anos=P.map(p=>anoCNJ(p.processo)).filter(Boolean),ano=+HJ.slice(0,4);
+ const idade=anos.length?(anos.reduce((s,a)=>s+(ano-a),0)/anos.length):0;
+ const lim=addD(HJ,-60),parados=P.filter(p=>p.ultimo&&p.ultimo<lim).sort((a,b)=>a.ultimo<b.ultimo?-1:1);
+ const venc=EVS.filter(e=>e.t=="prazo"&&e.dia<HJ&&casa(e.p)),ok=venc.filter(e=>ST[e.id]=="ok").length,nao=venc.filter(e=>ST[e.id]=="nao").length,sem=venc.length-ok-nao;
+ const taxa=ok+nao?Math.round(ok/(ok+nao)*100)+"%":"—";
+ const dec=PU.filter(p=>p.tipo=="Sentença"||p.tipo=="Acórdão");
+ const ord=L=>L.sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+ const kp=[["Processos no filtro",P.length],["Idade média do acervo",idade?idade.toFixed(1).replace(".",",")+" anos":"—"],["Sem movimentação há +60 dias",parados.length],["Prazos vencidos cumpridos",taxa+(sem?` <small style="font-size:13px;color:var(--sut)">(${sem} sem marcação)</small>`:"")]];
+ const card=(t,s,c)=>`<div class="card"><h3>${t}</h3><p class="sub">${s}</p>${c}</div>`;
+ return `<div class="kpis">${kp.map(([a,b])=>`<div class="card kpi"><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>
+ <div class="jgrid">
+ ${card("Desfecho das decisões de mérito",dec.length+" sentenças/acórdãos publicados no período, classificados pelo resumo",barras(ord(conta(dec,p=>desfecho(p.resumo))),"decisão(ões)"))}
+ ${card("Processos por tribunal",P.length+" processos",barras(ord(conta(P,p=>p.tribunal)),"processo(s)"))}
+ ${card("Ano de ajuizamento",'Extraído do número CNJ (campo AAAA)',barras(conta(P,p=>anoCNJ(p.processo)).sort((a,b)=>a[0]-b[0]),"processo(s)"))}
+ ${card("Atos publicados por tipo",PU.length+" publicações",barras(ord(conta(PU,p=>p.tipo)),"publicação(ões)"))}
+ ${card("Órgãos com mais publicações","8 maiores",barras(ord(conta(PU,p=>p.orgao)).slice(0,8),"publicação(ões)"))}
+ ${card("Extensão dos prazos","Prazos identificados nas publicações, em dias úteis",barras(conta(PU.filter(p=>p.prazo_dias),p=>p.prazo_dias+" dias").sort((a,b)=>parseInt(a[0])-parseInt(b[0])),"prazo(s)"))}
+ </div>
+ <h2>Processos sem movimentação há mais de 60 dias <em>${parados.length} — candidatos a impulso oficial, pedido de prosseguimento ou revisão de arquivamento</em></h2>
+ ${parados.length?`<div class="tabwrap"><table><tr><th>Processo</th><th>Partes</th><th>Tribunal</th><th>Última movimentação</th><th>Dias parado</th></tr>${parados.map(p=>`<tr><td style="font-family:Consolas,monospace;white-space:nowrap">${esc(p.processo)}</td><td>${esc(p.partes)}</td><td>${esc(p.tribunal)}</td><td>${br(p.ultimo)}</td><td>${dias(p.ultimo,HJ)}</td></tr>`).join("")}</table></div>`:'<div class="card vazio">Nenhum processo parado há mais de 60 dias no filtro atual.</div>'}
+ <p class="nota">Base: publicações captadas pelo Aviso Urgente e alertas do Jusbrasil desde ${br((D.semanas[0]||{}).ini)}; não é o acervo completo do escritório, e processos sem publicação recente podem não constar. O desfecho é classificado automaticamente pelo texto do resumo e não indica, por si, êxito do cliente (o polo representado não consta da base). A taxa de cumprimento usa apenas as marcações feitas na aba Prazos.</p>`}
+function render(){let h="";
+ if(aba=="prazos"){$("#conteudo").innerHTML=renderPrazos();
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const v=b.dataset.st,id=b.dataset.id;if(v)ST[id]=v;else delete ST[id];salvaST(id,v);render()});
+  document.querySelectorAll("[data-abre]").forEach(b=>b.onclick=()=>{aberto=aberto==b.dataset.abre?null:b.dataset.abre;render();$("#det").scrollIntoView({block:"nearest"})});
+  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{const v=+b.dataset.nav;if(!v)ref=HJ;else if(vis=="semana")ref=addD(ref,7*v);else{const d=new Date(ref.slice(0,8)+"15T12:00");d.setMonth(d.getMonth()+v);ref=fmt(d)}render()});
+  document.querySelectorAll("[data-vis]").forEach(b=>b.onclick=()=>{vis=b.dataset.vis;render()});
+  document.querySelector("[data-csv]").onclick=csv;return}
+ if(aba=="pubs"){const L=D.pubs.filter(casa).sort((a,b)=>pdata(a)<pdata(b)?1:-1);
+  h=L.length?L.map(p=>`<div class="item ${p.urgente?"urg":""}"><div class="top"><span>${br(pdata(p))}</span><span class="tag">${esc(p.tipo)}</span>${p.urgente?'<span class="tag crit">Exige ação</span>':""}${p.vence?`<span class="tag aviso">Prazo ${p.prazo_dias} dias · vence ${br(p.vence)}</span>`:""}${p.audiencia?`<span class="tag aviso">Audiência ${br(p.audiencia.slice(0,10))} ${esc(p.audiencia.slice(11,16))}</span>`:""}<span class="num">${esc(p.processo)}</span><span>${esc(p.tribunal)} · ${esc(p.orgao)}</span></div><div>${esc(p.partes)}</div><div>${esc(p.resumo)}</div></div>`).join(""):'<div class="card vazio">Nada encontrado.</div>';}
+ else if(aba=="proc"){const L=D.proc.filter(casa);
+  h=`<div class="tabwrap"><table><tr><th>Processo</th><th>Partes</th><th>Tribunal</th><th>Última movimentação</th><th>Fontes</th></tr>`+L.map((p,i)=>`<tr class="lin" data-i="${i}"><td class="num" style="font-family:Consolas,monospace;white-space:nowrap">${esc(p.processo)}</td><td>${esc(p.partes)}${p.assuntos?`<br><small style="color:var(--sut)">${esc(p.assuntos)}</small>`:""}</td><td>${esc(p.tribunal)}${p.fase?`<br><span class="tag">${esc(p.fase)}</span>`:""}</td><td><b style="font-weight:normal;color:var(--sut)">${br(p.ultimo)}</b><br>${esc((p.eventos[0]||{}).texto||"").slice(0,140)}</td><td>${p.fontes.map(f=>`<span class="tag">${esc(f)}</span>`).join(" ")}</td></tr><tr class="det" hidden><td colspan="5">${p.orgao?`<div><b>Órgão:</b> ${esc(p.orgao)}</div>`:""}${p.eventos.map(e=>`<div class="ev"><b>${br(e.data)}</b> · <span class="tag">${esc(e.fonte)}</span> ${esc(e.texto)}</div>`).join("")}</td></tr>`).join("")+`</table></div><p class="nota">Toque na linha para ver o histórico do processo.</p>`;}
+ else if(aba=="juri"){h=renderJuri()}
+ else{const L=D.jus.filter(casa).sort((a,b)=>a.data<b.data?1:-1);
+  h=L.length?L.map(j=>`<div class="item"><div class="top"><span>${br(j.data)}</span><span class="tag">${esc(j.tipo)}</span><span class="num">${esc(j.processo||"")}</span><span>${esc(j.tribunal)}</span></div><div>${esc(j.partes)}</div><div>${esc(j.resumo)}</div></div>`).join(""):'<div class="card vazio">Nada encontrado.</div>';}
+ $("#conteudo").innerHTML=h;
+ document.querySelectorAll("tr.lin").forEach(r=>r.onclick=()=>{const d=r.nextElementSibling;d.hidden=!d.hidden});}
+document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".abas button").forEach(x=>x.classList.remove("on"));b.classList.add("on");aba=b.dataset.aba;render()});
+$("#busca").oninput=render;$("#trib").onchange=render;render();
+sync("Marcações salvas apenas neste aparelho até conectar…");
+claude.use("db").then(db=>{if(!db){sync("Marcações salvas apenas neste aparelho (entre com sua conta para compartilhar).");return}
+ DB=db;let ok=false;const t=setTimeout(()=>{if(!ok)sync("Sem resposta do servidor; tentando de novo…")},10000);
+ db.collection("prazos").onSnapshot(snap=>{ok=true;clearTimeout(t);const n={};snap.docs.forEach(d=>{const x=d.data();if(x&&typeof x.ref=="string"&&(x.status=="ok"||x.status=="nao"))n[x.ref]=x.status});
+  if(!snap.metadata.fromCache){ST=n;sync("Marcações sincronizadas: aparecem iguais para todos com acesso a esta página.")}else ST=Object.assign({},ST,n);render()},
+  e=>{sync("Falha ao sincronizar ("+(e&&e.code||"erro")+").")})}).catch(()=>{});
+};
+start();
+}
+</script>
+
+</body></html>
