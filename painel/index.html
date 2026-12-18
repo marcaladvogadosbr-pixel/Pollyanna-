@@ -2,7 +2,7 @@
 <title>Painel de prazos e processos</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
-<meta name="claude:search" content="Painel de acompanhamento de um escritório de advocacia trabalhista com menu lateral: prazos do dia, calendário semanal e mensal com marcação de cumprido, controle de honorários com cobranças e divisão percentual entre as advogadas, publicações, processos, alertas e jurimetria do acervo. Lembra uma agenda de prazos somada a um livro-caixa de honorários.">
+<meta name="claude:search" content="Painel de acompanhamento de um escritório de advocacia trabalhista com menu lateral: prazos do dia, calendário semanal e mensal com marcação de cumprido, lista de petições pendentes por etapa, controle de honorários com cobranças e divisão percentual entre as advogadas, publicações, processos, alertas e jurimetria do acervo, registro de decisões e acordos e leitura de documentos por IA. Lembra uma agenda de prazos somada a um livro-caixa de honorários.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{--bg:#F6F4EF;--card:#fff;--borda:#E4DFD3;--txt:#1E2230;--sut:#6B6A66;--marinho:#0E1A2E;--ouro:#B8893F;--serie:#0E1A2E;--grafite:#464343;--link:#1F4E8C;
@@ -104,10 +104,13 @@ td.r,th.r{text-align:right;white-space:nowrap}.hon td{font-size:13.5px}
 <nav class="abas" role="tablist" aria-label="Seções">
  <button data-aba="inicio">Início</button>
  <button class="on" data-aba="prazos">Prazos<span class="bdg" id="b_prazos"></span></button>
+ <button data-aba="pec">Petições pendentes<span class="bdg" id="b_pec"></span></button>
  <button data-aba="hon">Honorários<span class="bdg" id="b_hon"></span></button>
  <button data-aba="pubs">Publicações</button>
  <button data-aba="proc">Processos</button>
  <button data-aba="jus">Jusbrasil</button>
+ <button data-aba="dec">Decisões e acordos</button>
+ <button data-aba="ler">Ler documento</button>
  <button data-aba="juri">Jurimetria</button>
 </nav>
 <main>
@@ -182,7 +185,7 @@ const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const addD=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return fmt(d)};
 const segunda=s=>{const d=new Date(s+"T12:00");return addD(s,-((d.getDay()+6)%7))};
 const DS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-let vis="semana",ref=HJ,aberto=null;
+let vis="semana",ref=HJ,aberto=null,PER=[],PERN="";
 const utilJ=s=>{const d=new Date(s+"T12:00"),w=d.getDay(),m=d.getMonth()+1,dd=d.getDate();return w>0&&w<6&&!((m==12&&dd>=20)||(m==1&&dd<=20))};
 const meta=s=>{let d=s,n=0;while(n<2){d=addD(d,-1);if(utilJ(d))n++}return d};
 const salvaFL=async(id,patch)=>{FL[id]=Object.assign({},FL[id]||{},patch,{ref:id,em:Date.now()});montaEVS();render();
@@ -220,21 +223,22 @@ function renderPrazos(){
  else{const p=ref.slice(0,8)+"01";ini=segunda(p);const fim=addD(ref.slice(0,8)+"01",40).slice(0,8)+"01";n=Math.ceil(dias(ini,fim)/7)*7;const dt=new Date(p+"T12:00");tit=MS[dt.getMonth()]+" de "+dt.getFullYear()}
  const sem=EVS.filter(e=>{const a=segunda(ref);return e.dia>=a&&e.dia<=addD(a,6)&&casa(e.p)});
  const lista=vis=="semana"?sem:EVS.filter(e=>e.dia.slice(0,7)==ref.slice(0,7)&&casa(e.p));
+ PER=lista.filter(e=>e.t=="prazo");PERN="prazos_"+(vis=="semana"?"semana_"+segunda(ref):ref.slice(0,7));
  const ok=lista.filter(e=>ST[e.id]=="ok").length,nao=lista.filter(e=>ST[e.id]=="nao").length;
  return `<h2>Hoje · ${br(HJ)}</h2>${hoje.length?hoje.map(cartao).join(""):'<div class="card vazio">Nenhum prazo ou audiência para hoje.</div>'}
 
  <h2>Calendário</h2><div class="calnav"><button data-nav="-1">◀</button><button data-nav="0">Hoje</button><button data-nav="1">▶</button><strong>${tit}</strong>
  <button data-vis="semana" class="${vis=="semana"?"on":""}">Semana</button><button data-vis="mes" class="${vis=="mes"?"on":""}">Mês</button>
- <span class="tag ok">${ok} cumprido(s)</span><span class="tag crit">${nao} não cumprido(s)</span><span class="tag">${lista.length-ok-nao} em aberto</span><button data-csv="1">Baixar controle (planilha)</button></div>
+ <span class="tag ok">${ok} cumprido(s)</span><span class="tag crit">${nao} não cumprido(s)</span><span class="tag">${lista.length-ok-nao} em aberto</span><button data-csv="1">Baixar controle (planilha)</button><button data-csvp="1">Baixar prazos ${vis=="semana"?"da semana":"do mês"} (planilha)</button></div>
  ${grade(ini,n,vis=="mes")}<div id="det">${aberto?(EVS.filter(e=>e.id==aberto).map(cartao).join("")):""}</div>
  ${kanban()}
  <h2>${vis=="semana"?"Agenda da semana":"Agenda do mês"} <em>prazos das publicações, possíveis prazos e audiências</em></h2>${lista.length?lista.map(cartao).join(""):'<div class="card vazio">Nada neste período.</div>'}
  ${atras.length?`<details style="margin-top:18px"><summary style="cursor:pointer"><b>Vencidos sem marcação (${atras.length})</b> <span style="color:var(--sut)">— toque para abrir e marcar se foram cumpridos</span></summary>${atras.map(cartao).join("")}</details>`:""}
  <p class="nota">A marcação de cumprido/não cumprido fica salva na página e aparece igual para todos com acesso de edição. Use "Baixar controle" para guardar uma cópia.</p>`}
-function csv(){const l=[["Data","Hora","Tipo","Processo","Tribunal","Órgão","Partes","Resumo","Peça / base legal (possível prazo)","Etapa","Responsável","Situação"]];
- EVS.forEach(e=>l.push([br(e.dia),e.hora,e.t=="aud"?"Audiência":e.pend?"Possível prazo (a confirmar)":e.sug?"Prazo legal (confirmado)":"Prazo",e.p.processo,e.p.tribunal,e.p.orgao,e.p.partes,e.p.resumo,e.sug?e.p.sug.peca+" — "+e.p.sug.base:"",e.t=="prazo"?e.etapa:"",e.f.resp||"",ST[e.id]=="ok"?"Cumprido":ST[e.id]=="nao"?"Não cumprido":(e.dia<HJ?"Vencido sem marcação":"Em aberto")]));
+function csv(LL,nome){LL=LL||EVS;const l=[["Data","Hora","Tipo","Processo","Tribunal","Órgão","Partes","Resumo","Peça / base legal (possível prazo)","Etapa","Responsável","Situação"]];
+ LL.forEach(e=>l.push([br(e.dia),e.hora,e.t=="aud"?"Audiência":e.pend?"Possível prazo (a confirmar)":e.sug?"Prazo legal (confirmado)":"Prazo",e.p.processo,e.p.tribunal,e.p.orgao,e.p.partes,e.p.resumo,e.sug?e.p.sug.peca+" — "+e.p.sug.base:"",e.t=="prazo"?e.etapa:"",e.f.resp||"",ST[e.id]=="ok"?"Cumprido":ST[e.id]=="nao"?"Não cumprido":(e.dia<HJ?"Vencido sem marcação":"Em aberto")]));
  const t="\ufeff"+l.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
- claude.use("downloads").then(d=>{if(!d){sync("Download indisponível neste aparelho.");return}return d.save({filename:"controle_prazos_"+HJ+".csv",data:new Blob([t],{type:"text/csv"})})}).catch(()=>{})}
+ claude.use("downloads").then(d=>{if(!d){sync("Download indisponível neste aparelho.");return}return d.save({filename:(nome||"controle_prazos_"+HJ)+".csv",data:new Blob([t],{type:"text/csv"})})}).catch(()=>{})}
 // ---------- JURIMETRIA ----------
 const anoCNJ=n=>{const m=String(n||"").match(/^\d{7}-\d{2}\.(\d{4})\./);return m?+m[1]:null};
 const desfecho=r=>{r=(r||"").toLowerCase();
@@ -279,10 +283,10 @@ const num=v=>{v=String(v??"").trim();if(v.includes(","))v=v.replace(/\./g,"").re
 const cents=v=>Math.round(v*100)/100;
 const part=(c,q)=>{const v=+q.valor||0;return{P:cents(v*(+c.pct_pollyanna||0)/100),G:cents(v*(+c.pct_gabrielly||0)/100),O:cents(v*(+c.pct_outro||0)/100)}};
 const addM=(s,n)=>{const[y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1+n,1);const ult=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d,ult));return fmt(t)};
-function honStats(){const S={tot:0,rec:0,aber:0,atr:0,P:[0,0],G:[0,0,0],O:[0,0]};
+function honStats(){const S={tot:0,rec:0,aber:0,atr:0,np:0,rep:0,bruto:0,P:[0,0],G:[0,0,0],O:[0,0]};
  Object.values(HON).forEach(c=>S.tot+=+c.valor_total||0);
  Object.values(COB).forEach(q=>{const c=HON[q.caso];if(!c)return;const p=part(c,q),r=q.status=="recebido";
-  if(r){S.rec+=+q.valor;S.P[0]+=p.P;S.G[0]+=p.G;S.O[0]+=p.O;if(!q.gab_pago)S.G[2]+=p.G}else{S.aber+=+q.valor;S.P[1]+=p.P;S.G[1]+=p.G;S.O[1]+=p.O;if(q.vencimento&&q.vencimento<HJ)S.atr+=+q.valor}});return S}
+  if(r){S.rec+=+q.valor;S.bruto+=(+q.valor_bruto||+q.valor||0);S.rep+=(+q.repasse_cliente||0);S.P[0]+=p.P;S.G[0]+=p.G;S.O[0]+=p.O;if(!q.gab_pago)S.G[2]+=p.G}else{S.aber+=+q.valor;S.np++;S.P[1]+=p.P;S.G[1]+=p.G;S.O[1]+=p.O;if(q.vencimento&&q.vencimento<HJ)S.atr+=+q.valor}});return S}
 function formHon(){const c=hEdit?HON[hEdit]:{};const pros=D.proc.map(p=>`<option value="${esc(p.processo)}">${esc(p.partes)}</option>`).join("");
  return `<div class="card" style="margin:0 0 14px"><h2 style="margin-top:0">${hEdit?"Editar honorário":"Novo honorário"}</h2>
  <form class="hf" id="hf">
@@ -315,6 +319,7 @@ function renderHon(){
  <div class="hk"><div class="card kpi socio"><span>Pollyanna</span><strong>${brl(S.P[0])}</strong><small>recebido · a receber ${brl(S.P[1])}</small></div>
  <div class="card kpi socio g"><span>Gabrielly</span><strong>${brl(S.G[0])}</strong><small>recebido · a receber ${brl(S.G[1])}</small><small>Repasse a pagar à Gabrielly: <b style="color:var(--txt)">${brl(S.G[2])}</b></small></div>
  ${S.O[0]||S.O[1]?`<div class="card kpi socio"><span>Outros participantes</span><strong>${brl(S.O[0])}</strong><small>recebido · a receber ${brl(S.O[1])}</small></div>`:""}</div>
+ <div class="hk"><div class="card kpi"><span>Parcelas pendentes</span><strong>${S.np}</strong></div><div class="card kpi"><span>Repassado a clientes</span><strong>${brl(S.rep)}</strong></div><div class="card kpi"><span>Bruto que passou pelo escritório</span><strong>${brl(S.bruto)}</strong></div></div>
  ${hMsg?`<div class="card" style="margin-bottom:10px">${esc(hMsg)}</div>`:""}
  ${hForm?formHon():`<p><button class="bt" id="h_novo">+ Lançar honorário</button></p>`}`;
  // cobranças
@@ -338,10 +343,10 @@ function renderHon(){
   <td class="r">${brl(rec)}</td><td class="r">${brl(ab)}${Math.abs(rec+ab-(+c.valor_total||0))>.05&&n?`<br><small style="color:var(--aviso)">parcelas ≠ total</small>`:""}</td>
   <td><button class="bt2" data-ce="${esc(id)}">Editar</button> <button class="bt2" data-cp="${esc(id)}">+ Parcela</button> <button class="bt2 del" data-cd="${esc(id)}">Excluir</button></td></tr>`}).join("")||`<tr><td colspan="7" class="vazio">Nenhum honorário lançado.</td></tr>`}</tbody></table></div>`;
  // resumo mensal
- const M={};Object.values(COB).forEach(x=>{const c=HON[x.caso];if(!c||x.status!="recebido")return;const k=(x.data_recebimento||x.vencimento||"").slice(0,7);if(!k)return;const p=part(c,x);M[k]=M[k]||{t:0,P:0,G:0,O:0,gp:0};M[k].t+=+x.valor;M[k].P+=p.P;M[k].G+=p.G;M[k].O+=p.O;if(!x.gab_pago)M[k].gp+=p.G});
+ const M={};Object.values(COB).forEach(x=>{const c=HON[x.caso];if(!c)return;const rc=x.status=="recebido";const k=((rc?(x.data_recebimento||x.vencimento):x.vencimento)||"").slice(0,7);if(!k)return;M[k]=M[k]||{t:0,P:0,G:0,O:0,gp:0,a:0};if(!rc){M[k].a+=(+x.valor||0);return}const p=part(c,x);M[k].t+=+x.valor;M[k].P+=p.P;M[k].G+=p.G;M[k].O+=p.O;if(!x.gab_pago)M[k].gp+=p.G});
  const ks=Object.keys(M).sort().reverse();
- h+=`<h2>Recebimentos por mês</h2><div class="tabwrap"><table class="hon stack"><thead><tr><th>Mês</th><th class="r">Recebido</th><th class="r">Pollyanna</th><th class="r">Gabrielly</th><th class="r">Outros</th><th class="r">Gabrielly a repassar</th></tr></thead><tbody>
- ${ks.map(k=>`<tr><td>${MS[+k.slice(5,7)-1]} ${k.slice(0,4)}</td><td class="r">${brl(M[k].t)}</td><td class="r">${brl(M[k].P)}</td><td class="r">${brl(M[k].G)}</td><td class="r">${brl(M[k].O)}</td><td class="r">${M[k].gp>.004?`<b style="color:var(--crit)">${brl(M[k].gp)}</b>`:"—"}</td></tr>`).join("")||`<tr><td colspan="6" class="vazio">Sem recebimentos.</td></tr>`}</tbody></table></div>
+ h+=`<h2>Recebimentos por mês e previsão</h2><div class="tabwrap"><table class="hon stack"><thead><tr><th>Mês</th><th class="r">Recebido</th><th class="r">Pollyanna</th><th class="r">Gabrielly</th><th class="r">Outros</th><th class="r">Gabrielly a repassar</th><th class="r">A receber no mês</th></tr></thead><tbody>
+ ${ks.map(k=>`<tr><td>${MS[+k.slice(5,7)-1]} ${k.slice(0,4)}</td><td class="r">${brl(M[k].t)}</td><td class="r">${brl(M[k].P)}</td><td class="r">${brl(M[k].G)}</td><td class="r">${brl(M[k].O)}</td><td class="r">${M[k].gp>.004?`<b style="color:var(--crit)">${brl(M[k].gp)}</b>`:"—"}</td><td class="r">${M[k].a>.004?brl(M[k].a):"—"}</td></tr>`).join("")||`<tr><td colspan="7" class="vazio">Sem recebimentos.</td></tr>`}${ks.length?(()=>{const T=ks.reduce((s,k)=>{for(const f of ["t","P","G","O","gp","a"])s[f]+=M[k][f];return s},{t:0,P:0,G:0,O:0,gp:0,a:0});return `<tr style="font-weight:700"><td>Total</td><td class="r">${brl(T.t)}</td><td class="r">${brl(T.P)}</td><td class="r">${brl(T.G)}</td><td class="r">${brl(T.O)}</td><td class="r">${T.gp>.004?brl(T.gp):"—"}</td><td class="r">${brl(T.a)}</td></tr>`})():""}</tbody></table></div>
  <p class="nota">A divisão de cada parcela segue os % do caso. Valores e percentuais podem ser corrigidos a qualquer momento: em "Editar" (caso) ou direto no valor da parcela. Tudo fica salvo para todos com acesso de edição.</p>`;
  return h}
 const erroHon=e=>{hMsg="Não foi possível salvar ("+(e&&e.code||"erro")+"). Confira se você tem acesso de edição.";render()};
@@ -375,13 +380,249 @@ function ligaHon(){const Q=s=>document.querySelectorAll(s);
   hForm=false;hEdit=null;render()}catch(e){btn.disabled=false;erroHon(e)}};}
 let PV="semana",PR=D.hoje,PI="",PF="";try{PV=localStorage.getItem("pubs_vis")||"semana"}catch(e){}
 const guardaPV=()=>{try{localStorage.setItem("pubs_vis",PV)}catch(e){}};
-const TIT={inicio:"Início",prazos:"Prazos",hon:"Honorários",pubs:"Publicações (Aviso Urgente)",proc:"Processos",jus:"Alertas do Jusbrasil",juri:"Jurimetria"};
+// ---------- DECISÕES E ACORDOS (banco compartilhado: coleção "decisoes") ----------
+let DEC={},DSUG=[],dFiltro="todas",dEdit=null,dForm=false,dPre=null,dMsg="";
+const D_TIPOS=["Sentença","Acórdão","Decisão interlocutória","Acordo","Outro"],D_RES=["Procedência","Procedência parcial","Improcedência","Acordo homologado","Recurso provido","Recurso desprovido","Embargos de declaração","Extinção / satisfação","Outros"],D_EXITO=["A classificar","Favorável","Parcialmente favorável","Desfavorável"],D_POLO=["","Reclamante","Reclamada","Autor","Réu","Exequente","Executado","Terceiro"];
+const ehAcordo=d=>d.tipo=="Acordo"||d.resultado=="Acordo homologado";
+const dtPub=p=>p.data_disponibilizacao||p.data_envio||"";
+const pubKey=p=>[p.processo,dtPub(p),p.tipo,(p.resumo||"").slice(0,24)].join("|");
+const pubSug=()=>{const reg=new Set(Object.values(DEC).map(d=>d.pub).filter(Boolean));return D.pubs.filter(p=>p.processo&&(p.tipo=="Sentença"||p.tipo=="Acórdão"||/homolog\w*\s+(o\s+)?acordo/i.test(p.resumo||""))&&!reg.has(pubKey(p))).sort((a,b)=>dtPub(a)<dtPub(b)?1:-1)};
+const preDePub=p=>{const res=desfecho(p.resumo),ac=res=="Acordo homologado",m=String(p.resumo||"").match(/R\$\s?([\d.]+,\d{2})/);return{tipo:ac?"Acordo":p.tipo=="Decisão"?"Decisão interlocutória":p.tipo=="Acórdão"?"Acórdão":"Sentença",processo:p.processo,partes:p.partes||"",tribunal:p.tribunal||"",orgao:p.orgao||"",data:dtPub(p),resultado:res,valor:ac&&m?num(m[1]):0,obs:p.resumo||"",pub:pubKey(p)}};
+function decStats(L){const S={n:L.length,f:0,p:0,d:0,a:0,av:0,pc:[]};L.forEach(d=>{if(d.exito=="Favorável")S.f++;else if(d.exito=="Parcialmente favorável")S.p++;else if(d.exito=="Desfavorável")S.d++;if(ehAcordo(d)){S.a++;S.av+=+d.valor||0;if(+d.valor_pedido>0&&+d.valor>0)S.pc.push(+d.valor/+d.valor_pedido)}});return S}
+function formDec(){const c=dEdit?(DEC[dEdit]||{}):(dPre||{});
+ const op=(arr,v)=>arr.map(t=>`<option ${v==t?"selected":""}>${esc(t)}</option>`).join("");
+ const pros=D.proc.map(p=>`<option value="${esc(p.processo)}">${esc(p.partes)}</option>`).join("");
+ const vl=x=>x?String(x).replace(".",","):"";
+ return `<div class="card" style="margin:0 0 14px"><h2 style="margin-top:0">${dEdit?"Editar registro":"Novo registro"}</h2>
+ <form class="hf" id="df">
+ <label>Tipo<select id="d_tipo">${op(D_TIPOS,c.tipo||"Sentença")}</select></label>
+ <label>Data<input id="d_data" type="date" value="${esc(c.data||HJ)}"></label>
+ <label>Processo<input id="d_proc" list="d_pl" value="${esc(c.processo||"")}" placeholder="número CNJ"><datalist id="d_pl">${pros}</datalist></label>
+ <label>Partes<input id="d_partes" value="${esc(c.partes||"")}"></label>
+ <label>Cliente (polo representado)<input id="d_cli" value="${esc(c.cliente||"")}"></label>
+ <label>Polo do cliente<select id="d_polo">${op(D_POLO,c.polo||"")}</select></label>
+ <label>Tribunal<input id="d_trib" value="${esc(c.tribunal||"")}" placeholder="ex.: TRT18, TJGO"></label>
+ <label>Órgão julgador<input id="d_org" value="${esc(c.orgao||"")}" placeholder="vara, turma, juizado"></label>
+ <label>Magistrado ou relator<input id="d_mag" value="${esc(c.magistrado||"")}"></label>
+ <label>Matéria ou assunto<input id="d_mat" value="${esc(c.materia||"")}" placeholder="ex.: horas extras, dano moral, vínculo"></label>
+ <label>Resultado<select id="d_res">${op(D_RES,c.resultado||"Procedência parcial")}</select></label>
+ <label>Êxito para o cliente<select id="d_ex">${op(D_EXITO,c.exito||"A classificar")}</select></label>
+ <label>Valor do pedido (R$)<input id="d_vp" inputmode="decimal" value="${vl(c.valor_pedido)}"></label>
+ <label>Valor da condenação ou do acordo (R$)<input id="d_val" inputmode="decimal" value="${vl(c.valor)}"></label>
+ <label style="grid-column:1/-1">Resumo e observações<textarea id="d_obs" rows="3">${esc(c.obs||"")}</textarea></label>
+ <div style="display:flex;gap:8px;grid-column:1/-1"><button class="bt" type="submit">${dEdit?"Salvar alterações":"Registrar"}</button><button class="bt2" type="button" id="d_cancel">Cancelar</button></div>
+ </form></div>`}
+function renderDec(){
+ if(!DB)return `<div class="card vazio">O registro fica no banco compartilhado da página. Entre com sua conta do claude.ai para ver e lançar.</div>`;
+ if(!honOk)return `<div class="card vazio">Carregando registro…</div>`;
+ const q=$("#busca").value.toLowerCase().trim(),ord=L=>L.sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+ const base=Object.entries(DEC).filter(([id,d])=>!q||JSON.stringify(d).toLowerCase().includes(q)),S=decStats(base.map(x=>x[1])),cl=S.f+S.p+S.d;
+ const taxa=cl?Math.round((S.f+S.p)/cl*100)+"%":"—",pm=S.pc.length?Math.round(S.pc.reduce((a,b)=>a+b,0)/S.pc.length*100)+"%":"—";
+ const quadro=(tit,campo)=>{const G={};base.forEach(([id,d])=>{const k=String(d[campo]||"").trim();if(!k)return;const g=G[k]=G[k]||{n:0,f:0,p:0,d:0,a:0,av:0};g.n++;if(d.exito=="Favorável")g.f++;else if(d.exito=="Parcialmente favorável")g.p++;else if(d.exito=="Desfavorável")g.d++;if(ehAcordo(d)){g.a++;g.av+=+d.valor||0}});
+  const R=Object.entries(G).sort((a,b)=>b[1].n-a[1].n||(a[0]<b[0]?-1:1));
+  return R.length?`<h2>${tit}</h2><div class="tabwrap"><table class="hon stack"><thead><tr><th>${campo=="orgao"?"Órgão":"Magistrado"}</th><th class="r">Registros</th><th class="r">Favoráveis</th><th class="r">Parciais</th><th class="r">Desfavoráveis</th><th class="r">Acordos</th><th class="r">Acordo médio</th></tr></thead><tbody>${R.map(([k,g])=>`<tr><td>${esc(k)}</td><td class="r">${g.n}</td><td class="r">${g.f}</td><td class="r">${g.p}</td><td class="r">${g.d}</td><td class="r">${g.a}</td><td class="r">${g.a?brl(g.av/g.a):"—"}</td></tr>`).join("")}</tbody></table></div>`:""};
+ DSUG=pubSug();
+ let h=`<div class="hk">
+ <div class="card kpi"><span>Registros</span><strong>${S.n}</strong></div>
+ <div class="card kpi"><span>Taxa de êxito</span><strong>${taxa}</strong><small>${S.f} favoráveis · ${S.p} parciais · ${S.d} desfavoráveis</small></div>
+ <div class="card kpi"><span>Acordos</span><strong>${S.a}</strong><small>${brl(S.av)} no total${S.a?" · média "+brl(S.av/S.a):""}</small></div>
+ <div class="card kpi"><span>Acordo sobre o pedido</span><strong>${pm}</strong><small>média, onde o valor do pedido foi informado</small></div></div>
+ ${dMsg?`<div class="card" style="margin-bottom:10px">${esc(dMsg)}</div>`:""}
+ ${dForm?formDec():`<p><button class="bt" id="d_novo">+ Registrar decisão ou acordo</button></p>`}`;
+ if(!dForm&&DSUG.length)h+=`<details class="card" style="margin-bottom:14px"><summary style="cursor:pointer"><b>${DSUG.length}</b> publicações de sentença, acórdão ou acordo ainda não registradas</summary><div class="tabwrap" style="margin-top:8px"><table class="hon stack"><thead><tr><th>Data</th><th>Processo</th><th>Órgão</th><th>Resumo</th><th></th></tr></thead><tbody>${DSUG.map((p,i)=>`<tr><td>${br(dtPub(p))}</td><td style="font-family:Consolas,monospace;white-space:nowrap">${esc(p.processo)}<br><small style="color:var(--sut)">${esc(p.tipo)}</small></td><td>${esc(p.orgao||"")}</td><td>${esc((p.resumo||"").slice(0,160))}</td><td><button class="bt2" data-ps="${i}">Registrar</button></td></tr>`).join("")}</tbody></table></div></details>`;
+ const L=base.filter(([id,d])=>dFiltro=="dec"?!ehAcordo(d):dFiltro=="ac"?ehAcordo(d):dFiltro=="fav"?(d.exito=="Favorável"||d.exito=="Parcialmente favorável"):dFiltro=="desf"?d.exito=="Desfavorável":true).sort((a,b)=>(a[1].data||"")<(b[1].data||"")?1:-1);
+ h+=`<h2>Registro</h2><div class="chips">${[["todas","Todos"],["dec","Decisões"],["ac","Acordos"],["fav","Favoráveis"],["desf","Desfavoráveis"]].map(([k,t])=>`<button class="bt2 ${dFiltro==k?"on":""}" data-df="${k}">${t}</button>`).join("")}</div>
+ <div class="tabwrap"><table class="hon stack"><thead><tr><th>Data</th><th>Tipo</th><th>Processo e partes</th><th>Órgão e magistrado</th><th>Resultado</th><th>Êxito</th><th class="r">Valor</th><th></th></tr></thead><tbody>
+ ${L.map(([id,d])=>`<tr><td>${br(d.data)}</td><td>${esc(d.tipo)}</td><td><span style="font-family:Consolas,monospace;font-size:12px">${esc(d.processo||"")}</span>${d.partes?`<br><small style="color:var(--sut)">${esc(d.partes)}</small>`:""}${d.cliente?`<br><small>Cliente: ${esc(d.cliente)}${d.polo?` (${esc(d.polo)})`:""}</small>`:""}${d.materia?`<br><small style="color:var(--sut)">${esc(d.materia)}</small>`:""}</td>
+ <td>${esc(d.orgao||"")}${d.magistrado?`<br><small style="color:var(--sut)">${esc(d.magistrado)}</small>`:""}</td><td>${esc(d.resultado||"")}</td><td>${esc(d.exito&&d.exito!="A classificar"?d.exito:"—")}</td><td class="r">${+d.valor?brl(d.valor):"—"}${+d.valor_pedido?`<br><small style="color:var(--sut)">pedido ${brl(d.valor_pedido)}</small>`:""}</td>
+ <td><button class="bt2" data-de="${esc(id)}">Editar</button> <button class="bt2 del" data-dd="${esc(id)}">Excluir</button></td></tr>`).join("")||`<tr><td colspan="8" class="vazio">Nenhum registro neste filtro.</td></tr>`}</tbody></table></div>`;
+ if(base.length){const card=(t,s,c)=>`<div class="card"><h3>${t}</h3><p class="sub">${s}</p>${c}</div>`,B=base.map(x=>x[1]);
+  h+=`<h2>Jurimetria dos registros</h2><div class="jgrid">
+  ${card("Resultado",B.length+" registros",barras(ord(conta(B,d=>d.resultado)),"registro(s)"))}
+  ${card("Êxito para o cliente","Só os já classificados",barras(ord(conta(B.filter(d=>d.exito&&d.exito!="A classificar"),d=>d.exito)),"registro(s)"))}
+  ${card("Matéria","8 mais frequentes",barras(ord(conta(B,d=>String(d.materia||"").trim())).slice(0,8),"registro(s)"))}</div>`+quadro("Por órgão julgador","orgao")+quadro("Por magistrado ou relator","magistrado")}
+ h+=`<p class="nota">O registro é manual e fica salvo para todos com acesso de edição. Taxa de êxito: favoráveis e parcialmente favoráveis sobre os registros já classificados. As sugestões vêm das publicações do Aviso Urgente (sentenças, acórdãos e homologações de acordo); como a base não informa o polo que você representa, o êxito fica "A classificar" até você marcar.</p>`;
+ return h}
+const erroDec=e=>{dMsg="Não foi possível salvar ("+(e&&e.code||"erro")+"). Confira se você tem acesso de edição.";render()};
+function ligaDec(){const Q=s=>document.querySelectorAll(s);
+ const nv=$("#d_novo");if(nv)nv.onclick=()=>{dEdit=null;dPre=null;dForm=true;dMsg="";render();$("#d_proc").focus()};
+ Q("[data-df]").forEach(b=>b.onclick=()=>{dFiltro=b.dataset.df;render()});
+ Q("[data-ps]").forEach(b=>b.onclick=()=>{dPre=preDePub(DSUG[+b.dataset.ps]);dEdit=null;dForm=true;dMsg="";render();$("#df").scrollIntoView({block:"start"})});
+ Q("[data-de]").forEach(b=>b.onclick=()=>{dEdit=b.dataset.de;dPre=null;dForm=true;dMsg="";render();$("#df").scrollIntoView({block:"start"})});
+ Q("[data-dd]").forEach(b=>b.onclick=async()=>{const id=b.dataset.dd;if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="Confirmar exclusão";return}
+  try{await DB.collection("decisoes").doc(id).delete();dMsg="Registro excluído."}catch(e){erroDec(e)}});
+ const f=$("#df");if(!f)return;
+ $("#d_cancel").onclick=()=>{dForm=false;dEdit=null;dPre=null;render()};
+ f.onsubmit=async ev=>{ev.preventDefault();const btn=f.querySelector("[type=submit]");btn.disabled=true;
+  const v=i=>$("#"+i).value.trim(),c={tipo:v("d_tipo"),data:v("d_data"),processo:v("d_proc"),partes:v("d_partes"),cliente:v("d_cli"),polo:v("d_polo"),tribunal:v("d_trib"),orgao:v("d_org"),magistrado:v("d_mag"),materia:v("d_mat"),resultado:v("d_res"),exito:v("d_ex"),valor_pedido:num(v("d_vp")),valor:num(v("d_val")),obs:v("d_obs"),pub:(dEdit?(DEC[dEdit]||{}).pub:dPre&&dPre.pub)||"",em:Date.now()};
+  try{const ref=dEdit?DB.collection("decisoes").doc(dEdit):DB.collection("decisoes").doc();await ref.set(c);dMsg=dEdit?"Alterações salvas.":"Registro salvo.";dForm=false;dEdit=null;dPre=null;render()}catch(e){btn.disabled=false;erroDec(e)}}}
+
+// ---------- PETIÇÕES PENDENTES (coleção "peticoes") ----------
+let PEC={},pFiltro="aberto",pForm=false,pEdit=null,pMsg="";
+const P_GR={prazo:"Prazos",inicial:"Petições iniciais e cumprimentos"},P_ET=["A fazer","Em elaboração","Revisão","Protocolado"];
+const pCasa=x=>{const q=$("#busca").value.toLowerCase().trim(),t=$("#trib").value;return(!t||x.tribunal==t)&&(!q||JSON.stringify(x).toLowerCase().includes(q)||(q.replace(/\D/g,"")&&String(x.processo||"").replace(/\D/g,"").includes(q.replace(/\D/g,""))))};
+const pQuando=x=>{if(!x.data)return '<span class="tag">sem data</span>';const r=dias(HJ,x.data);if(x.situacao=="concluido")return `<span class="tag ok">${br(x.data)}</span>`;
+ return `<span class="tag ${r<0||r<=2?"crit":r<=7?"aviso":""}">${br(x.data)}${x.hora?" "+esc(x.hora):""} · ${r<0?"vencido há "+(-r)+" dia(s)":r==0?"hoje":r==1?"amanhã":"em "+r+" dias"}</span>`};
+function formPec(){const c=pEdit?(PEC[pEdit]||{}):{grupo:"prazo",etapa:"A fazer"},op=(L,v)=>L.map(x=>`<option ${x==v?"selected":""}>${esc(x)}</option>`).join("");
+ return `<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">${pEdit?"Editar pendência":"Nova pendência"}</h2><form class="hf" id="pf">
+ <label>Grupo<select id="p_gr"><option value="prazo" ${c.grupo!="inicial"?"selected":""}>Prazo</option><option value="inicial" ${c.grupo=="inicial"?"selected":""}>Petição inicial / cumprimento</option></select></label>
+ <label>Tipo<input id="p_tipo" value="${esc(c.tipo||"")}" placeholder="ex.: Prazo, Petição inicial, Cumprimento de sentença"></label>
+ <label>Data (vencimento ou meta)<input id="p_data" type="date" value="${esc(c.data||"")}"></label>
+ <label>Hora<input id="p_hora" type="time" value="${esc(c.hora||"")}"></label>
+ <label>Processo<input id="p_proc" value="${esc(c.processo||"")}" placeholder="0000000-00.0000.0.00.0000"></label>
+ <label>Tribunal<input id="p_trib" value="${esc(c.tribunal||"")}" placeholder="TRT18, TJGO…"></label>
+ <label>Órgão<input id="p_org" value="${esc(c.orgao||"")}"></label>
+ <label>Partes<input id="p_partes" value="${esc(c.partes||"")}"></label>
+ <label>Responsável<select id="p_resp">${op(RESP,c.resp||"")}</select></label>
+ <label>Etapa<select id="p_et">${op(P_ET,c.etapa||"A fazer")}</select></label>
+ <label style="grid-column:1/-1">Providência / resumo<textarea id="p_res" rows="3">${esc(c.resumo||"")}</textarea></label>
+ <label style="grid-column:1/-1">Peça e base legal<input id="p_peca" value="${esc(c.peca||"")}"></label>
+ <div style="display:flex;gap:8px;grid-column:1/-1"><button class="bt" type="submit">${pEdit?"Salvar alterações":"Adicionar"}</button><button class="bt2" type="button" id="p_cancel">Cancelar</button></div></form></div>`}
+function renderPec(){
+ if(!DB)return `<div class="card vazio">As petições pendentes ficam no banco compartilhado da página. Entre com sua conta do claude.ai para ver e lançar.</div>`;
+ if(!honOk)return `<div class="card vazio">Carregando pendências…</div>`;
+ const T=Object.entries(PEC).filter(([id,x])=>pCasa(x)),ab=T.filter(([id,x])=>x.situacao!="concluido");
+ const k=[["Em aberto",ab.length],["Vencem em até 7 dias",ab.filter(([id,x])=>x.data&&x.data>=HJ&&x.data<=addD(HJ,7)).length],["Vencidas sem conclusão",ab.filter(([id,x])=>x.data&&x.data<HJ).length],["Iniciais e cumprimentos a fazer",ab.filter(([id,x])=>x.grupo=="inicial").length],["Concluídas",T.length-ab.length]];
+ const L=T.filter(([id,x])=>pFiltro=="todas"||(pFiltro=="concluido"?x.situacao=="concluido":x.situacao!="concluido")).sort((a,b)=>((a[1].data||"9999")+(a[1].hora||""))<((b[1].data||"9999")+(b[1].hora||""))?-1:1);
+ const linha=([id,x])=>`<tr><td>${pQuando(x)}<br><small style="color:var(--sut)">${esc(x.tipo||"")}</small></td>
+ <td><span style="font-family:Consolas,monospace;font-size:12px;white-space:nowrap">${esc(x.processo||"— sem número")}</span><br><small>${esc(x.partes||"")}</small><br><small style="color:var(--sut)">${esc([x.tribunal,x.orgao].filter(Boolean).join(" · "))}</small></td>
+ <td>${esc(x.resumo||"")}${x.peca?`<br><small style="color:var(--sut)">${esc(x.peca)}</small>`:""}</td>
+ <td><select class="mini" data-pet="${esc(id)}" aria-label="Etapa">${P_ET.map(e=>`<option ${(x.etapa||"A fazer")==e?"selected":""}>${e}</option>`).join("")}</select><br><select class="mini" data-prs="${esc(id)}" aria-label="Responsável" style="margin-top:4px">${RESP.map(r=>`<option value="${esc(r)}" ${(x.resp||"")==r?"selected":""}>${r||"Responsável"}</option>`).join("")}</select></td>
+ <td style="white-space:nowrap">${x.situacao=="concluido"?`<button class="bt2" data-pst="aberto" data-id="${esc(id)}">Reabrir</button>`:`<button class="bt2 ok" data-pst="concluido" data-id="${esc(id)}">✓ Concluir</button>`}<br><button class="bt2" data-ped="${esc(id)}" style="margin-top:4px">Editar</button> <button class="bt2 del" data-pdl="${esc(id)}" style="margin-top:4px">Excluir</button></td></tr>`;
+ const tab=g=>{const R=L.filter(([id,x])=>(x.grupo||"prazo")==g);return `<h2>${P_GR[g]} <em>${R.length}</em></h2><div class="tabwrap"><table class="hon stack"><thead><tr><th>Data</th><th>Processo e partes</th><th>Providência</th><th>Etapa</th><th></th></tr></thead><tbody>${R.map(linha).join("")||`<tr><td colspan="5" class="vazio">Nada neste filtro.</td></tr>`}</tbody></table></div>`};
+ return `<div class="hk">${k.map(([a,b])=>`<div class="card kpi"><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>
+ ${pMsg?`<div class="card" style="margin-bottom:10px">${esc(pMsg)}</div>`:""}
+ ${pForm?formPec():`<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt" id="p_novo">+ Nova pendência</button><button class="bt2" id="p_csv">Baixar planilha</button></p>`}
+ <div class="chips">${[["aberto","Em aberto"],["concluido","Concluídas"],["todas","Todas"]].map(([a,t])=>`<button class="bt2 ${pFiltro==a?"on":""}" data-pf="${a}">${t}</button>`).join("")}</div>
+ ${tab("prazo")}${tab("inicial")}
+ <p class="nota">Importado da planilha PEC_AS DEZEMBRO em 18/12/2026 e salvo no banco compartilhado da página: etapa, responsável e conclusão aparecem iguais para todos com acesso de edição. Datas são as da planilha; confira sempre no PJe/Projudi.</p>`}
+const erroPec=e=>{pMsg="Não foi possível salvar ("+(e&&e.code||"erro")+"). Confira se você tem acesso de edição.";render()};
+const pSalva=async(id,campos)=>{try{await DB.collection("peticoes").doc(id).set(Object.assign({},PEC[id],campos,{em:Date.now()}))}catch(e){erroPec(e)}};
+function ligaPec(){const Q=s=>document.querySelectorAll(s);
+ Q("[data-pf]").forEach(b=>b.onclick=()=>{pFiltro=b.dataset.pf;render()});
+ Q("[data-pst]").forEach(b=>b.onclick=()=>{const v=b.dataset.pst;pSalva(b.dataset.id,v=="concluido"?{situacao:v,etapa:"Protocolado"}:{situacao:v})});
+ Q("[data-pet]").forEach(s=>s.onchange=()=>{const v=s.value;pSalva(s.dataset.pet,v=="Protocolado"?{etapa:v,situacao:"concluido"}:{etapa:v})});
+ Q("[data-prs]").forEach(s=>s.onchange=()=>pSalva(s.dataset.prs,{resp:s.value}));
+ Q("[data-ped]").forEach(b=>b.onclick=()=>{pEdit=b.dataset.ped;pForm=true;pMsg="";render();$("#pf").scrollIntoView({block:"start"})});
+ Q("[data-pdl]").forEach(b=>b.onclick=async()=>{if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="Confirmar exclusão";return}
+  try{await DB.collection("peticoes").doc(b.dataset.pdl).delete();pMsg="Pendência excluída."}catch(e){erroPec(e)}});
+ const nv=$("#p_novo");if(nv)nv.onclick=()=>{pEdit=null;pForm=true;pMsg="";render();$("#p_tipo").focus()};
+ const cs=$("#p_csv");if(cs)cs.onclick=()=>{const l=[["Grupo","Data","Hora","Tipo","Processo","Tribunal","Órgão","Partes","Providência","Peça / base legal","Etapa","Responsável","Situação"]];
+  Object.values(PEC).sort((a,b)=>(a.data||"9")<(b.data||"9")?-1:1).forEach(x=>l.push([x.grupo=="inicial"?"Inicial/cumprimento":"Prazo",br(x.data),x.hora,x.tipo,x.processo,x.tribunal,x.orgao,x.partes,x.resumo,x.peca,x.etapa,x.resp,x.situacao=="concluido"?"Concluído":"Em aberto"]));
+  const t="\ufeff"+l.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  claude.use("downloads").then(d=>{if(!d){pMsg="Download indisponível neste aparelho.";render();return}return d.save({filename:"peticoes_pendentes_"+HJ+".csv",data:new Blob([t],{type:"text/csv"})})}).catch(()=>{})};
+ const f=$("#pf");if(!f)return;
+ $("#p_cancel").onclick=()=>{pForm=false;pEdit=null;render()};
+ f.onsubmit=async ev=>{ev.preventDefault();const btn=f.querySelector("[type=submit]");btn.disabled=true;const v=i=>$("#"+i).value.trim();
+  const c={grupo:v("p_gr"),tipo:v("p_tipo"),data:v("p_data"),hora:v("p_hora"),processo:v("p_proc"),tribunal:v("p_trib"),orgao:v("p_org"),partes:v("p_partes"),resp:v("p_resp"),etapa:v("p_et"),resumo:v("p_res"),peca:v("p_peca"),situacao:pEdit?((PEC[pEdit]||{}).situacao||"aberto"):"aberto",origem:pEdit?((PEC[pEdit]||{}).origem||"manual"):"manual",em:Date.now()};
+  if(c.etapa=="Protocolado")c.situacao="concluido";
+  try{const ref=pEdit?DB.collection("peticoes").doc(pEdit):DB.collection("peticoes").doc();await ref.set(c);pMsg=pEdit?"Alterações salvas.":"Pendência adicionada.";pForm=false;pEdit=null;render()}catch(e){btn.disabled=false;erroPec(e)}}}
+// ---------- LER DOCUMENTO COM IA ----------
+let LD={nome:"",texto:"",imgs:[],pags:0,fonte:"",aviso:"",res:null,qa:[],lendo:false,perg:false,erro:"",pcola:""};
+const LD_MAX=180000,PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/",MAMMOTH="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js";
+const carregaLib=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("Não foi possível carregar a biblioteca de leitura."));document.head.appendChild(s)});
+const erroIA=e=>{const c=e&&e.code;return c=="not_granted"?"A leitura por IA não foi autorizada nesta visualização.":c=="rate_limited"?"Limite de uso atingido. Tente novamente mais tarde.":c=="session_expired"?"Sua sessão expirou. Entre novamente no claude.ai.":c=="cancelled"?"":c=="invalid_json"?"A IA não devolveu os dados no formato esperado. Tente ler de novo.":c=="prompt_too_large"?"O documento é grande demais para uma leitura só.":c=="refused"?"A IA não pôde ler este conteúdo.":c=="image_rejected"?"Uma das imagens não pôde ser lida (tipo ou tamanho).":"Não foi possível concluir a leitura ("+(c||"erro")+"). Tente de novo."};
+async function pdfParaImagens(pdf,n,max){const out=[];for(let i=1;i<=Math.min(n,max);i++){const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),sc=Math.min(2.5,Math.sqrt(1.2e6/(v0.width*v0.height))),vp=pg.getViewport({scale:sc}),cv=document.createElement("canvas");cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;out.push(await new Promise(r=>cv.toBlob(r,"image/jpeg",.85)))}return out}
+async function carregaArquivo(f){
+ LD={nome:f.name,texto:"",imgs:[],pags:0,fonte:"",aviso:"",res:null,qa:[],lendo:false,perg:false,erro:"",pcola:"",carregando:true};render();
+ try{const nm=f.name.toLowerCase();
+  if(/\.pdf$/.test(nm)||f.type=="application/pdf"){
+   if(!window.pdfjsLib)await carregaLib(PDFJS+"pdf.min.js");
+   pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
+   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,n=pdf.numPages;let t="";
+   for(let i=1;i<=Math.min(n,200);i++){const c=await (await pdf.getPage(i)).getTextContent();t+="\n\n[Página "+i+"]\n"+c.items.map(x=>x.str+(x.hasEOL?"\n":" ")).join("")}
+   LD.pags=n;LD.fonte="PDF";const util=t.replace(/\[Página \d+\]/g,"").replace(/\s+/g,"").length;
+   if(util>=120*Math.min(n,200)){LD.texto=t.trim();if(n>200)LD.aviso="Foram lidas as 200 primeiras páginas."}
+   else{const s=await claude.use("sample"),lim=s&&s.limits?await s.limits().catch(()=>null):null,max=lim&&lim.images?lim.images.maxCount:0;
+    if(!max){LD.erro="Este PDF parece digitalizado (sem texto) e a leitura por imagem não está disponível aqui. Use um PDF com texto ou cole o texto."}
+    else{LD.imgs=await pdfParaImagens(pdf,n,max);LD.fonte="PDF digitalizado";LD.aviso=n>max?`PDF sem texto: a IA lerá as ${max} primeiras páginas, como imagem, de ${n}.`:"PDF sem texto: a IA lerá as páginas como imagem."}}
+  }else if(/\.docx$/.test(nm)){
+   if(!window.mammoth)await carregaLib(MAMMOTH);
+   const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});LD.texto=r.value.trim();LD.fonte="Word";
+   if(!LD.texto)LD.erro="Não encontrei texto neste arquivo Word."
+  }else if(/\.doc$/.test(nm)){LD.erro="Arquivos .doc antigos não são lidos. Salve como .docx ou PDF e envie de novo."}
+  else if(/^image\//.test(f.type)||/\.(png|jpe?g|webp|gif)$/.test(nm)){LD.imgs=[f];LD.fonte="Imagem"}
+  else if(/\.(txt|md|csv)$/.test(nm)||f.type.startsWith("text/")){LD.texto=(await f.text()).trim();LD.fonte="Texto"}
+  else LD.erro="Tipo de arquivo não reconhecido. Envie PDF, Word (.docx), texto ou imagem.";
+  if(LD.texto.length>LD_MAX){LD.aviso=(LD.aviso?LD.aviso+" ":"")+`O texto tem ${LD.texto.length.toLocaleString("pt-BR")} caracteres; a IA lerá os primeiros ${LD_MAX.toLocaleString("pt-BR")}.`;LD.texto=LD.texto.slice(0,LD_MAX)}
+ }catch(e){LD.erro="Não consegui abrir este arquivo: "+(e&&e.message||"erro")}
+ LD.carregando=false;render()}
+const LD_PROMPT=`Você auxilia uma advogada brasileira (direito do trabalho e cível). Leia o documento abaixo e extraia os dados. Não invente nada: se o documento não disser, use null. Responda SOMENTE com um objeto JSON com estes campos:
+{"tipo_documento": string (ex.: "Sentença", "Acórdão", "Decisão interlocutória", "Despacho", "Ata de audiência", "Acordo", "Intimação", "Petição", "Contrato", "Outro"),
+"tipo_registro": "Sentença" | "Acórdão" | "Decisão interlocutória" | "Acordo" | null (use null se o documento não for decisão judicial nem acordo),
+"processo": número CNJ ou null, "tribunal": string|null, "orgao": vara, turma ou juizado|null, "magistrado": juiz(a) ou relator(a)|null,
+"data": "AAAA-MM-DD" da decisão ou do acordo, ou null, "partes": "Autor x Réu" | null,
+"resultado": um de ["Procedência","Procedência parcial","Improcedência","Acordo homologado","Recurso provido","Recurso desprovido","Embargos de declaração","Extinção / satisfação","Outros"] ou null,
+"materia": assuntos principais em poucas palavras | null, "valor_pedido": número em reais | null, "valor": número em reais da condenação ou do acordo | null,
+"prazos": [{"ato": string, "dias": número|null, "observacao": string|null}],
+"resumo": resumo objetivo em até 6 linhas, "pontos_de_atencao": [strings curtas: obrigações, multas, prazos recursais, riscos]}`;
+async function lerIA(){
+ const s=await claude.use("sample");if(!s){LD.erro="A leitura por IA não está disponível nesta visualização.";render();return}
+ LD.lendo=true;LD.erro="";render();
+ try{const op={modelTier:"default",cache:{gcTime:600000}};if(LD.imgs.length)op.images=LD.imgs;
+  const r=await s.json(LD_PROMPT+"\n\nDOCUMENTO"+(LD.texto?":\n\n"+LD.texto:" (nas imagens anexas)"),op);
+  if(!r||typeof r!="object"||Array.isArray(r))throw {code:"invalid_json"};LD.res=r;LD.qa=[]}
+ catch(e){LD.erro=erroIA(e)}
+ LD.lendo=false;render()}
+async function perguntaIA(q){
+ const s=await claude.use("sample");if(!s){LD.erro="A leitura por IA não está disponível nesta visualização.";render();return}
+ LD.perg=true;LD.erro="";const el=$("#ld_resp");if(el)el.textContent="Pensando…";
+ const base="Você auxilia uma advogada brasileira. Responda em português, de forma objetiva e técnica, apenas com base no documento a seguir. Se o documento não disser, diga isso. Indique a página ou o trecho quando possível.\n\nDOCUMENTO"+(LD.texto?":\n\n"+LD.texto.slice(0,170000):" (nas imagens anexas)");
+ const turns=[{role:"user",content:base}];LD.qa.forEach(x=>{turns.push({role:"user",content:x.q},{role:"assistant",content:x.a})});turns.push({role:"user",content:q});
+ try{const op={cache:false,onText:({text})=>{const e=$("#ld_resp");if(e)e.textContent=text}};if(LD.imgs.length)op.images=LD.imgs;
+  const r=await s(turns,op);LD.qa.push({q,a:r.text})}
+ catch(e){LD.erro=erroIA(e)}
+ LD.perg=false;render()}
+function registrarDoLer(){const r=LD.res||{},T=["Sentença","Acórdão","Decisão interlocutória","Acordo","Outro"],R=["Procedência","Procedência parcial","Improcedência","Acordo homologado","Recurso provido","Recurso desprovido","Embargos de declaração","Extinção / satisfação","Outros"];
+ dPre={tipo:T.includes(r.tipo_registro)?r.tipo_registro:"Outro",data:/^\d{4}-\d{2}-\d{2}$/.test(r.data||"")?r.data:HJ,processo:r.processo||"",partes:r.partes||"",tribunal:r.tribunal||"",orgao:r.orgao||"",magistrado:r.magistrado||"",materia:r.materia||"",resultado:R.includes(r.resultado)?r.resultado:"Outros",valor_pedido:+r.valor_pedido||0,valor:+r.valor||0,obs:r.resumo||"",pub:""};
+ dEdit=null;dForm=true;dMsg="Dados lidos pela IA: confira antes de registrar.";document.querySelector('[data-aba="dec"]').click()}
+function renderLer(){
+ const r=LD.res,lis=a=>Array.isArray(a)&&a.length?`<ul style="margin:4px 0 0 18px;padding:0">${a.map(x=>`<li>${esc(typeof x=="string"?x:[x.ato,x.dias?x.dias+" dia(s)":"",x.observacao].filter(Boolean).join(" · "))}</li>`).join("")}</ul>`:"—";
+ const cp=(t,v)=>`<div><span style="color:var(--sut);font-size:12px">${t}</span><br>${v!=null&&v!==""?esc(v):"—"}</div>`;
+ let h=`<style>.ld-zona{border:2px dashed var(--borda);border-radius:10px;padding:22px;text-align:center;background:var(--card)}.ld-zona.on{border-color:var(--ouro)}.ld-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:10px 0}</style>
+ <div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Importar documento</h2>
+ <div class="ld-zona" id="ld_zona"><p style="margin:0 0 6px"><b>Arraste o arquivo para cá</b> ou <button class="bt2" type="button" id="ld_esc">escolher arquivo</button></p><small style="color:var(--sut)">PDF, Word (.docx), texto ou imagem. PDF digitalizado é lido como imagem.</small><input type="file" id="ld_file" accept=".pdf,.docx,.txt,.md,.csv,image/png,image/jpeg,image/webp" hidden></div>
+ <details style="margin-top:10px"${LD.pcola?" open":""}><summary style="cursor:pointer">Ou cole o texto</summary><textarea id="ld_cola" rows="5" style="width:100%;margin-top:8px">${esc(LD.pcola)}</textarea><p style="margin:6px 0 0"><button class="bt2" type="button" id="ld_usa">Usar este texto</button></p></details>
+ <p class="nota" style="margin-bottom:0">O conteúdo só é enviado ao Claude da sua conta quando você clica em "Ler com IA". O arquivo não fica salvo no painel. Confira sempre os dados lidos antes de usá-los.</p></div>`;
+ if(LD.nome||LD.texto||LD.imgs.length)h+=`<div class="card" style="margin-bottom:14px"><b>${esc(LD.nome||"Texto colado")}</b> <span style="color:var(--sut);font-size:13px">${[LD.fonte,LD.pags?LD.pags+" página(s)":"",LD.texto?LD.texto.length.toLocaleString("pt-BR")+" caracteres":"",LD.imgs.length?LD.imgs.length+" imagem(ns)":""].filter(Boolean).join(" · ")}</span>
+ ${LD.aviso?`<p class="nota">${esc(LD.aviso)}</p>`:""}
+ ${LD.texto?`<details style="margin-top:6px"><summary style="cursor:pointer">Prévia do texto extraído</summary><pre style="white-space:pre-wrap;max-height:220px;overflow:auto;font-size:12px">${esc(LD.texto.slice(0,2000))}</pre></details>`:""}
+ <p style="margin:10px 0 0"><button class="bt" id="ld_ler"${LD.lendo||LD.carregando||(!LD.texto&&!LD.imgs.length)?" disabled":""}>${LD.carregando?"Abrindo arquivo…":LD.lendo?"Lendo… pode levar alguns segundos":(r?"Ler de novo":"Ler com IA")}</button> <button class="bt2" id="ld_limpa">Limpar</button></p></div>`;
+ if(LD.erro)h+=`<div class="card" style="margin-bottom:14px;color:var(--crit)">${esc(LD.erro)}</div>`;
+ if(r){const pr=Array.isArray(r.prazos)?r.prazos:[],at=Array.isArray(r.pontos_de_atencao)?r.pontos_de_atencao:[],v=x=>x!=null&&x!==""&&!isNaN(+x)?brl(x):"";
+  h+=`<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Leitura da IA <em style="font-size:13px;color:var(--sut)">${esc(r.tipo_documento||"")}</em></h2>
+  <div class="ld-g">${cp("Processo",r.processo)}${cp("Tribunal",r.tribunal)}${cp("Órgão",r.orgao)}${cp("Magistrado ou relator",r.magistrado)}${cp("Data",r.data?br(r.data):"")}${cp("Partes",r.partes)}${cp("Resultado",r.resultado)}${cp("Matéria",r.materia)}${cp("Valor do pedido",v(r.valor_pedido))}${cp("Condenação ou acordo",v(r.valor))}</div>
+  <h3 style="margin:10px 0 2px;font-size:15px">Resumo</h3><div style="white-space:pre-wrap">${esc(r.resumo||"—")}</div>
+  <h3 style="margin:10px 0 2px;font-size:15px">Prazos e providências</h3>${lis(pr)}
+  <h3 style="margin:10px 0 2px;font-size:15px">Pontos de atenção</h3>${lis(at)}
+  <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${r.tipo_registro?`<button class="bt" id="ld_reg">Registrar em Decisões e acordos</button>`:""}<button class="bt2" id="ld_copia">Copiar resumo</button></p></div>
+  <div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Pergunte sobre o documento</h2>
+  ${LD.qa.map(x=>`<div style="margin-bottom:10px"><b>${esc(x.q)}</b><div style="white-space:pre-wrap;margin-top:2px">${esc(x.a)}</div></div>`).join("")}
+  ${LD.perg?`<div id="ld_resp" style="white-space:pre-wrap;margin-bottom:10px"></div>`:""}
+  <textarea id="ld_q" rows="2" style="width:100%" placeholder="Ex.: qual o prazo para recurso? Há multa diária? Quem foi condenado?"${LD.perg?" disabled":""}></textarea>
+  <p style="margin:6px 0 0"><button class="bt" id="ld_perg"${LD.perg?" disabled":""}>${LD.perg?"Respondendo…":"Perguntar"}</button></p></div>`}
+ return h}
+function ligaLer(){
+ const fi=$("#ld_file"),z=$("#ld_zona");
+ $("#ld_esc").onclick=()=>fi.click();fi.onchange=()=>{if(fi.files[0])carregaArquivo(fi.files[0])};
+ z.ondragover=e=>{e.preventDefault();z.classList.add("on")};z.ondragleave=()=>z.classList.remove("on");
+ z.ondrop=e=>{e.preventDefault();z.classList.remove("on");const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)carregaArquivo(f)};
+ $("#ld_usa").onclick=()=>{const t=$("#ld_cola").value.trim();if(!t)return;LD={nome:"",texto:t.slice(0,LD_MAX),imgs:[],pags:0,fonte:"Texto colado",aviso:t.length>LD_MAX?`Texto longo: a IA lerá os primeiros ${LD_MAX.toLocaleString("pt-BR")} caracteres.`:"",res:null,qa:[],lendo:false,perg:false,erro:"",pcola:t};render()};
+ const l=$("#ld_ler");if(l)l.onclick=lerIA;
+ const lp=$("#ld_limpa");if(lp)lp.onclick=()=>{LD={nome:"",texto:"",imgs:[],pags:0,fonte:"",aviso:"",res:null,qa:[],lendo:false,perg:false,erro:"",pcola:""};render()};
+ const rg=$("#ld_reg");if(rg)rg.onclick=registrarDoLer;
+ const cc=$("#ld_copia");if(cc)cc.onclick=async()=>{const r=LD.res||{};const t=[r.tipo_documento,r.processo,r.partes,r.resumo].filter(Boolean).join("\n");try{await navigator.clipboard.writeText(t);cc.textContent="Copiado"}catch(e){cc.textContent="Não foi possível copiar"}};
+ const pg=$("#ld_perg");if(pg)pg.onclick=()=>{const q=$("#ld_q").value.trim();if(q&&!LD.perg)perguntaIA(q)}}
+const TIT={inicio:"Início",prazos:"Prazos",pec:"Petições pendentes",hon:"Honorários",dec:"Decisões e acordos",ler:"Ler documento com IA",pubs:"Publicações (Aviso Urgente)",proc:"Processos",jus:"Alertas do Jusbrasil",juri:"Jurimetria"};
 function badges(){const sem=EVS.filter(e=>e.t=="prazo"&&!ST[e.id]&&e.dia>=HJ&&e.dia<=addD(HJ,7)).length;$("#b_prazos").textContent=sem||"";
  let at=0;Object.values(COB).forEach(q=>{if(HON[q.caso]&&q.status!="recebido"&&q.vencimento&&q.vencimento<HJ)at++});$("#b_hon").textContent=at||"";
- $("#b_prazos").title="Prazos em aberto nos próximos 7 dias";$("#b_hon").title="Cobranças atrasadas"}
-function render(){let h="";$("#tit").textContent=TIT[aba];$("#inicio").hidden=aba!="inicio";$("#barra").hidden=aba=="inicio";$("#trib").hidden=aba=="hon";badges();
+ $("#b_prazos").title="Prazos em aberto nos próximos 7 dias";const pv=Object.values(PEC).filter(x=>x.situacao!="concluido"&&x.data&&x.data<=addD(HJ,7)).length;$("#b_pec").textContent=pv||"";$("#b_pec").title="Petições pendentes que vencem em até 7 dias (ou vencidas)";$("#b_hon").title="Cobranças atrasadas"}
+function render(){let h="";$("#tit").textContent=TIT[aba];$("#inicio").hidden=aba!="inicio";$("#barra").hidden=aba=="inicio"||aba=="ler";$("#trib").hidden=aba=="hon"||aba=="dec";badges();
+ if(aba=="pec"){$("#conteudo").innerHTML=renderPec();ligaPec();return}
  if(aba=="inicio"){$("#conteudo").innerHTML="";return}
  if(aba=="hon"){$("#conteudo").innerHTML=renderHon();ligaHon();return}
+ if(aba=="dec"){$("#conteudo").innerHTML=renderDec();ligaDec();return}
+ if(aba=="ler"){$("#conteudo").innerHTML=renderLer();ligaLer();return}
  if(aba=="prazos"){$("#conteudo").innerHTML=renderPrazos();
   document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const v=b.dataset.st,id=b.dataset.id;if(v)ST[id]=v;else delete ST[id];salvaST(id,v);render()});
   document.querySelectorAll("[data-abre]").forEach(b=>b.onclick=()=>{aberto=aberto==b.dataset.abre?null:b.dataset.abre;render();$("#det").scrollIntoView({block:"nearest"})});
@@ -392,7 +633,7 @@ function render(){let h="";$("#tit").textContent=TIT[aba];$("#inicio").hidden=ab
   document.querySelectorAll("[data-fr]").forEach(x=>x.onchange=()=>salvaFL(x.dataset.fr,{resp:x.value}));
   document.querySelectorAll("[data-fv]").forEach(x=>x.onchange=()=>salvaFL(x.dataset.fv,{vence:x.value||""}));
   document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const id=b.dataset.id,e=EVS.find(x=>x.id==id),i=Math.max(0,Math.min(3,ETAPAS.indexOf(e.etapa)+ +b.dataset.mv)),v=ETAPAS[i];if(v=="Protocolado"&&ST[id]!="ok"){ST[id]="ok";salvaST(id,"ok")}salvaFL(id,{etapa:v})});
-  document.querySelector("[data-csv]").onclick=csv;return}
+  document.querySelector("[data-csv]").onclick=()=>csv();document.querySelector("[data-csvp]").onclick=()=>csv(PER,PERN);return}
  if(aba=="pubs"){const base=D.pubs.filter(casa);let ini="",fim="",tit="Todas as datas";
   if(PV=="dia"){ini=fim=PR;tit=DS[(new Date(PR+"T12:00").getDay()+6)%7]+", "+br(PR)}
   else if(PV=="semana"){ini=segunda(PR);fim=addD(ini,6);tit="Semana de "+br(ini)+" a "+br(fim)}
@@ -423,8 +664,8 @@ $("#busca").oninput=render;$("#trib").onchange=render;render();
 sync("Marcações salvas apenas neste aparelho até conectar…");
 claude.use("db").then(db=>{if(!db){sync("Marcações salvas apenas neste aparelho (entre com sua conta para compartilhar).");return}
  DB=db;
- const sub=(col,set)=>db.collection(col).onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const x=d.data();if(x)m[d.id]=x});set(m);if(!sn.metadata.fromCache)honOk=true;badges();const ae=document.activeElement;if(aba=="hon"&&!document.querySelector("#hf")&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.closest("#conteudo")))render()},e=>{hMsg="Falha ao carregar honorários ("+(e&&e.code||"erro")+").";if(aba=="hon")render()});
- sub("honorarios",m=>{HON=m});sub("cobrancas",m=>{COB=m});
+ const sub=(col,set)=>db.collection(col).onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const x=d.data();if(x)m[d.id]=x});set(m);if(!sn.metadata.fromCache)honOk=true;badges();const ae=document.activeElement;if((aba=="hon"||aba=="dec"||aba=="pec")&&!document.querySelector("#hf")&&!document.querySelector("#df")&&!document.querySelector("#pf")&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.closest("#conteudo")))render()},e=>{hMsg="Falha ao carregar honorários ("+(e&&e.code||"erro")+").";if(aba=="hon")render()});
+ sub("honorarios",m=>{HON=m});sub("cobrancas",m=>{COB=m});sub("decisoes",m=>{DEC=m});sub("peticoes",m=>{PEC=m});
  let ok=false;const t=setTimeout(()=>{if(!ok)sync("Sem resposta do servidor; tentando de novo…")},10000);
  db.collection("fluxo").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{const x=d.data();if(x&&typeof x.ref=="string")m[x.ref]=x});
   if(!sn.metadata.fromCache)FL=m;else FL=Object.assign({},FL,m);montaEVS();const ae=document.activeElement;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.closest("#conteudo")))render()},e=>{sync("Falha ao sincronizar o fluxo ("+(e&&e.code||"erro")+").")});
